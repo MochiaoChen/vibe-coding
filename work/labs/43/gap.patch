@@ -1,0 +1,35 @@
+diff --git a/stage.py b/stage.py
+index 8a20b88..2c804ee 100644
+--- a/stage.py
++++ b/stage.py
+@@ -41,10 +41,13 @@ def read_cards():
+     return cards
+ 
+ 
+-def schedule(cards):
++def schedule(cards, gap=0):
+     elapsed = 0
+     lines = []
+-    for title, duration in cards:
++    for number, (title, duration) in enumerate(cards):
++        if number > 0 and gap > 0:
++            lines.append(f"{clock(elapsed)}–{clock(elapsed + gap)}  换场")
++            elapsed += gap
+         start = elapsed
+         elapsed += duration
+         lines.append(f"{clock(start)}–{clock(elapsed)}  {title}")
+@@ -55,10 +58,13 @@ def schedule(cards):
+ def main():
+     parser = argparse.ArgumentParser(description="只读节目卡，生成相对时间表。")
+     parser.add_argument("--save", action="store_true", help="生成时间表.txt，不覆盖同名文件")
++    parser.add_argument("--gap", type=int, default=0, help="相邻节目之间的换场秒数，默认 0")
+     args = parser.parse_args()
++    if args.gap < 0:
++        parser.error("换场秒数不能小于零。")
+     try:
+         print(f"输入目录：{SOURCE}")
+-        report = schedule(read_cards())
++        report = schedule(read_cards(), args.gap)
+         print(report)
+         if not args.save:
+             print("仅预览，未写文件。")

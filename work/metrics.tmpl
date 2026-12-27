@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>漏掉一条，值多少次误报？ · 零基础 Vibe Coding 指南</title><link rel=icon href="data:,">
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:#1c211f;margin:0}main{width:min(1120px,92%);margin:auto;padding-bottom:50px}header,.row,.tabs,.bars,.choice{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{height:68px;font-size:14px;border-bottom:1px solid #ddd}a{color:#066b55;text-decoration:none}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;line-height:1.25;margin:37px 0 12px}h2{font-size:21px;letter-spacing:-.03em}p{color:#505c56;max-width:53em}button,input,select{font:inherit;cursor:pointer;border:0;color:inherit;accent-color:#07775c}button,select{background:#eff3f1;padding:7px 15px;border-radius:12px;font-size:14px}button:hover,button.on{color:white;background:#0a745d}.controls{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:50px;margin:30px 0;padding:24px;background:#f5f7f6;border-radius:18px}input{width:100%;margin:16px 0}label{font-size:15px;font-weight:540}output{font-size:24px;color:#06735b;font-weight:650}#slider{display:block;margin:25px 0 7px}.range{font-size:13px;color:#5e6865}.grid{display:grid;grid-template-columns:1fr 1fr;gap:42px}.cells{display:grid;grid-template-columns:5em 1fr 1fr;gap:7px;align-items:center;margin:22px 0;text-align:center;color:#464b48;font-size:14px}.cells button{display:block;width:100%;min-height:90px;font-weight:500;font-size:14px;background:#edfaf5;color:#09584a;text-align:left;padding:12px}.cells b{display:block;font-size:29px;line-height:1.25}.cells button.bad{background:#fff0df;color:#94440f}.cells button.on{box-shadow:inset 0 0 0 2px currentColor}.dots{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 0}.dots i{background:currentColor;opacity:.65;border-radius:100%;width:6px;height:6px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin:22px 0}.stats b{display:block;font-size:28px;letter-spacing:-.03em}.stats small,small{font-size:13px;color:#646c68}.stats div{border-top:1px solid #dfe5e0;padding-top:13px}.bill{padding:16px 20px;background:#163d35;border-radius:16px;color:white}.bill b{font-size:28px;font-weight:550}.bill p{color:#e8fff7;font-size:14px}.warn{color:#ffd89e}
+section{padding:30px 0;border-top:1px solid #dce4df;margin-top:25px}.tabs{justify-content:flex-start;gap:6px}.bars{display:grid;grid-template-columns:repeat(8,1fr);margin:24px 0 16px;align-items:end}.bars button{display:flex;flex-direction:column;align-items:center;justify-content:end;position:relative;border-radius:0;background:none;color:#444;font-size:13px;padding:0}.stick{position:relative;width:65%;background:#b9dcd2;border-radius:6px 6px 0 0;margin:6px 0}.bars .over .stick{background:repeating-linear-gradient(135deg,#efd5bc 0,#efd5bc 5px,#faebdc 5px,#faebdc 9px)}.bars button.on .stick,.bars button:hover .stick{background:#007459}.bars button.on{font-weight:700;color:#006e55}.bars button.over.on .stick{background:#bb6729}.entry{font-size:15px;display:grid;grid-template-columns:86px minmax(0,1fr) 140px;gap:18px;padding:16px 8px;border-top:1px solid #e2e6e4}.entry.bad{background:#fffaf5}.entry em{display:block;font-style:normal;color:#77572a}.entry small{display:block}.cases{margin-top:18px}.reset{color:#086650;background:none;padding:0 4px}
+@media(max-width:730px){.controls,.grid{grid-template-columns:1fr;gap:24px}.controls{padding:16px}.bars{gap:5px}.entry{grid-template-columns:51px 1fr;gap:9px}.entry div:last-child{grid-column:2}.cells{font-size:12px;gap:5px}.cells button{font-size:13px;padding:9px}.tabs button,select{font-size:13px;padding:7px 11px}.row{gap:7px}.stats{gap:14px}.choice{align-items:start}header{font-size:13px}.grid{gap:15px}}
+</style>
+<main>
+<header><a href="index.html#28.3">← 第二十八章 · 错误的代价</a><button id="reset" class="reset">重置实验 ↻</button></header>
+<h1>漏掉一条，值多少次误报？</h1>
+<p>24 条冲印店消息里，8 条需要赶在付印前给店员看。分数越高越靠前。移动门槛，决定哪些消息亮灯。所有记录均为教学模拟，分数不代表概率。</p>
+<div class=controls>
+<div><div class=row><label for="slider">达到 <output id=level></output> 分就提醒</label><div class="tabs"><button id="a">A · 70 分</button><button id="b">B · 60 分</button></div></div><input id=slider type=range min=30 max=100 step=10 value=70><div class="row range"><span>30 全部提醒</span><span>100 都不提醒</span></div></div>
+<div><div class=row><label for=cost>漏报一次 <span id=lost></span> 分钟</label><small>误报 2 分钟</small></div><input id=cost type=range min=0 max=40 step=2 value=20><div class=row><label for=cap>店员最多看 <span id=limit></span> 条</label><select aria-label="评分轮次" id=run><option value="0">第一轮</option><option value="1">第二轮</option><option value="2">第三轮</option></select></div><input type=range id=cap min=0 max=24 step=1 value=14></div>
+</div>
+<div class=grid>
+<div><h2>四格表 · 点数字看原话</h2>
+<div class=cells><span></span><span>程序亮灯</span><span>程序没亮灯</span><span>应该看</span><button data-k=tp></button><button data-k=fn class=bad></button><span>不用看</span><button data-k=fp class=bad></button><button data-k=tn></button></div>
+<div class=bill aria-live=polite id=bill></div>
+</div>
+<div><h2>分数是怎么算的</h2><div class=stats id=stats></div><p id=note></p></div>
+</div>
+<section><h2>在能看完的前提下，哪一档最省时间？</h2><p>柱子越低，错误带来的额外用时越少。橙色超出店员容量。点任意一档切换。</p><div id=bars class=bars></div><p id=result></p></section>
+<section id=list><div class=choice><h2>从一条消息查起</h2><select id=filter aria-label="按类型查看"><option value="all">全部消息</option><option value="wrong" selected>全部错题</option><option value="fn">漏报</option><option value="fp">误报</option><option value="tp">正确提醒</option><option value="tn">正确放行</option></select></div><div class=cases id=cases></div>
+<small>数据与资料包 27 号目录一致。只计算误报和漏报带来的额外时间，不含日常处理成本。容量是可行性条件，超额提醒不会自动转成漏报。</small></section>
+</main><script>
+const rows=__ROWS__, $=id=>document.getElementById(id), labels={tp:'正确提醒',fn:'漏报',fp:'误报',tn:'正确放行'},levels=[30,40,50,60,70,80,90,100]
+function calc(t){
+ let counts={tp:0,fn:0,fp:0,tn:0}
+ let items=rows.map(r=>{let score=r.s[+$('run').value],k=r.gold?(score>=t?'tp':'fn'):(score>=t?'fp':'tn');counts[k]++;return {...r,score,k}})
+ const {tp,fp,fn,tn}=counts
+ return {t,counts,items,minutes:fn*Number($('cost').value)+fp*2,num:tp+fp}
+}
+function show(){
+ const t=+$('slider').value, c=+$('cap').value, loss=+$('cost').value, f=$('filter').value
+ const {counts,items,minutes,num}=calc(t),{tp,fn,fp,tn}=counts
+ $('level').textContent=t;$('lost').textContent=loss;$('limit').textContent=c
+ $('a').classList.toggle('on',t===70);$('b').classList.toggle('on',t===60)
+ document.querySelectorAll('[data-k]').forEach(b=>{let k=b.dataset.k;b.classList.toggle('on',k===f);b.innerHTML='<b>'+counts[k]+'</b>'+labels[k]+' · '+k.toUpperCase()+'<span class=dots>'+'<i></i>'.repeat(counts[k])+'</span>'})
+ $('bill').innerHTML='<div class=row><b>'+(num>c?'若全部处理，':'')+minutes+' 分钟</b><span class="'+(num>c?'warn':'')+'">提醒 '+num+' 条，'+(num>c?'超出 '+(num-c)+' 条':'还能看 '+(c-num)+' 条')+'</span></div><p>'+fn+' 次漏报 × '+loss+' ＋ '+fp+' 次误报 × 2</p>'
+ $('stats').innerHTML=[['准确率',tp+tn,24,'全部判断中答对的'],['查准率',tp,num,'提醒中确实需要看的'],['召回率',tp,tp+fn,'该看且被找回的占比'],['F1',2*tp,2*tp+fp+fn,'2 × TP ÷ (2 × TP + FP + FN)']].map(([k,v,d,z])=>'<div>'+k+'<b>'+(d?(100*v/d).toFixed(2)+'%':'未定义')+'</b><small>'+v+' / '+d+'<br>'+z+'</small></div>').join('')
+ $('note').textContent=num===0?'没有发出提醒，查准率没有分母。8 条该提醒的却全部漏掉。':'门槛 '+t+' 分时，程序发出 '+num+' 条提醒，其中 '+fp+' 条误报。该提醒的 8 条里，漏报 '+fn+' 条。'+(num>c?'另有 '+(num-c)+' 条提醒超出容量。哪些被处理过，要看店员的操作记录。':'提醒量在容量内。')
+ const opts=levels.map(calc),max=Math.max(...opts.map(o=>o.minutes)),best=Math.min(...opts.filter(o=>o.num<=c).map(o=>o.minutes))
+ $('bars').innerHTML=opts.map(o=>'<button class="'+(o.num>c?'over ':'')+(o.t===t?'on':'')+'" data-t="'+o.t+'" aria-label="'+o.t+' 分，'+o.minutes+' 分钟，提醒 '+o.num+' 条">'+o.minutes+'′<span class=stick style="height:'+Math.max(3,140*o.minutes/max)+'px"></span>'+o.t+' 分</button>').join('')
+ $('result').textContent='按这轮的评分，容量为 '+c+' 条时，最省时的是 '+opts.filter(o=>o.num<=c&&o.minutes===best).map(o=>o.t).join('、')+' 分，额外用时 '+best+' 分钟。若最省时的档位仍会漏掉关键消息，还要单独设漏报底线。'
+ $('cases').innerHTML=items.filter(r=>f==='all'||r.k===f||(f==='wrong'&&r.k[0]==='f')).map(r=>'<div class="entry '+(r.k[0]==='f'?'bad':'')+'"><div>'+r.id+'<small>'+r.score+' 分</small></div><div>'+(r.history!=='—'?'<small>'+r.history+'</small>':'')+r.message+'<em>参考判断：'+r.reason+'</em></div><div>'+labels[r.k]+'<small>应'+(r.gold?'提醒':'放行')+' · 实际'+(r.score>=t?'提醒':'放行')+'</small></div></div>').join('')||'这一类暂时没有记录。'
+}
+document.querySelectorAll('input,select').forEach(node=>node.oninput=show)
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{$('filter').value=b.dataset.k;show();$('list').scrollIntoView()})
+$('bars').onclick=e=>{const b=e.target.closest('button');if(b){$('slider').value=b.dataset.t;show()}}
+$('a').onclick=()=>{$('slider').value=70;show()};$('b').onclick=()=>{$('slider').value=60;show()}
+$('reset').onclick=()=>{for(const [k,v] of Object.entries({slider:70,cost:20,cap:14,run:0,filter:'wrong'}))$(k).value=v;show()}
+show()
+</script></html>

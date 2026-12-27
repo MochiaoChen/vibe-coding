@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 281" width="720" height="281" role="img" aria-labelledby="fig3title">
+<title id="fig3title">甲 8 乙 6，误给甲加一分后甲 9 乙 6，换边后乙 6 甲 9，撤销上一分后乙 6 甲 8。</title>
+<defs>
+ <g id="f3board">
+   <path d="M-66 76H66M-52 76V202m104-126V202M-62 202H62" fill="none" stroke="#273833" stroke-width="4" stroke-linecap="round"/>
+   <path d="M-57 204H57" fill="none" stroke="#cbd9d3" stroke-width="5" stroke-linecap="round"/>
+   <path d="M-61 193H61" stroke="#273833" stroke-width="3"/>
+ </g>
+ <g id="f3team">
+   <rect x="-29" y="82" width="58" height="105" rx="7" fill="currentColor"/>
+   <path d="M-29 116H29" stroke="#fff" stroke-opacity=".36" stroke-width="1.5"/>
+   <path d="M-16 74V87M16 74V87" stroke="#273833" stroke-width="5" stroke-linecap="round"/>
+   <path d="M-16 74V86M16 74V86" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+ </g>
+ <g id="f3a"><use href="#f3team" color="#087b62"/><text y="108" fill="white">甲</text></g>
+ <g id="f3b"><use href="#f3team" color="#335685"/><text y="108" fill="white">乙</text><text y="168" font-size="47" font-weight="600" fill="white">6</text></g>
+ <g id="f3next" stroke="#899a93" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M-4-8L4 0L-4 8"/></g>
+</defs>
+<rect width="720" height="281" rx="20" fill="#f4f7f6"/>
+<g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#162723">
+<g font-weight="600">
+<text x="102" y="44">起始比分</text><text x="274" y="44">甲误加 1 分</text><text x="446" y="44">交换场地</text><text x="618" y="44">撤销上一分</text>
+</g>
+<use href="#f3board" x="102"/><use href="#f3board" x="274"/><use href="#f3board" x="446"/><use href="#f3board" x="618"/>
+<use href="#f3a" x="70"/><use href="#f3b" x="134"/>
+<use href="#f3a" x="242"/><use href="#f3b" x="306"/>
+<use href="#f3b" x="414"/><use href="#f3a" x="478"/>
+<use href="#f3b" x="586"/><use href="#f3a" x="650"/>
+<g fill="#fff" font-size="47" font-weight="600"><text x="70" y="168">8</text><text x="242" y="168">9</text><text x="478" y="168">9</text><text x="650" y="168">8</text></g>
+<use href="#f3next" x="188" y="143"/><use href="#f3next" x="360" y="143"/><use href="#f3next" x="532" y="143"/>
+<g fill="#4c5c56" font-size="19"><text x="102" y="248">甲在左边</text><text x="274" y="248" fill="#97541e">加给了甲</text><text x="446" y="248">甲到右边</text><text x="618" y="248" fill="#087b62" font-weight="600">从甲扣回</text></g>
+</g></svg>

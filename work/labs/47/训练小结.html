@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>训练小结 · 第 47 章</title>
+<style>
+* { box-sizing:border-box }
+:root { --ink:#142f27; --quiet:#526961; --line:#d4e2db; --green:#006e52; --pale:#edf7f2 }
+body { margin:0; color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+main { width:min(740px,91%); margin:clamp(22px,6vw,62px) auto }
+h1,h2,h3,p { margin:0 }
+header { position:relative; overflow:hidden; padding-bottom:22px }
+.track { position:absolute; right:-6px; top:2px; width:min(33%,206px); z-index:-1 }
+.overline { color:var(--green); letter-spacing:.08em; font-size:13px; font-weight:650 }
+h1 { font-size:clamp(31px,6vw,44px); line-height:1.25; letter-spacing:-.025em; margin:7px 0 14px }
+h2 { font-size:21px; line-height:1.45 }
+h3 { font-size:16px }
+.hint,footer { color:var(--quiet); font-size:14px }
+.choose, .save, #attention { border-radius:16px; padding:clamp(16px,3vw,24px) }
+.choose { background:var(--pale); display:flex; justify-content:space-between; align-items:center; gap:12px }
+button,.pick { display:inline-flex; align-items:center; justify-content:center; gap:9px; color:white; font:inherit; font-weight:570; border:0; background:var(--green); border-radius:10px; padding:10px 18px; min-height:47px; cursor:pointer; position:relative }
+button:hover:enabled,.pick:hover { background:#00523e }
+button:disabled { color:#61736d; background:#e1eae5; cursor:default }
+button:focus-visible,input:focus-visible,.pick:focus-within,summary:focus-visible { outline:3px solid #379b83; outline-offset:4px }
+.pick input { position:absolute; opacity:0; inset:0; width:100%; height:100%; cursor:pointer }
+details { margin-top:19px; color:var(--quiet); font-size:15px }
+summary { cursor:pointer; color:var(--ink); font-weight:600 }
+details p { margin-top:7px }
+#attention { color:#7d321e; background:#fff2e9; margin-top:20px }
+#attention p { margin-top:6px; white-space:pre-line }
+#report { margin-top:24px }
+table { margin:10px 0 15px; width:100%; border-collapse:collapse; text-align:right }
+th,td { padding:12px 7px; border-bottom:1px solid var(--line) }
+th:first-child { text-align:left; padding-left:0 }
+th:last-child,td:last-child { padding-right:0 }
+thead { color:var(--quiet); font-size:14px }
+td:last-child { color:var(--green); font-weight:650 }
+#trace { color:var(--quiet); white-space:pre-line; line-height:1.85; font-size:15px }
+.save { border:1px solid var(--line); margin-top:20px }
+.check { display:flex; align-items:flex-start; gap:9px; margin:13px 0; cursor:pointer }
+.check input { accent-color:var(--green); margin:4px 0 0; width:19px; height:19px; flex:none }
+footer { margin-top:28px; padding-top:15px; border-top:1px solid var(--line) }
+@media (max-width:560px) {
+ .choose { flex-direction:column; align-items:stretch }
+ button { width:100% }
+ th,td { padding:11px 3px; font-size:14px }
+ .track { top:6px; width:30% }
+}
+.demos { display:flex; gap:7px; margin-top:12px; flex-wrap:wrap }
+.demos button { color:var(--green); border:1px solid var(--line); background:#fff; font-size:14px; flex:1; min-height:43px; padding:6px; white-space:nowrap }
+.demos button[aria-pressed=true],.demos button:hover:enabled { background:var(--pale); border-color:var(--green) }
+@media (max-width:370px){.demos button{font-size:13px;padding:5px 1px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="track" viewBox="0 0 212 86" fill="none" aria-hidden="true">
+      <g stroke="#acd6c1" stroke-width="1.5">
+        <path d="M25 80Q25 6 99 6H220"/>
+        <path d="M35 80Q35 16 99 16H220"/>
+        <path d="M45 80Q45 26 99 26H220"/>
+        <path d="M55 80Q55 36 99 36H220"/>
+        <path d="M65 80Q65 46 99 46H220"/>
+        <path d="M75 80Q75 56 99 56H220"/>
+        <path d="M177 5V57"/>
+      </g>
+      <g fill="#007353"><circle cx="129" cy="21" r="4"/><circle cx="97" cy="41" r="4"/></g>
+    </svg>
+    <p class="overline">第 47 章　/　本地练习</p>
+    <h1>训练小结</h1>
+    <p>核对重复记录，分别算出甲、乙两组每次训练的平均用时。</p>
+  </header>
+  <section class="choose" aria-label="读取训练记录">
+    <div>
+      <h3 id="status" role="status">先选一张训练表</h3>
+      <p class="hint" id="source">可以选自己的文件，或依次点下方三张样表。</p>
+    </div>
+    <label class="pick">
+      <svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" fill="none" aria-hidden="true">
+        <path d="M2 15.5V5a1 1 0 0 1 1-1h5l2 2h6a1 1 0 0 1 1 1v2M2 16l2-7h14.5l-2 7z"/>
+      </svg>
+      <span id="pickText">选择 CSV 文件</span>
+      <input id="file" type="file" accept=".csv,text/csv">
+    </label>
+  </section>
+  <div class="demos" role="group" aria-label="按顺序尝试三张样表">
+    <button type="button" aria-pressed="false">1　原表</button>
+    <button type="button" aria-pressed="false">2　冲突</button>
+    <button type="button" aria-pressed="false">3　修正</button>
+  </div>
+  <noscript>请用启用了 JavaScript 的浏览器打开这份 HTML。</noscript>
+  <section id="attention" role="alert" hidden>
+    <h2>请先核对原表</h2>
+    <p id="reason"></p>
+  </section>
+  <section id="report" aria-label="核对结果" hidden>
+    <h2>分组成绩</h2>
+    <table>
+      <thead><tr><th scope="col">组别</th><th scope="col">完成次数</th><th scope="col">合计（秒）</th><th scope="col">平均（秒）</th></tr></thead>
+      <tbody id="scores"></tbody>
+    </table>
+    <h3>逐笔核对</h3>
+    <p id="trace"></p>
+    <div class="save">
+      <h3>保存小结</h3>
+      <p class="hint">本页无法检查磁盘上是否已有同名文件。检查保存位置，浏览器自动保存时请看「下载」。有同名文件就停下，不要覆盖。</p>
+      <label class="check"><input id="consent" type="checkbox" autocomplete="off">我已确认保存位置没有「训练小结.md」，同意新建。</label>
+      <button id="save" type="button" disabled>下载训练小结.md</button>
+      <p id="notice" class="hint" role="status"></p>
+    </div>
+  </section>
+  <details>
+    <summary>怎样准备另一张表？</summary>
+    <p>可以用「45 → 入门练习 → 训练.csv」的副本。保留第一行和五列顺序。表头依次是「记录号、姓名、组别、用时秒、状态」。用英文逗号分列，保存为 UTF-8 编码的 CSV。</p>
+    <p>记录号写三位数字，如 005。组别填甲或乙。「完成」要有大于零的秒数，最多两位小数。「请假」可以不填用时。保留空单元格两边的逗号。</p>
+    <p>同号会逐列比较原文，连「33」和「33.00」都要先确认。不同号分开计次，即使姓名相同。没有成绩的组不算平均数。</p>
+  </details>
+  <footer>文件只在这个页面里读取。换表会清空旧结果，关掉页面即可结束。原表不会被改写。</footer>
+</main>
+<script>
+'use strict';
+const columns = ['记录号', '姓名', '组别', '用时秒', '状态'];
+const reportName = '训练小结.md';
+const byId = id => document.getElementById(id);
+
+// 所有提示都只用固定列名、核过格式的记录号和行号，不把原文带回页面。
+class TableError extends Error {}
+function stop(message) {
+  throw new TableError(message);
+}
+
+// 用引号包住的逗号和换行属于一个格子。记下每条记录在文件中开始的行号。
+function parseCSV(text) {
+  const rows = [];
+  let i = 0;
+  let line = 1;
+  while (i < text.length) {
+    const start = line;
+    const fields = [];
+    while (true) {
+      let cell = '';
+      if (text[i] === '"') {
+        i++;
+        while (true) {
+          if (i >= text.length) stop('第 ' + start + ' 行开始的引号没有配对。');
+          const c = text[i++];
+          if (c === '"') {
+            if (text[i] !== '"') break;
+            i++;
+          }
+          if (c === '\n' || (c === '\r' && text[i] !== '\n')) line++;
+          cell += c;
+        }
+      } else {
+        const begin = i;
+        while (i < text.length && !',\r\n'.includes(text[i])) {
+          if (text[i] === '"') stop('第 ' + start + ' 行有位置不对的双引号。');
+          i++;
+        }
+        cell = text.slice(begin, i);
+      }
+      fields.push(cell);
+      if (text[i] === ',') {
+        i++;
+        continue;
+      }
+      if (i < text.length) {
+        if (text[i] !== '\r' && text[i] !== '\n') stop('第 ' + start + ' 行的引号后应接逗号或换行。');
+        if (text[i++] === '\r' && text[i] === '\n') i++;
+        line++;
+      }
+      break;
+    }
+    if (fields.length !== columns.length) stop('第 ' + start + ' 行应有五列。请检查逗号、空白行和引号。');
+    rows.push({ line:start, fields });
+  }
+  const header = rows.shift();
+  if (!header || columns.some((name, index) => header.fields[index] !== name)) {
+    stop('请检查第一行的表头及顺序，应为「' + columns.join(',') + '」。');
+  }
+  return rows;
+}
+
+function uniqueRecords(rows) {
+  const first = new Map();
+  const repeats = new Set();
+  const conflicts = [];
+  for (const row of rows) {
+    const id = row.fields[0];
+    if (!/^[0-9]{3}$/.test(id)) stop('第 ' + row.line + ' 行的记录号须为三位数字，开头的零也要保留。');
+    const prior = first.get(id);
+    if (!prior) {
+      first.set(id, row);
+      continue;
+    }
+    const differences = columns.filter((_, index) => row.fields[index] !== prior.fields[index]);
+    if (differences.length) {
+      conflicts.push('记录号 ' + id + '，第 ' + prior.line + ' 行与第 ' + row.line + ' 行的「' + differences.join('」「') + '」不同。');
+    } else {
+      repeats.add(id);
+    }
+  }
+  if (conflicts.length) stop(conflicts.join('\n') + '\n请先核对同号记录。行号从表头所在的第 1 行算起。');
+  return { records:[...first.values()], repeats:[...repeats] };
+}
+
+// 全程用整数保存百分之一秒。只在求平均时根据余数决定是否进一。
+function readTime(value, line) {
+  if (!/^[0-9]+(?:\.[0-9]{1,2})?$/.test(value)) {
+    stop('第 ' + line + ' 行标为完成，请填写正数秒，最多两位小数。');
+  }
+  const [whole, fraction = ''] = value.split('.');
+  const units = BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0'));
+  if (units === 0n) stop('第 ' + line + ' 行标为完成，用时必须大于零。');
+  return units;
+}
+
+function seconds(units, count = 1) {
+  const divisor = BigInt(count);
+  const rounded = units / divisor + (units % divisor * 2n >= divisor ? 1n : 0n);
+  return String(rounded / 100n) + '.' + String(rounded % 100n).padStart(2, '0');
+}
+
+function summarize(rows) {
+  const { records, repeats } = uniqueRecords(rows);
+  const groups = ['甲', '乙'].map(name => ({ name, ids:[], sum:0n }));
+  const leave = [];
+  for (const row of records) {
+    const [id, , groupName, time, state] = row.fields;
+    const group = groups.find(item => item.name === groupName);
+    if (!group) stop('第 ' + row.line + ' 行的组别应为甲或乙。');
+    if (state === '请假') {
+      leave.push(id);
+      continue;
+    }
+    if (state !== '完成') stop('第 ' + row.line + ' 行的状态应为完成或请假，请核实。');
+    group.sum += readTime(time, row.line);
+    group.ids.push(id);
+  }
+  const scores = groups.map(group => {
+    const count = group.ids.length;
+    return [group.name + '组', count, seconds(group.sum), count ? seconds(group.sum, count) : '暂无成绩'];
+  });
+  const list = ids => ids.join('、') || '无';
+  const removed = rows.length - records.length;
+  const trace = [
+    '原表 ' + rows.length + ' 行（不含表头），剔除 ' + removed + ' 行重复，' + leave.length + ' 次请假，最终计入 ' + (records.length - leave.length) + ' 次。',
+    '重复记录号　' + list(repeats),
+    '请假记录号　' + list(leave),
+    ...groups.map(group => group.name + '组计入　' + list(group.ids))
+  ];
+  return { scores, trace };
+}
+
+function display(result) {
+  for (const cells of result.scores) {
+    const tr = byId('scores').insertRow();
+    cells.forEach((value, index) => {
+      const cell = document.createElement(index === 0 ? 'th' : 'td');
+      if (index === 0) cell.scope = 'row';
+      cell.textContent = value;
+      tr.append(cell);
+    });
+  }
+  byId('trace').textContent = result.trace.join('\n');
+  byId('report').hidden = false;
+}
+
+function markdown(result) {
+  return [
+    '# 训练小结', '',
+    '| 组别 | 完成次数 | 合计（秒） | 平均（秒） |',
+    '| --- | ---: | ---: | ---: |',
+    ...result.scores.map(cells => '| ' + cells.join(' | ') + ' |'),
+    '', '## 逐笔核对', '',
+    ...result.trace.map(line => '- ' + line), ''
+  ].join('\n');
+}
+
+let current = null;
+let selection = 0;
+function clearPrevious() {
+  current = null;
+  byId('report').hidden = true;
+  byId('attention').hidden = true;
+  byId('reason').textContent = '';
+  byId('scores').replaceChildren();
+  byId('trace').textContent = '';
+  byId('notice').textContent = '';
+  byId('consent').checked = false;
+  byId('save').disabled = true;
+}
+
+const demos = {"1-原表.csv": "记录号,姓名,组别,用时秒,状态\r\n001,叶青,甲,32,完成\r\n002,周川,甲,35,完成\r\n003,叶青,乙,29,完成\r\n004,小雨,乙,,请假\r\n005,周川,甲,33,完成\r\n005,周川,甲,33,完成\r\n", "2-冲突.csv": "记录号,姓名,组别,用时秒,状态\r\n001,叶青,甲,32,完成\r\n002,周川,甲,35,完成\r\n003,叶青,乙,29,完成\r\n004,小雨,乙,,请假\r\n005,周川,甲,33,完成\r\n005,周川,甲,31,完成\r\n", "3-修正.csv": "记录号,姓名,组别,用时秒,状态\r\n001,叶青,甲,32,完成\r\n002,周川,甲,35,完成\r\n003,叶青,乙,29,完成\r\n004,小雨,乙,,请假\r\n005,周川,甲,31,完成\r\n005,周川,甲,31,完成\r\n"};
+const samples = [...document.querySelectorAll('.demos button')];
+samples.forEach((button,i) => {
+  const name = Object.keys(demos)[i];
+  button.addEventListener('click', () => readSheet(new File([demos[name]], name),i));
+});
+byId('file').addEventListener('change', event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = '';
+  readSheet(file);
+});
+async function readSheet(file, sampleIndex = -1) {
+  samples.forEach((button,i) => button.setAttribute('aria-pressed', String(i === sampleIndex)));
+  const ticket = ++selection;
+  clearPrevious();
+  const sample = ['1-原表.csv', '2-冲突.csv', '3-修正.csv', '训练.csv'].includes(file.name);
+  byId('source').textContent = '第 ' + ticket + ' 次选表' + (sample ? '　' + file.name : '');
+  byId('status').textContent = '正在核对…';
+  byId('pickText').textContent = '重新选表';
+  try {
+    const bytes = await file.arrayBuffer();
+    if (ticket !== selection) return;
+    const text = new TextDecoder('utf-8', { fatal:true }).decode(bytes);
+    current = summarize(parseCSV(text));
+    display(current);
+    byId('status').textContent = '已核对，等你确认保存';
+  } catch (error) {
+    if (ticket !== selection) return;
+    clearPrevious();
+    byId('status').textContent = '本次没有生成小结';
+    byId('reason').textContent = error instanceof TableError ? error.message : '文件无法读取。请用 UTF-8 编码另存为 CSV，重新选择。';
+    byId('attention').hidden = false;
+  }
+}
+
+byId('consent').addEventListener('change', event => {
+  byId('save').disabled = !current || !event.target.checked;
+});
+
+byId('save').addEventListener('click', () => {
+  if (!current || !byId('consent').checked) return;
+  const data = new Blob([markdown(current)], { type:'text/markdown;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(data);
+  link.download = reportName;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  byId('save').disabled = true;
+  byId('consent').checked = false;
+  byId('status').textContent = '请核对浏览器的下载记录';
+  byId('notice').textContent = '已请求下载。请在浏览器的下载记录中核对文件名与保存位置。若已存在同名文件，请取消覆盖。';
+});
+</script>
+</body>
+</html>

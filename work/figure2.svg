@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 296" width="720" height="296" role="img" aria-labelledby="fig2title">
+<title id="fig2title">播放进度从第 8 分钟调到第 17 分钟，保存后文件更新，退出重开时可以从文件读回进度。</title>
+<defs>
+  <marker id="f2arrow" orient="auto" markerWidth="6" markerHeight="8" refX="5" refY="4"><path d="M1 1L5 4L1 7" fill="none" stroke="#087b62" stroke-width="1.5" stroke-linejoin="round"/></marker>
+  <g id="f2player">
+    <rect x="-74" y="-32" width="148" height="64" rx="14" fill="#fff" stroke="#273833" stroke-width="2"/>
+    <circle cx="-47" cy="-6" r="13" fill="#087b62"/>
+    <path d="M-50-10v8m6-8v8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="18" y="1" font-size="23" font-weight="600">17:00</text>
+    <path d="M-55 16H55" stroke="#d7e3df" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-55 16H7" stroke="#087b62" stroke-width="4" stroke-linecap="round"/>
+    <circle cy="16" cx="7" r="5" fill="#087b62"/>
+  </g>
+  <g id="f2file" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-12-16H3L13-6V16H-12Z" fill="white"/><path d="M3-15V-6H12M-5 1H6M-5 8H4"/>
+  </g>
+</defs>
+<rect width="720" height="296" rx="20" fill="#f4f7f6"/>
+<g font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="20" text-anchor="middle" fill="#162723">
+<g font-weight="600"><text x="203" y="43">拖动进度条</text><text x="400" y="43">保存进度</text><text x="597" y="43">退出后重开</text></g>
+<path d="M301 26V266M499 26V266" stroke="#d3dfdb" stroke-width="1.5"/>
+<g fill="#50605b"><text x="63" y="114">内存里</text><text x="63" y="241">文件里</text></g>
+<use href="#f2player" x="203" y="107"/><use href="#f2player" x="400" y="107"/><use href="#f2player" x="597" y="107"/>
+<g stroke="#087b62" stroke-width="2.5" marker-end="url(#f2arrow)" fill="none"><path d="M400 155V201"/><path d="M597 201V155"/></g>
+<g fill="#087b62" font-size="19"><text x="434" y="184">写入</text><text x="631" y="184">读回</text></g>
+<g fill="#926030" font-size="19"><text x="203" y="184">还没保存</text></g>
+<use href="#f2file" color="#926030" x="164" y="233"/><use href="#f2file" color="#087b62" x="361" y="233"/><use href="#f2file" color="#087b62" x="558" y="233"/>
+<g font-weight="600" font-size="23" fill="#087b62"><text x="223" y="241" fill="#926030">08:00</text><text x="420" y="241">17:00</text><text x="617" y="241">17:00</text></g>
+</g></svg>

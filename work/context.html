@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>模型到底看见了什么？ · 零基础 Vibe Coding 指南</title>
+<style>
+:root{--ink:#131917;--sub:#59635f;--rule:#dfE5e2;--green:#087b62;--blue:#205ec6;--mint:#f0faf6;--gold:#a55012}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+main{max-width:1150px;padding:0 36px 36px;margin:auto}
+header,.row,button,summary,.controls,.status,.key,.meta,.line,.back,.badge,.toggle,.brand{display:flex;align-items:center}
+header,.row{justify-content:space-between;gap:12px}header{padding:19px 0;border-bottom:1px solid var(--rule);font-size:14px}.brand{gap:10px;font-weight:600}.logo,.icon{width:20px;height:20px;flex:none}svg{display:block}.logo{width:28px;height:28px}
+button,input{font:inherit;color:inherit}button,summary,label,input{cursor:pointer}button{display:inline-flex;justify-content:center;gap:7px;background:white;border:1px solid #cdd7d2;border-radius:12px;padding:10px 16px;font-size:15px;font-weight:560;line-height:1.5;transition:background .18s;touch-action:manipulation}button:hover{background:#f2f6f4}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #62aaff;outline-offset:3px}.link{padding:6px 2px;border:0;background:transparent;color:var(--sub);font-size:14px;white-space:nowrap}.link:hover{color:var(--green);background:none}.link .icon,.read .icon{width:17px;height:17px}.read{background:var(--green);color:white;border-color:transparent}.read:hover{background:#056a54}.read[aria-disabled=true]{background:#e6eae9;color:#58605d}
+.intro{padding:36px 0 28px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.2vw,49px);letter-spacing:-.046em;font-weight:680;line-height:1.3}.intro p{margin-top:10px;color:var(--sub);font-size:17px;max-width:55em}.intro strong{color:var(--ink);font-weight:600}
+.canvas{display:grid;grid-template-columns:35% 65%;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.file{position:relative;min-width:0;padding:24px 37px 24px 0;border-right:1px solid var(--rule)}h2{font-size:19px;letter-spacing:-.03em;font-weight:620}.sub{color:var(--sub);font-size:13px}.paperzone{background:radial-gradient(circle at center,#c3d5ec 0.7px,transparent .9px) 50% 50% /13px 13px;position:relative;padding:13px 0 19px;margin:11px 0 8px;overflow:hidden}
+.sheet{width:205px;height:155px;background:white;margin:auto;border:1px solid #c2d1e3;border-radius:7px 7px 14px 14px;box-shadow:0 6px 14px #25588810;display:flex;flex-direction:column;padding:18px 20px;position:relative;isolation:isolate}
+.paperzone:before,.paperzone:after{content:"";display:block;position:absolute;width:205px;height:149px;transform:rotate(-5deg);background:#e7f0ff;border:1px solid #cadeff;top:17px;left:50%;margin-left:-103px;border-radius:10px}.paperzone:after{transform:rotate(5deg);background:#f1f6ff;z-index:0}.sheet{z-index:1}.fileName{font-size:13px;color:var(--blue);display:flex;align-items:center;gap:4px}.fileName .icon{width:17px;height:17px}.sheet strong{font-size:29px;font-weight:600;letter-spacing:-.04em;white-space:nowrap}.sheet .meta{border-top:1px solid #e4e8ef;padding-top:11px;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--sub)}.badge{border-radius:5px;padding:1px 6px;color:var(--blue);background:#e8f1ff;font-weight:600;font-size:12px}
+.controls{gap:10px}.controls button{flex-grow:1;padding-inline:10px}.toggle{gap:8px;justify-content:center;font-size:13px;color:#58625e;margin-top:14px}.toggle input{appearance:none;margin:0;width:31px;height:18px;background:#bbc6c1;border-radius:15px;padding:3px;transition:background .2s}.toggle input:checked{background:#218975}.toggle input:before{content:'';display:block;background:white;border-radius:50%;width:12px;height:12px;box-shadow:0 1px 3px #0001;transition:transform .16s}.toggle input:checked:before{transform:translateX(13px)}
+.bridge{position:absolute;right:-17px;top:49%;background:white;z-index:2;border:1px solid var(--rule);color:var(--green);border-radius:50%;padding:6px}
+.panel{padding:24px 0 24px 38px;min-width:0}.panel .link{color:var(--green)}.sliderRow{display:flex;gap:15px;align-items:center;margin:10px 0 15px;min-height:28px;font-size:14px;color:var(--sub)}.sliderRow span{white-space:nowrap}.sliderRow b{color:var(--green);font-size:16px}input[type=range]{margin:0;min-width:60px;flex:1;accent-color:var(--green)}
+#items{--height:43px;position:relative;padding:2px 0;font-size:14px}
+.frame{z-index:0;border:1.5px solid var(--green);background:var(--mint);position:absolute;left:0;right:0;bottom:2px;border-radius:12px;transition:height .2s}.line{gap:11px;padding:0 14px;position:relative;height:var(--height)}.line+.line:before{content:"";position:absolute;left:14px;right:14px;top:0;border-top:1px solid #e0ede8}.line.first:before{display:none}.line.out:before{border-color:#f1f1f1}.line.out,.line.out .who,.line.out strong{color:#818a87}.num{color:#77847e;font-size:12px;font-variant-numeric:tabular-nums}.who{white-space:nowrap;font-size:13px;color:#52605b;display:inline-block;min-width:50px}.line.tool .who{color:var(--blue)}.line.out.tool .who{color:#818a87}.line.ask,.line.ask .who{font-weight:600;color:var(--ink)}.line .state{font-size:12px;color:var(--green);white-space:nowrap;display:flex;gap:5px;align-items:center;margin-left:auto}.line.out .state{color:#77817d}.line .state .icon{width:15px;height:15px}.line .copy{white-space:nowrap}.line .copy strong{font-weight:600}.line .version{font-size:12px;font-weight:600;color:var(--blue);margin-right:5px}.line.out .version{color:#818a87}.caption{color:var(--sub);font-size:13px;margin-top:11px;display:flex;align-items:baseline;gap:8px}.caption:before{width:10px;height:10px;border:1.5px solid var(--green);border-radius:3px;content:'';background:var(--mint);flex-shrink:0}
+.answer{display:grid;grid-template-columns:35% 65%;align-items:start;padding:24px 0;border-bottom:1px solid var(--rule)}.verdict{padding-right:20px}.eyebrow{font-size:13px;color:var(--sub)}#answer{font-size:26px;line-height:1.5;letter-spacing:-.03em;margin-top:3px}#reason{font-size:15px;color:var(--sub);margin-top:5px}.why{padding-left:38px}.status{font-size:17px;font-weight:600;gap:7px;color:var(--green)}.warning .status{color:var(--gold)}.unknown .status{color:var(--blue)}.explain{padding:20px 0 16px;font-size:14px}.explain strong{font-weight:620}.explain p{margin:5px 0;color:var(--sub)}.explain p b{font-weight:570;color:var(--ink)}
+summary{font-weight:600;list-style:none;gap:8px}summary::-webkit-details-marker{display:none}summary:before{content:'＋';color:#65736c}details[open] summary:before{content:'－'}details{padding:14px 0;font-size:14px;border-bottom:1px solid var(--rule)}details p{margin:6px 0;color:var(--sub)}.end{padding-top:13px;color:#68736e;font-size:13px}.anim{animation:flash .45s ease-out}@keyframes flash{from{background:#d9ebff}to{background:transparent}}
+@media(min-width:861px) and (max-width:1035px){main{padding-inline:25px}.file{padding-right:26px}.panel,.why{padding-left:26px}.line .state span{display:none}.controls{gap:5px}.controls button{font-size:14px}.line{gap:8px}}
+@media(max-width:860px){main{max-width:690px;padding:0 22px 30px}.intro{padding:24px 0 18px}.intro p{font-size:15px;margin-top:6px}header{padding:13px 0}.canvas,.answer{grid-template-columns:100%}.file{padding:15px 0 16px;border-right:0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:16px}.file>h2{grid-column:1/3}.paperzone{margin:9px 0 0;grid-row:2/4;padding:12px 0}.sheet,.paperzone:before,.paperzone:after{width:156px;height:121px}.paperzone:before,.paperzone:after{left:50%;margin-left:-78px;top:12px}.sheet{padding:11px 10px}.sheet strong{font-size:24px}.sheet .meta{padding-top:6px;margin-top:5px}.controls{gap:8px;flex-direction:column;align-self:end}.controls button{width:100%;padding:8px 6px}.toggle{margin-top:8px;align-self:start}.bridge{display:none}.panel,.answer{padding:16px 0}.why{padding-left:0;margin-top:10px}.status{font-size:16px}#answer{font-size:23px}.eyebrow{display:inline-block}h2{font-size:17px}.sliderRow{margin:5px 0 8px}.caption{margin-top:9px}}
+@media(max-width:550px){main{padding:0 16px 27px}.intro{padding:14px 0}.intro p{font-size:14px}.line .state span{display:none}.line .state{gap:0}.line{gap:6px;padding:0 9px}.line .who{min-width:39px;font-size:12px}.line .num{display:none}#items{font-size:13px;--height:37px}.line .version{margin-right:3px}.link{font-size:13px}.brand{font-size:13px}.logo{width:24px;height:24px}.sliderRow{font-size:13px;gap:9px}.file{gap:0 10px}.sheet,.paperzone:before,.paperzone:after{width:138px}.paperzone:before,.paperzone:after{margin-left:-69px}.sheet{padding-inline:9px}.sheet strong{font-size:22px}.fileName{font-size:12px}.status{font-size:15px}.key{font-size:14px}#reason{font-size:14px}.row{gap:3px}.panel .link{font-size:12px}}
+@media(max-width:370px){.line .state{display:none}main{padding-inline:12px}h2{font-size:16px}.sliderRow{gap:6px}.sheet strong{font-size:20px}.file{grid-template-columns:48% 1fr}.controls button{font-size:14px}.toggle{font-size:12px}.sheet{width:124px}.sheet .meta{font-size:11px}.line .copy{white-space:normal;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></symbol>
+<symbol id="docIcon" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+<symbol id="checkIcon" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+<symbol id="minusIcon" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+<symbol id="rightIcon" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="focusIcon" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="warnIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4v-.4"/></symbol>
+</defs></svg>
+<main>
+<header><div class="brand"><svg class="logo" viewBox="0 0 32 32" fill="none" stroke="#087b62" stroke-width="2"><rect x="4" y="4" width="18" height="20" rx="5"/><rect x="10" y="10" width="18" height="18" rx="5" fill="#e1f8ef"/><path d="M15 16h8m-8 5h5"/></svg>零基础 Vibe Coding 指南</div><button class="link" id="reset"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#resetIcon"/></svg>重新开始</button></header>
+<section class="intro"><h1>模型到底看见了什么？</h1><p>朗诵比赛中，小羽读了 <strong>2 分 40 秒</strong>。改了时限，模型会改口吗？<br>换一版规则，再读一次文件。观察绿框里的变化。</p></section>
+<section class="canvas">
+<div class="file">
+<h2>电脑里的文件（模拟）</h2>
+<div class="paperzone"><div class="sheet" id="paper"><div class="fileName"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><use href="#docIcon"/></svg>比赛规则.txt</div><div class="meta"><span>每人限时</span><span class="badge" id="version">第 1 版</span></div><strong id="limit">2 分 30 秒</strong></div></div>
+<div class="controls"><button id="edit">换成第 2 版</button><button id="read" class="read"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#focusIcon"/></svg>读取文件</button></div>
+<label class="toggle"><input type="checkbox" id="permission" checked>允许工具读取</label>
+<div class="bridge" aria-hidden="true"><svg class="icon" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#rightIcon"/></svg></div>
+</div>
+<div class="panel">
+<div class="row"><h2>这次送给模型的内容</h2><button class="link" id="chat">＋ 追加一句闲聊</button></div>
+<label class="sliderRow" for="capacity"><span>上下文窗口</span><input type="range" min="1" max="8" value="4" id="capacity"><span>最多 <b id="count">4</b> 条</span></label>
+<div id="items"><div class="frame" id="frame"></div><div id="list"></div></div>
+<p class="caption" id="caption"></p>
+</div>
+</section>
+<section class="answer" id="verdict" aria-live="polite" aria-atomic="true">
+<div class="verdict"><div class="eyebrow">根据框内信息模拟作答</div><h3 id="answer">超时 10 秒</h3></div>
+<div class="why"><div class="status" id="status"></div><p id="reason"></p></div>
+</section>
+<section class="explain"><strong>再做两个小实验</strong>
+<p><b>窗口变小。</b>先读一次文件，把窗口缩到 1 条，再放大到 2 条。文件没变，哪一条信息决定了能否回答？</p>
+<p><b>工具被拒绝。</b>把窗口放到 8 条，读取文件，然后换版、关闭读取权限，再点一次「读取文件」。旧的读取结果还在吗？</p></section>
+<details><summary>为什么窗口按条数计算？</summary>
+<p>这次交给模型的材料统称为「上下文」，能容纳这些材料的空间叫「上下文窗口」。这里只练习区分三件事。文件保存了什么，工具读回了什么，这次模型拿到了什么。每次你调整设置，页面都从同一份模拟记录重新挑选内容，最后再问同一道题。聊天记录只保留最近 7 条，加上问题最多显示 8 条。</p>
+<p>为了能用眼睛数清楚，演示里每条占一个位置，位置不够就先舍去最早的记录。实际产品通常按 token（模型处理文字等内容的基本单位）计算容量，还可能保留重要指令、压缩历史、查找相关段落或重新取回资料。放大窗口未必能找回已经丢失的内容。</p>
+<p>工具读取后，程序把当时的文字放进记录。这里的判题程序只采用框内最近一次成功读回的规则，把时限和朗诵时长换算成秒再比较。核对说明还会查看当前文件。真实模型未必能选对依据，遇到冲突要请它指出用的是哪一版，并核对原文。</p>
+</details>
+<p class="end">离线教学模拟 · 未调用模型，未读取真实文件。窗口按条计数、先舍弃旧记录仅为教学简化，不代表任何厂商的实际策略。</p>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const icon=id=>'<svg class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><use href="#'+id+'Icon"/></svg>';
+const len=160,limits={1:150,2:180};
+const idle=['礼堂的暖气开了。','演出服送到了。','门票是蓝色的。','明天有彩排。','麦克风换好了。','走廊还有两把椅子。'];
+const clock=s=>Math.floor(s/60)+' 分'+(s%60?' '+s%60+' 秒':'');
+const diff=s=>s===len?'刚好用完时间':s<len?'超时 '+(len-s)+' 秒':'未超时，还剩 '+(s-len)+' 秒';
+let log,version,total,chatIndex;
+function snapshot(){return {role:'工具',version,limit:limits[version],text:'限时 '+clock(limits[version])}}
+function init(){
+ version=1;chatIndex=0;el('permission').checked=true;el('capacity').value=4;
+ log=[{role:'你',text:'请帮我核对朗诵时间。'},snapshot(),{role:'你',text:'今天有 18 位选手。'},{role:'助手',text:'需要我帮谁计时？'}];total=log.length;paint()
+}
+function add(item){log.push(item);total++;if(log.length>7)log.shift();paint(true)}
+function paint(newRow=false){
+ const size=+el('capacity').value;
+ el('version').textContent='第 '+version+' 版';el('limit').textContent=clock(limits[version]);
+ el('edit').textContent='换成第 '+(3-version)+' 版';el('count').textContent=size;
+ const items=[...log,{role:'提问',text:'小羽读了 '+clock(len)+'，超时了吗？',ask:true}];
+ const start=Math.max(0,items.length-size);
+ el('frame').style.height='calc(var(--height) * '+(items.length-start)+')';
+ el('list').innerHTML=items.map((m,i)=>{
+  const inBox=i>=start;
+  return '<div class="line'+(m.role==='工具'?' tool':'')+(inBox?'':' out')+(m.ask?' ask':'')+(i===start?' first':'')+(newRow&&i===items.length-2?' anim':'')+'"><span class="num">'+String(total-log.length+i+1).padStart(2,'0')+'</span><span class="who">'+m.role+'</span><span class="copy">'+(m.version?'<span class="version">第 '+m.version+' 版</span>':'')+m.text+'</span><span class="state" aria-label="'+(inBox?'已送入':'未送入')+'">'+icon(inBox?'check':'minus')+'<span>'+(inBox?'已送入':'未送入')+'</span></span></div>'
+ }).join('');
+ el('caption').textContent='框内 '+(items.length-start)+' 条，含提问。'+(start?'框外内容不参与作答。':'')+(total>log.length?'更早的记录已省略。':'');
+ const sent=items.slice(start);
+ const read=sent.filter(m=>m.version).at(-1);
+ const denied=sent.filter(m=>m.role==='工具').at(-1)?.noAccess;
+ const current=read?.version===version;
+ el('verdict').className='answer '+(!read?'unknown':current?'':'warning');
+ el('answer').textContent=read?diff(read.limit):'缺少时限，无法判断';
+ let title,body;
+ if(!read){
+    title='框内没有成功读回的比赛规则';
+    body=(denied?'工具没有权限，读不到文件。':log.some(m=>m.version)?'读回的规则在窗口外，试着把窗口调大。':'之前读回的规则已不在记录里。')+(size===1?'窗口只有一个位置，光提问就占满了。':'也可以在允许读取时重新读一次。');
+ }else if(!current){
+    title='依据是第 '+read.version+' 版，文件已经换了';
+    body=(denied?'刚才的读取被拒绝，旧内容仍在。':'改动文件不会改写上一次的读取结果。')+'按电脑里的第 '+version+' 版，正确结果是「'+diff(limits[version])+'」。';
+ }else{
+    title='作答依据与当前文件一致';
+    body=(denied?'刚才没读成，但之前的内容还在框里。':sent.some(m=>m.version&&m.version!==version)?'两版都在框里，这里采用最后一次成功读取的版本。':'')+'第 '+read.version+' 版限时 '+read.limit+' 秒，小羽用了 '+len+' 秒，相差 '+Math.abs(read.limit-len)+' 秒。';
+ }
+ el('status').innerHTML=icon(!read?'focus':current?'check':'warn')+'<span>'+title+'</span>';el('reason').textContent=body;
+}
+el('reset').onclick=init;
+el('capacity').oninput=()=>paint();
+el('edit').onclick=()=>{version=3-version;paint();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el('paper').animate([{transform:'translateY(7px)',opacity:.78},{transform:'none',opacity:1}],{duration:265})};
+el('read').onclick=()=>add(el('permission').checked?snapshot():{role:'工具',text:'读取失败，未获授权。',noAccess:true});
+el('chat').onclick=()=>add({role:'你',text:idle[chatIndex++%idle.length]});
+init();
+</script>
+</html>

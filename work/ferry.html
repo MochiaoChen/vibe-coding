@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081623">
+<title>末班船 · 夜航练习</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#081623;font:16px/1.6 "PingFang SC","Microsoft Yahei",sans-serif;color:#eef7fc}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#163555,transparent 75%);padding:max(2.6vh,14px) 16px 32px}main{max-width:990px;margin:auto}
+header,.row,.actions,.stats,.bar,.practiceRow,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}.title{display:flex;gap:16px;align-items:center}h1{font:600 32px/1.2 "Songti SC",serif;letter-spacing:.12em;margin:0}small{font-size:.82rem;color:#a4bdd0}header{margin-bottom:16px}.mark{font-size:10px;letter-spacing:.34em;color:#f2d190;display:block;margin-top:4px}
+button,input,select{font:inherit}button,select,label,input[type=checkbox]{cursor:pointer}input[type=checkbox]{accent-color:#ffdf97;width:16px;height:16px;vertical-align:-2px;margin:0 6px 0 0}
+button,input[type=number],select{border:1px solid #486075;border-radius:10px;padding:9px 14px;color:#def3ff;background:#11293d;transition:background-color .15s}
+button:hover,select:hover{background:#1f405b}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #ffdc81;outline-offset:4px}button:disabled,input:disabled,select:disabled{opacity:.6;cursor:default}
+#screen{border:1px solid #405774;border-radius:22px;overflow:hidden;background:#0e2743;position:relative;box-shadow:0 18px 64px #0513224d}
+#sky{display:block;width:100%}.bar{position:absolute;left:3%;right:3%;top:4%;font-size:14px;font-variant-numeric:tabular-nums;color:#c1d7ed}#target{color:#ffe0a1}#live{display:inline-block;border-radius:50%;background:#7bd4d3;width:8px;height:8px;margin-right:7px}
+.actions{margin:18px 0}.actions>div:first-child{flex:1}#info{color:#f9d99b;font-size:21px;letter-spacing:.02em;font-weight:600}#hint{font-size:14px;color:#bed1df;line-height:1.55}
+#launch{background:#ffdc95;font-weight:650;color:#152437;border-color:#ffdb90;min-width:170px;min-height:56px;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:inset 0 -4px #d4a969}#launch:active,#launch.braking{background:#ffb060;box-shadow:none;transform:translateY(2px)}#launch:disabled{opacity:.72;box-shadow:none}#reset{height:56px}kbd{font-family:inherit;display:inline-block;font-size:12px;opacity:.75;padding:0 5px;border:1px solid;border-radius:4px;vertical-align:2px;margin-left:6px}.row{margin-top:14px;border-top:1px solid #304254;padding:14px 0;font-size:.9rem;color:#c9dce8}.row label{white-space:nowrap}.row small{text-align:right}
+#lab{padding:16px 18px;background:#10263b;border:1px solid #304b60;border-radius:16px;font-size:14px}#lab[hidden]{display:none}.practiceRow{flex-wrap:wrap}.practiceRow label{display:flex;align-items:center;gap:6px;white-space:nowrap}.practiceRow button,select,input[type=number]{padding:8px 9px;border-radius:8px}.practiceRow button{background:#23616a;border-color:#3b888e}input[type=number]{width:82px}#stats{margin:12px 0 0;line-height:2;color:#b8cedc;font-variant-numeric:tabular-nums}#stats b{color:#ffe3a7;font-weight:500}summary{cursor:pointer;color:#a9d4e3;font-size:14px;margin-top:8px}ol{padding:0 0 0 2em;margin:.6em 0 0;color:#c8dce8;font-size:13px;font-variant-numeric:tabular-nums}li{padding:4px 0;border-top:1px solid #294056}li::marker{color:#90a8bf}#error{color:#fac183}svg text{font-family:"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}#settingHint{display:block;margin-top:6px}
+@media(max-width:730px){.actions{display:block}.controls{margin-top:14px}#launch{flex:1}#info{font-size:19px}#hint{font-size:13px;min-height:2.9em}#lab{padding:14px}.practiceRow{gap:10px}.practiceRow label{justify-content:space-between;width:100%}.practiceRow button{width:100%}select{min-width:95px}#autoPoint{width:95px}h1{font-size:26px}.title{gap:10px}.mark{letter-spacing:.18em;font-size:9px}.title svg{width:36px}.bar{font-size:12px;left:5%;right:5%}body{padding:16px 12px 30px}.row{margin-top:10px;font-size:14px}.row small{font-size:12px}.row{gap:9px}.actions{margin:14px 0}header{margin-bottom:12px}header>small{font-size:12px}}
+@media(pointer:coarse){kbd{display:none}}
+</style>
+<main>
+<header><div class="title"><svg viewBox="0 0 48 48" width="44" aria-hidden="true" fill="none" stroke="#f4d190" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="22"/><path d="M12 33q3-3 6 0t6 0t6 0t6 0M16 28l-3-6 11-4 11 4-3 6M19 19v-5h10v5m-5-1v10m0-18v4"/></svg><div><h1>末班船</h1><span class="mark">LAST FERRY</span></div></div><small>第十四章 · 夜航练习</small></header>
+<section id="screen">
+<svg id="sky" aria-label="渡船从左向右靠岸，船头正下方的白色三角指向航道刻度" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="bar"><span><i id="live"></i><span id="phase">等待出航</span></span><span id="target"></span></div>
+</section>
+<div class="actions">
+<div aria-live="polite"><div id="info"></div><div id="hint"></div></div>
+<div class="controls"><button id="launch" type="button">出航<kbd>空格</kbd></button><button id="reset" type="button">重来<kbd>R</kbd></button></div>
+</div>
+<div class="row"><label><input type="checkbox" id="practice" aria-controls="lab">练习面板</label><small id="setting"></small></div>
+<section id="lab" hidden>
+<div class="practiceRow">
+<label>从全速刹到停要几秒<select id="duration"><option value="0">0 秒</option><option value="1">1 秒</option><option value="2" selected>2 秒</option></select></label>
+<label>码头中心<select id="center"><option value="40">40 米</option><option value="50" selected>50 米</option><option value="60">60 米</option></select></label>
+<label>自动起刹点（米）<input type="number" id="autoPoint" min="0" max="52" step="any" value="40" inputmode="decimal"></label>
+<button id="auto" type="button">自动试一次</button>
+</div>
+<div id="error" role="alert"></div>
+<div id="stats"></div>
+<small id="settingHint">自动试跑只管这一趟。按 R 或点「重来」回到起点，档位不变。</small>
+<details id="log"><summary id="logTitle">刹车记录</summary><ol id="entries" reversed></ol></details>
+</section>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+let width=1000,height=480,unit=12,origin=95,route=380,boatLength=80;
+let x=0,v=10,baseX=0,baseT=0,last=null,mode='ready',autoAt=null,paused=null,trial=0,events=[],activePointer=null,keyDown=false;
+const target=()=>Number($('center').value), delay=()=>Number($('duration').value);
+const east=()=>target()+2,west=()=>target()-2;
+const pos=m=>origin+unit*m;
+const cp=(x,y,r,c,opacity=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${opacity}"/>`;
+const line=(x,y,xx,yy,c,w=1,opacity=1)=>`<path d="M${x} ${y}L${xx} ${yy}" stroke="${c}" stroke-width="${w}" opacity="${opacity}" stroke-linecap="round"/>`;
+function setup(){
+ const actual=$('screen').clientWidth;
+ width=Math.max(480,Math.min(1000,actual));height=Math.min(485,Math.max(390,width*.485));
+ const w=width,h=height,narrow=w<640,H=Math.round(h*.52),u=w/1000;
+ boatLength=Math.min(84,w*.128);origin=boatLength+11;unit=(w-origin-28)/66;route=h-(narrow?74:78);
+ const t=pos(target()),a=pos(west()),b=pos(east()),moon=w*.29,my=H*.48;
+ const sky=$('sky');sky.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ let s=`<defs>
+ <linearGradient id="night" x2="0" y2="1"><stop stop-color="#07182f"/><stop offset=".63" stop-color="#224e79"/><stop offset="1" stop-color="#85708f"/></linearGradient>
+ <linearGradient id="sea" x2=".18" y2="1"><stop stop-color="#265278"/><stop offset=".54" stop-color="#10365b"/><stop offset="1" stop-color="#0a2036"/></linearGradient>
+ <radialGradient id="haze"><stop stop-color="#ffe6a7" stop-opacity=".36"/><stop offset="1" stop-color="#ffedc7" stop-opacity="0"/></radialGradient>
+ <linearGradient id="light" x2="0" y2="1"><stop stop-color="#ffca71" stop-opacity=".32"/><stop offset="1" stop-color="#fadd8b" stop-opacity=".05"/></linearGradient>
+ <linearGradient id="window" x2="0" y2="1"><stop stop-color="#fff6c8"/><stop offset="1" stop-color="#ed9d5e"/></linearGradient>
+ </defs>
+ <rect width="${w}" height="${H+1}" fill="url(#night)"/><rect y="${H}" width="${w}" height="${h-H}" fill="url(#sea)"/>`;
+ let seed=797;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ for(let i=0;i<w*.16;i++){const xx=rand()*w,yy=rand()*.76*H,rr=.32+rand()*.94;s+=cp(xx,yy,rr,'#f5f0d5',.3+rand()*.6);if(rr>1.15)s+=line(xx-2.8,yy,xx+2.8,yy,'#fff3cb',.7,.65)+line(xx,yy-3.6,xx,yy+3.6,'#fff3cb',.7,.65)}
+ s+=cp(moon,my,96,'url(#haze)')+cp(moon,my,28,'#ffefc6',.08)+cp(moon,my,21,'#ffebbb');
+ for(let j=0;j<3;j++){
+ let d=`M0 ${H+1}`, top=['#475780','#314a70','#1b3959'][j];
+ for(let i=0;i<=w+14;i+=11){const f=i/w,y=H-(31-j*8)-(Math.sin(f*14+j*2.7)*.48+Math.cos(f*24-j*2)*.26+.8)*(44-j*10)+rand()*6; d+=` L${i} ${y}`}
+ s+=`<path d="${d} L${w+14} ${H}Z" fill="${top}"/>`;
+ }
+ for(let i=0;i<w/9;i++){let xx=rand()*w,yy=H-2-rand()**2*23,ww=6+rand()*21;s+=`<path fill="#122e4c" d="M${xx} ${H}V${yy}l${ww/2} -4 ${ww/2} 4V${H}Z"/>`;for(let k=2;k<ww-1;k+=5)if(rand()<.6)s+=line(xx+k,yy+2,xx+k,yy+4,'#ffd899',1.8,.5+rand()*.5)}
+ s+=line(0,H,w,H,'#102843',4);
+ for(let i=0;i<w*.27;i++){const xx=rand()*w,yy=H+rand()*(route-H+10),len=rand()*23+4;s+=line(xx,yy,xx+len,yy,rand()<.5?'#7bc8e3':'#081d3a',rand()*1.6+.4,.05+rand()*.12)}
+ for(let k=0;k<110;k++){let y=rand()*(route-H),m=moon+(rand()-.5)*(25+y*.45);s+=line(m-7,y+H,m+rand()*19,y+H,'#ffe7b7',.5+rand()*1.3,(1-y/(route-H))*.5)}
+ const lx=t-4,ly=H-59;
+ s+=`<path d="M${lx-12} ${H}l6 -51h12l6 51Z" fill="#ccb694"/><path d="M${lx} ${H}v-51h6l6 51Z" fill="#925c57"/><path d="M${lx-9} ${H-23}h18l-1 -10h-16Z" fill="#b65842"/><rect x="${lx-6}" y="${ly-5}" width="12" height="12" fill="#ffcf76"/><path d="M${lx-10} ${ly-5}l10 -8 10 8Z" fill="#153045"/>`+line(lx-10,ly+7,lx+10,ly+7,'#19283c',4)+cp(lx,ly,40,'url(#haze)')+cp(lx,ly,4,'#fff8cc');
+ s+=`<path d="M${a} ${H}h${b-a}V${route}H${a}Z" fill="url(#light)"/>`;
+ for(let i=0;i<58;i++){let yy=H+rand()*(route-H-2),xx=t+(rand()-.5)*(b-a+8);s+=line(xx-4,yy,xx+rand()*11,yy,'#ffcf76',rand()*2,.2+rand()*.42)}
+ const deck=route-51;
+ for(let p of [a,b]){s+=line(p,deck-16,p,deck+11,'#08182c',5)+cp(p,deck-15,23,'url(#haze)')+cp(p,deck-15,3,'#ffe088')}
+ s+=line(a-4,deck,b+4,deck,'#553e3a',9)+line(a-4,deck-3,b+4,deck-3,'#ffd48e',3);
+ s+=`<path d="M${a} ${deck+10}V${route}M${b} ${deck+10}V${route}" stroke-dasharray="3 5" stroke="#efcb87" fill="none"/>`;
+ s+=line(origin,route,pos(65),route,'#82b6d3',1.6,.63);
+ for(let i=0;i<=65;i++){let major=i%10===0;const tick=pos(i);s+=line(tick,route+1,tick,route+(major?11:(i%5===0?7:4)),major?'#c5def0':'#6a9bbf',major?1.6:1);if(major)s+=`<text x="${tick}" y="${route+32}" text-anchor="middle" fill="${i===target()?'#ffda83':'#b1cde1'}" font-size="${narrow?16:14}">${i}</text>`;}
+ s+=`<rect x="${a}" y="${route-4}" rx="2" width="${b-a}" height="8" fill="#ffdf88"/><text x="${origin-15}" y="${route+32}" text-anchor="end" fill="#94b6cf" font-size="14">米</text>`;
+ const k=boatLength/90;
+ s+=`<g id="boat"><g transform="translate(0 -12) scale(${k})">
+ <g id="wake"><path d="M-86 -1q-14 2 -32 -1m33 -3 -19 -1m23 9 -21 0" fill="none" stroke="#b6f1f6" stroke-width="2" stroke-linecap="round"/></g>
+ <path d="M-75 -18v-14h33v-10h15l8 24" fill="#eee3c7" stroke="#162c45" stroke-width="1.4"/>
+ <path d="M-48 -33v-17m-4 2h9" stroke="#e0e3ca" stroke-width="2"/><path d="M-49 -47l-15 4 15 3" fill="#f27d56"/>
+ <path d="M-79 -32h39m-5 -10h20" stroke="#b2cdc8" stroke-width="3"/>
+ <path fill="url(#window)" stroke="#65493a" stroke-width="1" d="M-41 -39h11l2 8h-13zM-72 -29h8v8h-8zM-60 -29h8v8h-8zM-48 -29h8v8h-8zM-36 -29h9v8h-9z"/>
+ <path d="M-89 -17h60L0 -23Q-6 -7 -19 0H-82Z" fill="#e47754" stroke="#122645" stroke-width="1"/>
+ <path d="M-88 -12h58L-4 -17L-9 -11L-30 -7H-86Z" fill="#f6e7be"/>
+ <path d="M-87 -1h69" stroke="#c1e8e9" stroke-width="2" stroke-linecap="round"/>
+ <path d="M-86 -17v-10" stroke="#fae2b2" stroke-width="2"/>
+ <g id="lamp" visibility="hidden">${cp(-86,-28,21,'url(#haze)')}${cp(-86,-28,6,'#ff724e')}${cp(-86,-28,3,'#fff7cd')}</g>
+ </g><path d="M0 -10V${-12-23*k}" stroke="#fff" stroke-opacity=".8" stroke-dasharray="2 3"/><path d="M-5 -10L0 -2L5 -10Z" fill="#fff"/></g>`;
+ sky.innerHTML=s;
+ draw();
+}
+function fmt(n){const val=Number(n.toFixed(2));if(n!==val&&(val===east()||val===west()))return Number(n.toFixed(5)).toString();return val.toString()}
+function note(s){events.unshift(s);if(events.length>50)events.pop();$('logTitle').textContent='刹车记录 · 最近 '+events.length+' 条';const li=document.createElement('li');li.textContent='第 '+trial+' 趟　'+s;$('entries').prepend(li);if($('entries').children.length>50)$('entries').lastChild.remove()}
+function draw(){
+ if(!$('boat'))return;
+ $('boat').setAttribute('transform',`translate(${pos(x)} ${route})`);
+ $('lamp').setAttribute('visibility',mode==='brake'||(mode==='end'&&v===0)?'visible':'hidden');
+ $('wake').setAttribute('opacity',mode==='ready'||mode==='end'?0:v*.085);
+ $('stats').innerHTML=`按下时 <b>${last===null?'—':fmt(last)+' 米'}</b>　船头 <b>${mode==='end'&&v>0?'超过 ':''}${fmt(x)} 米</b>　速度 <b>${fmt(v)} 米/秒</b>`;
+}
+function active(){return mode==='cruise'||mode==='brake'}
+function ui(label,msg,tip){
+ $('phase').textContent=label;$('info').textContent=msg;$('hint').textContent=tip;
+ $('live').style.background=mode==='brake'?'#ff8850':'#7bd4d3';
+ $('target').textContent='停靠区　'+west()+' – '+east()+' 米';
+ $('setting').textContent='全速 10 米/秒　·　刹停 '+delay()+' 秒　·　中心 '+target()+' 米';
+ const auto=autoAt!==null&&active();
+ $('launch').disabled=auto;
+ $('launch').innerHTML=(auto?'自动试跑中':mode==='ready'?'出航':mode==='end'?'再来一趟':mode==='brake'?'刹车中':'按住刹车')+(auto?'':'<kbd>空格</kbd>');
+ $('launch').classList.toggle('braking',mode==='brake');
+ for(const id of ['center','duration','autoPoint','auto'])$(id).disabled=active();
+ draw();
+}
+function reset(){
+ document.activeElement.blur();
+ if(active())note('中止，船头在 '+fmt(x)+' 米');
+ x=0;v=0;baseX=0;baseT=0;last=null;mode='ready';autoAt=null;paused=null;activePointer=null;
+ $('error').textContent='';
+ $('autoPoint').max=east();
+ ui('等待出航','让船头停在金色亮线上','点「出航」或轻按空格开始。按住刹车，松开即恢复全速。');
+}
+function start(point=null){
+ if(active())return;
+ trial++;x=0;baseX=0;v=10;last=null;mode='cruise';autoAt=point;paused=null;baseT=performance.now();
+ $('error').textContent='';
+ cruiseUI();advance(baseT);
+}
+function cruiseUI(){
+ ui(autoAt===null?'航行中':'自动试跑',autoAt===null?'看准船头，按住刹车':'将在 '+fmt(autoAt)+' 米自动刹车',autoAt===null?'白色三角指向船头位置。刹停需要 '+delay()+' 秒，松开就恢复全速。':'观察船尾亮灯时的位置，试着预判船能滑多远。');
+}
+function brake(time,where){
+ mode='brake';baseX=last=x=where;baseT=time;
+ note((autoAt===null?'手动':'自动')+'按下于 '+fmt(where)+' 米，'+delay()+' 秒档，码头中心 '+target()+' 米');
+ ui('正在减速','船尾亮灯了',autoAt===null?'继续按住直到停稳。松开刹车，船会立即恢复全速。':'自动刹车已按住。');
+}
+function finish(passed){
+ mode='end';
+ if(!passed)v=0;
+ const result=passed?'晚了，已驶过码头':x<west()?'早了 '+(west()-x<.01?'不到 0.01':fmt(west()-x))+' 米':'靠岸成功';
+ const tip=passed?'船头越过 '+east()+' 米时还没停稳。下次提早一点刹车。':'船头停在 '+fmt(x)+' 米，停靠区为 '+west()+' 至 '+east()+' 米（含两端）。';
+ note((last===null?'未刹车。':'')+result+'。'+tip);
+ ui('第 '+trial+' 趟结束',result,tip);
+}
+function advance(t){
+ if(!active()||paused!==null)return;
+ if(mode==='cruise'){
+    x=baseX+10*Math.max(0,t-baseT)/1000;
+    if(autoAt!==null&&x>=autoAt)brake(baseT+(autoAt-baseX)*100,autoAt);
+    else if(x>east()){x=east();finish(true);return}
+ }
+ if(mode==='brake'){
+    const D=delay(),dt=Math.min(D,Math.max(0,t-baseT)/1000);
+    x=dt===D?baseX+5*D:baseX+10*dt-5*dt*dt/D;
+    v=dt===D?0:10*(1-dt/D);
+    if(x>east()){
+       x=east();v=Math.sqrt(Math.max(0,100-20*(x-baseX)/D));finish(true);return
+    }
+    if(dt===D){finish(false);return}
+ }
+ draw();
+}
+function press(){
+ const now=performance.now();if(!active()){start();return}
+ if(autoAt!==null)return;
+ advance(now);
+ if(mode==='cruise'){brake(now,x);advance(now)}
+}
+function release(){
+ if(mode!=='brake'||autoAt!==null||keyDown||activePointer!==null)return;
+ const t=performance.now();advance(t);
+ if(mode==='brake'){baseT=t;baseX=x;mode='cruise';v=10;note('松开于 '+fmt(x)+' 米，恢复全速');cruiseUI()}
+}
+function tick(t){if(active()&&t>=baseT)advance(t);requestAnimationFrame(tick)}
+$('launch').addEventListener('pointerdown',e=>{
+ if(e.button!==0||activePointer!==null)return;
+ e.preventDefault();$('launch').setPointerCapture(e.pointerId);activePointer=e.pointerId;press()
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])$('launch').addEventListener(type,e=>{if(activePointer===e.pointerId){activePointer=null;release()}});
+$('launch').addEventListener('click',e=>{if(e.detail===0){if(mode==='brake')release();else press()}});
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return;
+ if(e.code==='KeyR'){e.preventDefault();if(!e.repeat)reset();return}
+ if(e.code!=='Space'||(!active()&&e.target.matches('input,select,summary,button:not(#launch)')))return;
+ e.preventDefault();if(e.repeat||keyDown)return;keyDown=true;press();
+});
+window.addEventListener('keyup',e=>{if(e.code==='Space'){keyDown=false;release()}});
+window.addEventListener('blur',()=>{keyDown=false;activePointer=null;release()});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&active())paused=performance.now();
+ else if(paused!==null){baseT+=performance.now()-paused;paused=null}
+});
+$('reset').onclick=()=>{reset();$('reset').blur()};
+$('practice').onchange=()=>{$('lab').hidden=!$('practice').checked;$('practice').blur()};
+for(const id of ['duration','center'])$(id).onchange=()=>{reset();setup();$(id).blur()};
+$('auto').onclick=()=>{
+ const n=$('autoPoint').valueAsNumber;
+ if(!Number.isFinite(n)||n<0||n>east()){$('error').textContent='请输入 0 至 '+east()+' 之间的起刹位置。';return}
+ $('auto').blur();start(n);
+};
+new ResizeObserver(setup).observe($('screen'));setup();reset();requestAnimationFrame(tick);
+</script>
+</html>

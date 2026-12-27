@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>周六旧书义卖 · 排班演练</title>
+<style>
+:root{--ink:#182622;--soft:#576963;--line:#dfe7e3;--green:#087b62;--tint:#e9f6f1;--amber:#9c600c;--warm:#fdf4df}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:linear-gradient(#fff 80px,#f5f8f7 400px);min-height:100vh;color:var(--ink)}
+main{width:min(1080px,94vw);margin:auto;padding:28px 0 20px}
+h1,h2,p{margin:0}h1{font-size:clamp(1.6rem,3vw,2rem);font-weight:710;letter-spacing:-.025em;line-height:1.35}h2{font-size:17px;line-height:1.5;letter-spacing:-.01em}
+header,.row,.tools,.lead,.person,.buttons,.versions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lead,.person{justify-content:flex-start}.lead{gap:16px}
+.logo{border:1px solid #d4e9e1;border-radius:17px;background:var(--tint);display:grid;place-items:center;height:62px;width:62px;color:var(--green);flex-shrink:0}
+.label{font-size:12px;color:var(--green);letter-spacing:.12em;font-weight:670;margin-bottom:2px}
+.intro{margin:13px 0 21px;color:var(--soft)}
+button{font:inherit;color:inherit;border:1px solid var(--line);background:white;border-radius:11px;padding:8px 14px;font-weight:550;cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled){background:#f3f8f6;border-color:#b0cbc1}button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible{outline:3px solid #209a7d;outline-offset:3px}button:disabled{color:#97a29e;background:#f9faf9;cursor:default}
+.flat{padding:7px 4px;border:0;background:none;color:var(--green);font-size:14px;white-space:nowrap}.tools{gap:20px}
+.grid{display:grid;grid-template-columns:.93fr 1.07fr;gap:20px;align-items:start}
+.box,dialog{background:#fff;border:1px solid var(--line);border-radius:21px;box-shadow:0 7px 26px #24473606,0 2px 4px #24473604}
+.box{padding:22px 24px;min-width:0}.left,.right{display:grid;gap:16px;min-width:0}
+small,.small,footer{font-size:13px;color:var(--soft)}
+#progress{display:flex;gap:4px;margin:11px 0 22px}
+#progress i{height:5px;background:#e7edeb;flex:1;border-radius:4px}
+#progress .on{background:var(--green)}#progress .next{background:#eab756}
+.avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:14px;font-weight:680;background:#daf0ea;color:#116452}
+.v1{background:#eeeaf9;color:#68518e}.v2{background:#fdf0d5;color:#8d5a00}.v3{background:#e7effc;color:#46648a}.v4{background:#263d35;color:white}
+#message{background:#f5f8f7;border:1px solid #eef2f0;border-radius:14px;padding:16px 18px}
+#message h2{font-size:22px;margin-top:10px;letter-spacing:.005em}
+#ask{margin:19px 0 8px;font-weight:630}#choices{display:grid;gap:7px}
+#choices button{text-align:left;padding:9px 12px;border-radius:11px;font-size:14px;display:flex;gap:11px;align-items:center;font-weight:480}
+#choices button:before{content:'';width:14px;height:14px;border:1px solid #b8c9c2;border-radius:50%;box-sizing:border-box;flex-shrink:0}
+#choices button[aria-pressed=true]{border-color:var(--green);color:#09644f;background:var(--tint)}
+#choices button[aria-pressed=true]:before{border:4px solid var(--green);background:#fff}
+.buttons{margin-top:19px}.buttons button{min-height:46px}.main{flex:1;background:var(--green);color:white;border-color:var(--green)}
+.main:hover:not(:disabled){background:#086651;border-color:#086651}
+#feedback{background:#edf6f2;border-color:#d8e9e2;padding:18px 22px;box-shadow:none}
+#feedback.amber{background:var(--warm);border-color:#f0dfba}
+#feedback p{margin-top:6px;font-size:14px}#feedback .label{letter-spacing:.035em}.amber .label{color:var(--amber)}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:center;margin-top:6px}
+th{font-weight:500;color:var(--soft);font-size:13px}
+th:first-child,td:first-child{text-align:left;width:31%}
+td,th{padding:5px 0;border-bottom:1px solid #edf1ef}
+tr:last-child td{border:0}td{width:23%}td .avatar{height:26px;width:26px;font-size:12px}
+td .no{color:#98aaa4}.yes{display:inline-block;background:var(--tint);color:#08664f;border-radius:7px;font-size:13px;padding:1px 12px;font-weight:550}
+#roster{padding-bottom:14px}
+#schedule{padding-top:17px}.versions{gap:5px;min-height:30px}
+.versions button{font-size:13px;font-weight:500;background:#f3f6f5;padding:4px 10px;border-radius:8px;border:1px solid transparent}
+.versions button[aria-pressed=true]{border-color:#c2e1d4;background:var(--tint);color:#08644f}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px}
+.slot{padding:12px 5px;border-radius:12px;background:#f5f8f7;text-align:center}
+.slot b{display:block;margin-top:4px;font-size:17px}.slot.warn{background:var(--warm);color:var(--amber)}
+.slot small{font-size:12px}
+.tag{font-weight:630;font-size:13px;color:var(--green)}.tag.amber{color:var(--amber)}
+#mail{border-top:1px solid var(--line);margin-top:14px;padding-top:15px}
+#mail .small{margin-top:5px}.number{font-weight:650;font-size:13px;padding:2px 10px;border-radius:20px;background:#f3f6f5;color:var(--soft)}.number.full{background:var(--tint);color:var(--green)}
+footer{margin-top:18px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+dialog{width:min(510px,94vw);padding:23px;color:inherit;max-height:90dvh}
+dialog::backdrop{background:#10251d55;backdrop-filter:blur(3px)}
+dialog h2{font-size:20px}dialog p{margin:12px 0 14px}dialog .row{margin-bottom:12px}
+#close{font-size:15px;padding:5px 12px}dialog h3{font-size:15px;margin:17px 0 4px}
+#chooseDraft{display:flex;gap:8px;align-items:center;margin:12px 0}#chooseDraft button[aria-pressed=true]{color:var(--green);border-color:#81b29f;background:var(--tint)}
+@media(max-width:825px){
+main{width:min(94vw,580px);padding-top:20px}.grid{grid-template-columns:1fr;gap:14px}.left,.right{gap:14px}header{flex-wrap:wrap}.tools{width:100%;justify-content:flex-start;gap:22px}.intro{margin:4px 0 15px;font-size:14px}footer{display:block}footer span{display:block;margin:4px 0}.box{padding:18px}.logo{height:54px;width:54px}.lead{gap:12px}#feedback{padding:15px 17px}
+}
+@media(max-width:450px){
+main{width:calc(100% - 28px);padding-top:16px}.tools{justify-content:space-between;gap:6px}.tools button{font-size:14px}header{gap:8px}.intro{font-size:13px}.label{font-size:11px}h1{font-size:24px}#message{padding:11px 13px}#message h2{font-size:19px}#progress{margin-bottom:14px}#ask{margin-top:12px}.buttons{margin-top:14px}td .person{gap:5px}.yes{padding:1px 7px}#schedule .row{flex-wrap:wrap}.slot small{font-size:11px}.versions button{padding:4px 7px}dialog{padding:17px}.box{padding:15px}.buttons button{padding:8px 11px}#choices button{padding:9px;min-height:44px}#chooseDraft{gap:5px}#chooseDraft button{padding:7px 11px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="lead">
+<div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8C13 5.5 8 5 3 6v19c5-1 10-.5 13 2 3-2.5 8-3 13-2V6c-5-1-10-.5-13 2Zm0 0v19M7 12l5 1m-5 4 5 1"/><path d="m20 16 2 2 4-5"/></svg></div>
+<div><div class="label">第十五章　/　排班演练</div><h1>周六旧书义卖</h1></div>
+</div>
+<div class="tools"><button class="flat" id="rules">排班规则</button><button class="flat" id="compare">比较两种排法</button><button id="reset">重来</button></div>
+</header>
+<p class="intro">每人最多值一班。跟着 13 行群消息，看看谁来守摊、哪一版可以发出去。全程模拟，不会真的发消息。</p>
+<div class="grid">
+<div class="left">
+<section class="box">
+<div class="row"><h2 id="phase">下一条消息</h2><small id="count"></small></div>
+<div id="progress" aria-hidden="true"></div>
+<div id="message"></div>
+<div id="ask"></div>
+<div id="choices"></div>
+<div class="buttons"><button id="back">退回一步</button><button class="main" id="next">处理这条消息</button></div>
+</section>
+<section class="box" id="feedback" role="status" aria-live="polite"></section>
+</div>
+<div class="right">
+<section class="box" id="roster">
+<div class="row"><h2>谁有空</h2><small id="people"></small></div>
+<table aria-label="成员报名时段"><thead><tr><th>按报名顺序</th><th>09:00</th><th>10:00</th><th>11:00</th></tr></thead><tbody id="candidates"></tbody></table>
+</section>
+<section class="box" id="schedule">
+<div class="row"><h2>值班草稿</h2><div class="versions" id="versions"></div></div>
+<div id="slots"></div><div id="status"></div>
+<div id="mail"></div>
+</section>
+</div>
+</div>
+<footer><span>本地模拟　·　每班一小时　·　每人最多一班</span><span id="saveInfo"></span></footer>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="row"><h2 id="detailTitle"></h2><button id="close">关闭</button></div><div id="content"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const people=['小乔','方方','阿北','田田','值班长'], hours=[9,10,11];
+const records=[
+['01','小乔','报名 9点 10点'],['02','方方','报名 9点'],['03','阿北','报名 10点 11点'],
+['04','值班长','排班'],['05','阿北','撤回 11点'],['05','阿北','撤回 11点'],
+['06','小乔','确认 第1版'],['07','值班长','确认 第1版'],['08','值班长','排班'],
+['09','田田','报名 11点'],['10','值班长','排班'],['11','值班长','确认 第3版'],['12','值班长','确认 第3版']];
+const questions=[
+['小乔报了两个时间，能排几班？','两班都排给她','至多一班',1],
+['方方只能上午九点来，先做什么？','记下她有空的时段','马上让小乔去十点',0],
+['三个人都报了名，现在有草稿吗？','已经自动排好','还要等值班长要求排班',1],
+['九点排给谁，才有机会排满？','先报名的小乔','只能九点来的方方',1],
+['撤回十一点，阿北还剩哪个时间？','十点仍然可以','两个时间全撤回',0],
+['这条消息再来一遍，怎么处理？','再撤一次','同一编号，略过',1],
+['小乔想确认，先看什么？','她有没有确认权','这份班表是否排满',0],
+['值班长有权限。第 1 版能发吗？','可以，已经授权','不行，报名情况变过',1],
+['现在最多能排几班？','两班','三班',0],
+['田田补报，已有草稿会怎样？','自动把她填进去','保留原稿，标为失效',1],
+['十点会轮到谁？','小乔，她先报名','阿北，他只剩一个选择',0],
+['现在会多出几份通知？','一份，写入模拟发件箱','三份，每班一份',0],
+['消息号不同，再确认会怎样？','再写一份通知','仍然只有一份',1]];
+function solve(data,greedy=false){
+  const names=Object.keys(data);
+  if(greedy){
+    const a=['','',''];
+    for(const name of names){
+      const i=hours.findIndex((h,k)=>!a[k]&&data[name].includes(h));
+      if(i>=0)a[i]=name;
+    }
+    return a;
+  }
+  let best=null,score=null;
+  function visit(plan){
+    if(plan.length===hours.length){
+      const rank=[plan.filter(Boolean).length,...names.map(n=>Number(plan.includes(n))),...names.map(n=>-plan.indexOf(n))];
+      const i=score?rank.findIndex((v,j)=>score[j]!==v):-1;
+      if(!score||(i>=0&&rank[i]>score[i])){best=plan;score=rank}
+      return;
+    }
+    for(const n of names)if(!plan.includes(n)&&data[n].includes(hours[plan.length]))visit([...plan,n]);
+    visit([...plan,'']);
+  }
+  visit([]);
+  return best;
+}
+function replay(k){
+  const s={data:{},drafts:[],mail:[],revision:0};
+  const seen=new Set();
+  function apply([id,n,cmd]){
+    const deny=(title,text)=>({title,text,warn:true});
+    const ok=(title,text)=>({title,text});
+    if(seen.has(id))return deny('略过重复消息','消息号 '+id+' 已经处理过。阿北十点仍然有空，报名表没有再变。');
+    seen.add(id);
+    const nums=(cmd.match(/[0-9]+/g)||[]).map(Number);
+    if(cmd.startsWith('报名')){
+      s.data[n]=[...new Set([...(s.data[n]||[]),...nums])];s.revision++;
+      if(s.drafts.length)return ok('新增报名，旧稿失效',n+'补上了十一点。第 2 版原样保留，等值班长重新排班。');
+      return ok(n+'已报名',n+'可以在'+nums.map(x=>x+' 点').join('、')+'来。'+(n==='小乔'?'两个时段都可选，最多只上一班。':'列出空闲时间后，等值班长发出排班请求。'));
+    }
+    if(cmd.startsWith('撤回')){
+      s.data[n]=s.data[n].filter(x=>!nums.includes(x));s.revision++;
+      return deny('第 1 版失效','阿北只撤回十一点。旧稿还让他十一点来，所以不能再确认。');
+    }
+    if(n!=='值班长')return deny('没有确认权',n+'可以改自己的报名，只有值班长能确认草稿。');
+    if(cmd==='排班'){
+      const plan=solve(s.data);
+      s.drafts.push({plan,data:JSON.parse(JSON.stringify(s.data)),revision:s.revision});
+      const version=s.drafts.length;
+      const reason=['把九点留给方方，小乔挪到十点，阿北就能守十一点。打开「比较两种排法」看看差别。','十一点没人能来。小乔和方方先报名，两人优先入选。','田田守十一点。小乔比阿北早报名，同样能排满，优先安排她。'][version-1];
+      return ok('生成第 '+version+' 版，排上 '+plan.filter(Boolean).length+' 班',reason+' 草稿还没有发出。');
+    }
+    const version=nums[0], draft=s.drafts[version-1];
+    if(!draft)return deny('找不到草稿','先排班，再确认。');
+    if(draft.revision!==s.revision)return deny('拒绝确认过期草稿','值班长有确认权，但第 '+version+' 版用的是之前的报名表。需要重新排班。');
+    if(s.mail.includes(version))return deny('已确认，不再重复写入','消息号变了，确认的仍是第 '+version+' 版。检查消息号之外，还要记住哪一版已经发过。');
+    s.mail.push(version);
+    return ok('第 '+version+' 版已确认','模拟发件箱新增一份完整班表。若页脚显示已保存进度，试试刷新后再处理最后一条，看看通知会不会重复。');
+  }
+  for(let i=0;i<k;i++)s.last=apply(records[i]);
+  return s;
+}
+const key='vibe-guide-dispatch-15-v1';
+let k=0,picks=[],selected=null,view=0;
+try{
+  const cached=JSON.parse(localStorage.getItem(key)||'{}');
+  if(Number.isInteger(cached.k)&&cached.k>=0&&cached.k<=records.length&&Array.isArray(cached.picks)){
+    k=cached.k;picks=cached.picks.slice(0,k).map(x=>x===0||x===1?x:null);
+  }
+}catch(e){}
+function save(){
+  try{localStorage.setItem(key,JSON.stringify({k,picks}));$('saveInfo').textContent='已保存进度 · 仅限当前浏览器'}
+  catch(e){$('saveInfo').textContent='当前浏览器无法记住进度，请保持本页打开'}
+}
+function who(n){return '<div class="person"><span class="avatar v'+people.indexOf(n)+'" aria-hidden="true">'+n.at(-1)+'</span><b>'+n+'</b></div>'}
+function shifts(a){
+  return '<div class="slots">'+hours.map((t,i)=>'<div class="slot '+(a&&!a[i]?'warn':'')+'"><small>'+('0'+t).slice(-2)+':00 – '+(t+1)+':00</small><b>'+(a?a[i]||'空缺':'—')+'</b></div>').join('')+'</div>';
+}
+function showPlan(s){
+  const drafts=s.drafts, d=drafts[view-1];
+  $('versions').innerHTML=drafts.map((_,i)=>'<button aria-pressed="'+(view===i+1)+'" data-version="'+(i+1)+'">第 '+(i+1)+' 版</button>').join('')||'<small>等待排班</small>';
+  $('slots').innerHTML=shifts(d?.plan);
+  const stale=d&&d.revision!==s.revision, confirmed=s.mail.includes(view);
+  $('status').innerHTML=!d?'<small>值班长要求排班后，这里会出现第一份草稿。</small>':stale?'<span class="tag amber">已失效</span>　<small>报名有变，这一版只供查阅。</small>':confirmed?'<span class="tag">已确认</span>　<small>通知已写入模拟发件箱。</small>':'<span class="tag">待确认</span>　<small>尚未写入模拟发件箱。</small>';
+}
+function paint(){
+  const s=replay(k),done=k===records.length;
+  view=s.drafts.length;
+  $('phase').textContent=done?'演练完成':'下一条消息';
+  $('count').textContent='已处理 '+k+' / '+records.length+' 行';
+  $('progress').innerHTML=records.map((r,i)=>'<i class="'+(i<k?'on':i===k?'next':'')+'"></i>').join('');
+  if(!done){
+    const [id,n,msg]=records[k];
+    $('message').innerHTML='<div class="row">'+who(n)+'<small>消息号 '+id+'</small></div><h2>'+msg+'</h2>';
+    $('ask').textContent=questions[k][0];
+    $('choices').innerHTML=questions[k].slice(1,3).map((t,i)=>'<button aria-pressed="'+(i===selected)+'" data-choice="'+i+'">'+t+'</button>').join('');
+  }else{
+    const total=picks.filter(x=>x===0||x===1).length;
+    const correct=picks.filter((x,i)=>x===questions[i][3]).length;
+    $('message').innerHTML='<div class="label">3 版草稿　/　1 份通知</div><h2>三个时段都有人守摊</h2><p>小乔守十点，方方守九点，田田守十一点。阿北仍能在十点来，只是这次没轮到他。</p>';
+    $('ask').textContent=total?'预测了 '+total+' 次，其中 '+correct+' 次正确。':'可以再来一次，每步先选一个答案。';
+    $('choices').innerHTML='<p class="small">回看第 1 版和第 2 版。两份都已失效，但失效时的班表保留了下来。</p>';
+  }
+  $('next').textContent=done?'再练一次':selected===null?'处理这条消息':'揭晓结果';
+  $('back').disabled=!k;
+  const choice=picks[k-1],r=s.last||{title:'先猜一猜，再处理消息',text:'可以选一个答案，也可以直接处理。每走一步，这里都会解释刚才发生了什么。'};
+  $('feedback').classList.toggle('amber',!!r.warn);
+  const guess=choice===0||choice===1?choice===questions[k-1][3]?'　·　判断正确':'　·　与预测不同':'';
+  $('feedback').innerHTML='<div class="label">'+(k?'刚处理　'+records[k-1][1]+' · '+records[k-1][2]+guess:'练习方法')+'</div><h2>'+r.title+'</h2><p>'+r.text+'</p>';
+  $('people').textContent=Object.keys(s.data).length+' 人已报名';
+  $('candidates').innerHTML=people.slice(0,4).map(n=>'<tr><td>'+who(n)+'</td>'+hours.map(t=>'<td>'+(s.data[n]?.includes(t)?'<span class="yes">有空</span>':'<span class="no">—</span>')+'</td>').join('')+'</tr>').join('');
+  showPlan(s);
+  $('mail').innerHTML='<div class="row"><h2>模拟发件箱</h2><span class="number '+(s.mail.length?'full':'')+'">'+s.mail.length+' 份通知</span></div>'+(s.mail.length?s.mail.map(v=>'<div class="small">第 '+v+' 版　·　'+s.drafts[v-1].plan.map((name,i)=>hours[i]+' 点 '+name).join('　')+'</div>').join(''):'<div class="small">尚未确认任何班表。</div>');
+  save();
+}
+$('choices').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const index=Number(b.dataset.choice);
+  selected=selected===index?null:index;
+  for(const el of $('choices').querySelectorAll('button'))el.setAttribute('aria-pressed',Number(el.dataset.choice)===selected);
+  $('next').textContent=selected===null?'处理这条消息':'揭晓结果';
+};
+$('versions').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  view=Number(b.dataset.version);showPlan(replay(k));
+};
+function reset(){k=0;picks=[];selected=null;paint()}
+$('reset').onclick=reset;
+$('back').onclick=()=>{if(k){k--;picks.length=k;selected=null;paint()}};
+$('next').onclick=()=>{if(k===records.length)return reset();picks.push(selected);k++;selected=null;paint()};
+function modal(title,body){
+  $('detailTitle').textContent=title;$('content').innerHTML=body;
+  if(!$('detail').open)$('detail').showModal();
+}
+$('close').onclick=()=>$('detail').close();
+$('rules').onclick=()=>modal('排班规则','<h3>谁能值班</h3><p>每班一人，每人最多一班，只能排本人报过的时间。撤回某个时段，其他时段照旧。</p><h3>谁优先</h3><p>先看最多能排几班。班数相同时，先看最早报名的人能否入选，再依次看后面的人。名单相同，才让先报名的人优先拿较早的班。</p><h3>哪一版能发</h3><p>只有值班长能排班和确认。报名情况一变，旧稿就失效。每个消息号只处理一次，同一版只写入发件箱一次。</p><small>这套练习按固定的消息记录重放。回退会撤销上一步，重来会清空本次进度。</small>');
+function compare(v){
+  const demo=replay(records.length).drafts[v-1],d=demo.data,a=solve(d,true),b=solve(d);
+  const heading=(t,plan)=>'<div class="row"><b>'+t+'</b><small>排上 '+plan.filter(Boolean).length+' 班</small></div>';
+  const notes=['小乔往后挪一小时，九点留给只能九点来的方方。阿北就能守十一点，多开摊一小时。','阿北撤回了十一点。两种排法都只能排两班，但第二种排法让报名更早的方方也能参加。','两种排法都能排满。比较入选名单，第二个报名的方方优先于第三个报名的阿北。'];
+  modal('比较两种排法','<div class="small">独立试算，查看任一版的报名情况，不改变练习进度。</div><div id="chooseDraft">'+[1,2,3].map(i=>'<button data-demo="'+i+'" aria-pressed="'+(v===i)+'">第 '+i+' 版</button>').join('')+'</div><p class="small">'+Object.entries(d).map(([n,slots])=>n+' '+slots.join('、')+' 点').join('　')+'</p>'+heading('先来先得，每人占最早的空班',a)+shifts(a)+heading('尽量排满，再看报名先后',b)+shifts(b)+'<p>'+notes[v-1]+'</p>');
+}
+$('compare').onclick=()=>compare(view||1);
+$('content').onclick=e=>{if(e.target.dataset.demo)compare(Number(e.target.dataset.demo))};
+paint();
+</script>
+</body>
+</html>

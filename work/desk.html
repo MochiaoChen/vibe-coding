@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>最后一行，算不算？ · 入门练习</title><style>
+*{box-sizing:border-box} :root{--bg:#fff;--ink:#162921;--dim:#606d6a;--green:#006952;--pale:#ebf6f1;--line:#d9e4de;--warm:#fff4e6;--red:#954a15;--paper:#f5f7f6}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(95%,980px);margin:auto;padding:clamp(24px,6vh,60px) 10px}p,h1,h2{margin:0}h1{font-size:clamp(28px,5.5vw,40px);letter-spacing:-.04em;line-height:1.3;margin:6px 0 12px}h2{font-size:20px;line-height:1.5}
+small,header label{font-size:13px;font-weight:620;letter-spacing:.08em;color:var(--green)}
+.sub,footer,.tip{font-size:14px;color:var(--dim)}nav,.options{display:flex;gap:6px;flex-wrap:wrap}
+nav{margin:26px 0 20px;padding:4px;border-radius:14px;background:var(--paper);width:fit-content}button{appearance:none;border:none;background:transparent;color:inherit;font:inherit;cursor:pointer;border-radius:11px;padding:8px 16px;font-size:15px;min-height:42px}button[aria-pressed=true]{color:#fff;background:#05624c}button:hover{box-shadow:inset 0 0 0 1px var(--green)}
+:focus-visible{outline:3px solid #d77d34;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.37fr 1fr;gap:22px;align-items:start}article,aside{border-radius:20px;padding:23px;border:1px solid var(--line);min-width:0}
+aside{background:var(--paper);border:none}table{width:100%;border-collapse:collapse;margin:12px 0 16px;text-align:center;white-space:nowrap}th{color:var(--dim);font-size:13px;font-weight:500}td,th{padding:10px 2px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}tr td:first-child{font-family:ui-monospace,monospace;font-size:.9em}
+.target{background:var(--warm);color:var(--red)}.target:last-child td:first-child{border-radius:0 0 0 10px}.target:last-child td:last-child{border-radius:0 0 10px}
+.options{display:grid;margin:16px 0;gap:9px}.options button{text-align:left;border:1px solid var(--line);background:var(--bg);position:relative;display:flex;align-items:center;gap:10px}.options i{color:var(--dim);font-style:normal;font-size:13px}.options button[aria-pressed=true]{color:var(--green);box-shadow:inset 0 0 0 1.7px var(--green)}.options button[aria-pressed=true] i{color:var(--green)}
+details{border-top:1px solid var(--line);font-size:14px;margin-top:14px}summary{cursor:pointer;padding:14px 0 0;color:var(--green)}details p{margin-top:9px}
+#response{font-size:15px;min-height:5em}#response b{display:block;margin-bottom:4px}#response.ok{color:var(--green)}#response.warn{color:var(--red)}#advance{font-weight:550;background:var(--ink);color:var(--bg);margin-top:16px}#advance[hidden]{display:none}
+footer{padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}footer button{white-space:nowrap;color:var(--green)}
+@media(max-width:750px){.grid{grid-template-columns:1fr;gap:14px}main{width:100%;padding:22px 16px}article,aside{padding:16px}nav{margin:16px 0;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:1px}nav button{padding:5px 2px;font-size:14px}.options{margin:12px 0}td,th{padding:6px 1px}td{font-size:15px}h2{font-size:17px}#response{min-height:0}table{margin:8px 0}}
+@media(prefers-color-scheme:dark){:root{--bg:#131c19;--ink:#edf6f2;--dim:#a5b7ae;--paper:#1e2b26;--line:#354c44;--green:#6ae3b6;--warm:#3d2e23;--red:#ffbd85}}
+</style></head><body><main>
+<header><small>45.3　/　训练表 · 三次判断</small><h1>最后一行，算不算？</h1><p class="sub">六行训练记录，每次只改一格。先想好怎么处理，再选答案。</p></header>
+<nav aria-label="切换试题"><button>原表</button><button>改用时</button><button>改编号</button></nav>
+<div class="grid">
+<article><h2>训练.csv</h2><table><thead><tr><th>记录号</th><th>姓名</th><th>组别</th><th>用时秒</th><th>状态</th></tr></thead>
+<tbody><tr><td>001</td><td>叶青</td><td>甲</td><td>32</td><td>完成</td></tr>
+<tr><td>002</td><td>周川</td><td>甲</td><td>35</td><td>完成</td></tr>
+<tr><td>003</td><td>叶青</td><td>乙</td><td>29</td><td>完成</td></tr>
+<tr><td>004</td><td>小雨</td><td>乙</td><td></td><td>请假</td></tr>
+<tr class="target"><td>005</td><td>周川</td><td>甲</td><td>33</td><td>完成</td></tr>
+<tr class="target"><td id="num">005</td><td>周川</td><td>甲</td><td id="time">33</td><td>完成</td></tr></tbody></table>
+<p id="note" class="tip"></p><details><summary>打开规则.txt 的摘记</summary><p>一趟训练有一个记录号。同号且每列内容相同只算一次。同号内容不同，先停下核实。不同号分别处理。只统计完成且用时为正数的记录，按组求每趟平均用时。</p></details></article>
+<aside><small id="stage"></small><h2>末尾两行怎么处理？</h2>
+<div class="options"><button><i>A</i>两行都计入</button><button><i>B</i>只计一次</button><button><i>C</i>停下，找计时员核对</button></div>
+<div role="status" id="response"></div><button id="advance">下一张表 →</button></aside>
+</div><footer><span id="progress"></span><button id="reset">全部重来 ↻</button></footer></main>
+<script>
+const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('nav button')],choices=[...document.querySelectorAll('.options button')];
+const examples=[
+ {id:'005',time:'33',note:'看浅色的两行。再找上面那位也叫周川的队员。',correct:1,
+ replies:['甲组会多算一次，133 ÷ 4 得 33.25 秒。看末两行的编号和用时，规则允许算两次吗？','同号且每列相同。甲组计 001、002、005，100 ÷ 3 约为 33.33 秒。002 也叫周川，编号不同，它是另一趟。','记录号相同，另外四列也完全相同。教练已经为这种重复定了规则，打开摘记看看。']},
+ {id:'005',time:'31',note:'从原表出发，只把最后一行的用时改成 31 秒。',correct:2,
+ replies:['两趟训练应该有两个不同的记录号。把两个 005 都算进去，等于替计时员编了一趟。','你要留下 33 秒，还是 31 秒？表格里没有更正时间，无法证明哪一条有效。','同一个 005 有两个用时。先不交小结。可以问计时员「005 有 33 和 31 两个数，哪一个才是这趟的成绩？还是其中一趟填错了编号？」']},
+ {id:'006',time:'33',note:'从原表出发，只把最后一行的记录号改成 006。',correct:0,
+ replies:['编号不同，即使人名和用时相同也要分别计入。甲组 133 ÷ 4 得 33.25 秒。这个数在原表上是错的，在这里却是对的。','一样的用时也可能跑两次。最后一行的记录号跟上一行一样吗？','同一个人可以跑多趟。两次用时都是 33 秒，却有了两个不同的记录号，这符合约定。']}
+];
+let current=0,answers=[];
+function update(){
+ const e=examples[current],i=answers[current],responded=i!==undefined,ok=i===e.correct;
+ const done=examples.filter((s,k)=>s.correct===answers[k]).length;
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===current));
+ choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('num').textContent=e.id;$('time').textContent=e.time;$('note').textContent=e.note;
+ $('stage').textContent='第 '+(current+1)+' 题　/　3';
+ const box=$('response');box.replaceChildren();box.className=!responded?'':ok?'ok':'warn';
+ const lead=document.createElement('b');lead.textContent=!responded?'先选一个做法':ok?'对，按这份表可以这么办。':'再查一个地方';
+ box.append(lead,responded?e.replies[i]:'不确定时，打开表格下方的规则，找谈到记录号的那一句。');
+ $('progress').textContent=done===3?'三张都判断对了。试着向教练解释，为什么同一个均值有时对，有时错。':'已答对 '+done+' / 3 题 · 只用虚构数据，不调用模型。';
+ $('advance').hidden=!ok||done===3;
+}
+function select(i){current=i;update()}
+tabs.forEach((b,i)=>b.onclick=()=>select(i));choices.forEach((b,i)=>b.onclick=()=>{answers[current]=i;update()});
+$('advance').onclick=()=>{for(let k=1;k<=3;k++){let i=(current+k)%3;if(answers[i]!==examples[i].correct){select(i);tabs[i].focus();break}}};
+$('reset').onclick=()=>{answers=[];select(0);tabs[0].focus()};update();
+</script></body></html>

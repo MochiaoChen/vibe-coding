@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>一周训练表 · 平均用时练习</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172821;--soft:#50655c;--line:#dbe5e0;--green:#087b62;--tint:#eaf6f2;--amber:#94550d;--warm:#fff6e6}
+body{margin:0;background:white;color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1000px,92vw);margin:auto;padding:40px 0 22px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,40px);font-weight:690;line-height:1.3;letter-spacing:-.02em;margin:5px 0}
+h2{font-size:19px;line-height:1.5}h3{font-size:16px;font-weight:610}
+.label{color:var(--green);font-size:13px;font-weight:680;letter-spacing:.13em}.sub,footer,.hint{font-size:14px;color:var(--soft)}
+button,input,select{font:inherit;color:inherit;border-radius:7px;background:#fff}
+button,select{cursor:pointer;touch-action:manipulation}
+button{padding:8px 13px;border:1px solid var(--line);font-size:14px;font-weight:530}
+button:hover:not(:disabled){background:#f4faf7}
+button:disabled{color:#9ba8a2;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #25886c;outline-offset:1px}
+nav{display:flex;gap:32px;margin:21px 0 24px;border-bottom:1px solid var(--line)}
+nav button{padding:11px 3px;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:17px;color:var(--soft)}
+nav button[aria-pressed=true]{border-bottom-color:var(--green);color:var(--green);font-weight:650}
+#cases{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:10px 0 26px}
+#cases button{padding:9px 4px;font-size:14px;white-space:nowrap}
+#cases button[aria-pressed=true]{color:#075942;border-color:var(--green);background:var(--tint);font-weight:640}
+.split{display:grid;grid-template-columns:1.07fr 1fr;gap:5%;align-items:start}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tools{display:flex;gap:15px}.tools button{color:var(--green);background:none;padding:8px 0;border:none}.tools button:disabled{color:#8c9b94}
+table{width:100%;border-spacing:0;border-collapse:separate;text-align:center;table-layout:fixed;border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:7px 0 12px}
+th,td{font-size:15px;padding:7px 5px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-weight:450}
+th{font-weight:590;color:#32483e}
+tr>*:last-child{border-right:0}tbody tr:last-child>*{border-bottom:0}
+tr.col th,tbody th,thead th:first-child{background:#f5f7f6;font-size:13px;font-weight:480;color:var(--soft)}
+tr.col th{padding:3px 5px}
+table .idx{width:8%}table .day{width:23%}table .value{width:30%}
+#checkTable .value{width:33%}
+td:has(input){padding:5px 7px}
+input,select{width:100%;border:1px solid #bbd7ca;min-height:40px;text-align:center;font-weight:580;color:#065d47;background:#f6fbf8;font-size:17px}
+input::placeholder{font-weight:400;color:#778c82;font-size:14px}
+input[aria-invalid=true]{border-color:#cd9b52;background:var(--warm);color:var(--amber)}
+select{font-size:15px;padding:3px 4px}
+.reason{font-size:14px;color:var(--green)}.quiet{color:#68796f}.warn{color:var(--amber)!important}
+.results{min-width:0}
+.result{padding:9px 0 21px;border-bottom:1px solid var(--line)}
+.result+.result{padding-top:20px}.result:last-child{border:0}
+.result h3{color:var(--soft)}
+.num{display:flex;align-items:baseline;gap:7px;font-size:34px;font-weight:650;color:var(--green);margin:7px 0;line-height:1.35;flex-wrap:wrap;overflow-wrap:anywhere}
+.num span{font-size:16px;font-weight:470}.num.summary{font-size:23px;line-height:1.6}
+.equation{font-size:16px;font-weight:530;overflow-wrap:anywhere}
+code{font:15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.fx{border-radius:6px;background:#f3f6f5;padding:7px 10px;margin:5px 0 10px}
+.fx em{font-family:Georgia,serif;color:var(--green);font-weight:600;margin-right:13px}
+.detail{font-size:14px;color:var(--soft);margin-top:5px;overflow-wrap:anywhere}
+.thought{padding:16px 20px;margin:20px 0 0;border-left:3px solid var(--green);background:#f3f9f6;font-size:15px;line-height:1.8}
+.thought b{color:#095c47;margin-right:10px}
+#byDay .split{margin-top:17px}#byDay .results{padding-top:10px}
+footer{padding:15px 0;margin-top:24px;border-top:1px solid var(--line);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:830px){
+main{width:min(92vw,600px);padding-top:22px}.split{grid-template-columns:1fr;gap:18px}
+#cases{grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+nav{gap:24px;margin:13px 0 16px}nav button{font-size:16px;padding:10px 2px}
+.result{border-top:1px solid var(--line);border-bottom:0;padding:12px 0}.result+.result{padding-top:12px}.num{font-size:28px;margin:3px 0}.num.summary{font-size:21px}
+#byDay .results{padding:0}.thought{margin-top:14px;padding:13px}
+}
+@media(max-width:480px){
+main{width:calc(100% - 30px)}body{font-size:15px}
+h2{font-size:17px}.hint,.sub,.detail{font-size:13px}
+td,th{padding:6px 3px;font-size:14px}.reason{font-size:13px}td:has(input){padding:4px 5px}
+input{min-height:38px}.tools{gap:12px}.tools button{font-size:13px}#cases button{font-size:13px}
+select{font-size:14px;padding:3px 0}.fx{margin-bottom:8px}nav{gap:18px}nav button{font-size:15px}
+}
+.export{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 10px}.export a{color:var(--green);font-size:14px}#saveSheet{background:var(--green);color:white;padding:10px 18px;border-radius:20px;font-size:15px;min-height:44px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="label">第五章　/　训练记录练习</div>
+<h1>一周平均跑了多少秒？</h1>
+<p class="sub">每次跑相同距离，或跳绳相同次数。网页两版共用同一列。刷新会重置，要留到下周就在表下方保存。</p></header>
+<nav aria-label="选择练习">
+<button id="tab1" aria-pressed="true" aria-controls="byCell">一　空白和零</button>
+<button id="tab2" aria-pressed="false" aria-controls="byDay">二　按天还是按次</button>
+</nav>
+<section id="byCell">
+<h2>选一组样例，或直接改表</h2>
+<div id="cases" role="group" aria-label="六组独立样例"></div>
+<div class="split">
+<div>
+<div class="row"><h2>训练记录</h2><div class="tools"><button id="undo">撤销</button><button id="reset">恢复原表</button></div></div>
+<table id="checkTable" aria-label="四天训练用时">
+<colgroup><col class="idx"><col class="day"><col class="value"><col></colgroup>
+<thead><tr class="col"><th></th><th>A</th><th>B</th><th>C</th></tr>
+<tr><th>1</th><th>星期</th><th>用时（秒）</th><th>第二版检查</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="hint">B 列可以改。缺席就把这格删空。试着在原表里把周四的 19 改为 22，再按「撤销」。</p>
+</div>
+<div class="results" aria-live="polite">
+<div class="result">
+<h3>第一版　·　用 Excel 的 AVERAGE 求平均</h3>
+<div class="fx"><em>D2</em><code>=AVERAGE(B2:B5)</code></div>
+<div id="simple"></div>
+</div>
+<div class="result">
+<h3>第二版　·　先检查 B2 到 B5</h3>
+<div id="strict"></div>
+</div>
+</div>
+</div>
+<div class="thought" id="lesson"></div>
+<div class="export"><button id="saveSheet">保存当前四格为训练表 ↓</button><a href="blank.xlsx" download>下载每周空表 ↓</a><a href="index.html#4.2">手机怎么保存和重开？</a></div>
+<p id="exportState" class="hint" role="status">导出只保留第二版「检查后再算」和可编辑公式。请先复核有问题的格子。</p>
+</section>
+<section id="byDay" hidden>
+<h2>每一行代表一次跑步</h2>
+<p class="sub">原表里，周二跑了一次，周四跑了三次。改一笔成绩，或者把某次训练移到另一天。</p>
+<div class="split">
+<div>
+<div class="row"><h2>四次成绩</h2><div class="tools"><button id="even">改为每天两次</button><button id="resetDays">恢复原表</button></div></div>
+<table aria-label="按次记录的训练成绩"><colgroup><col style="width:22%"><col style="width:35%"><col></colgroup>
+<thead><tr><th>第几次</th><th>星期</th><th>用时（秒）</th></tr></thead>
+<tbody id="runs"></tbody>
+</table>
+<p class="hint">保留四次记录，每次填一个大于零的秒数。可以直接选择星期，按天的分组会一起变。</p>
+</div>
+<div class="results" aria-live="polite">
+<div class="result"><h3>按天　·　每个训练日占一份</h3><div id="daily"></div></div>
+<div class="result"><h3>按次　·　每一次跑步占一份</h3><div id="individual"></div></div>
+</div>
+</div>
+<div class="thought" id="weights"></div>
+</section>
+<footer>本页模拟普通十进制数字、空白单元格和文字的计算。仅用虚构数据，刷新后恢复样例。结果最多显示三位小数，计算时使用原数。</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const days=['周二','周四','周六','周日'],base=['21','19','','20'];
+const examples=[
+  ['原始记录',base],
+  ['周六填 18',['21','19','18','20']],
+  ['周六填 0',['21','19','0','20']],
+  ['周二填 21秒',['21秒','19','','20']],
+  ['四格清空',['','','','']],
+  ['周四填 20.5',['21','20.5','','20']]
+];
+const numberPattern=/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+const fmt=n=>Number(n.toFixed(3)).toString();
+const shown=n=>n!==0&&fmt(n)==='0'?n.toExponential(2):fmt(n);
+const sum=arr=>arr.reduce((s,x)=>s+x,0);
+const avg=arr=>sum(arr)/arr.length;
+function parse(raw){
+  if(raw==='')return {kind:'empty',reason:'缺席'};
+  const x=Number(raw);
+  if(!numberPattern.test(raw.trim())||!Number.isFinite(x))return {kind:'text',reason:'核对单位或内容'};
+  if(x<=0)return {kind:'invalid',x,reason:x===0?'零秒需复核':'负数需复核'};
+  return {kind:'ok',x,reason:'计入'};
+}
+function value(n){
+  return '<div class="num">'+shown(n)+'<span>秒</span></div>';
+}
+function calc(ns){
+  const a=avg(ns);
+  const equal=Math.abs(Number(shown(a))-a)<1e-12&&ns.every(x=>Math.abs(Number(shown(x))-x)<1e-12)?'=':'≈';
+  return '<div class="equation">（'+ns.map(x=>x<0?'('+shown(x)+')':shown(x)).join(' + ')+'） ÷ '+ns.length+' '+equal+' '+shown(a)+'</div>';
+}
+function note(t){return '<p class="detail">'+t+'</p>'}
+function banner(t,warn=true){return '<div class="num summary '+(warn?'warn':'')+'">'+t+'</div>'}
+function highlight(input,bad){input.setAttribute('aria-invalid',String(bad))}
+function makeInput(id,aria){
+  return '<input id="'+id+'" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="15" aria-label="'+aria+'" placeholder="空白">';
+}
+$('cases').innerHTML=examples.map(([name],i)=>'<button data-i="'+i+'">'+name+'</button>').join('');
+$('rows').innerHTML=days.map((name,i)=>'<tr><th>'+(i+2)+'</th><td>'+name+'</td><td>'+makeInput('B'+(i+2),name+'用时，单位秒')+'</td><td class="reason" id="c'+i+'"></td></tr>').join('');
+const inputs=days.map((_,i)=>$('B'+(i+2)));
+const read=()=>inputs.map(b=>b.value);
+const historyStack=[];
+let beforeEdit=null;
+function render(){
+  $('exportState').textContent='导出只保留第二版「检查后再算」和可编辑公式。请先复核有问题的格子。';
+  const raw=read(),data=raw.map(parse),nums=data.filter(d=>d.x!==undefined).map(d=>d.x);
+  const blanks=[],texts=[],bad=[];
+  data.forEach((d,i)=>{
+    const invalid=['text','invalid'].includes(d.kind);
+    if(invalid)bad.push(i);
+    if(d.kind==='text')texts.push('B'+(i+2));
+    if(d.kind==='empty')blanks.push('B'+(i+2));
+    highlight(inputs[i],invalid);
+    $('c'+i).className='reason '+(invalid?'warn':d.kind==='empty'?'quiet':'');
+    $('c'+i).textContent=d.reason;
+  });
+  document.querySelectorAll('#cases button').forEach((b,i)=>b.setAttribute('aria-pressed',String(examples[i][1].every((v,j)=>v===raw[j]))));
+  const extra=[blanks.length?blanks.join('、')+' 为空':'',texts.length?texts.join('、')+' 是文字':''].filter(Boolean);
+  $('simple').innerHTML=nums.length?value(avg(nums))+calc(nums)+note((extra.length?extra.join('，')+'，不计入。':'')+'共 '+nums.length+' 个数字，零和负数也参与计算。'):banner('#DIV/0!')+note('范围内没有数字，无法算平均值。');
+  if(bad.length){
+    $('strict').innerHTML=banner(bad.map(i=>days[i]).join('、')+'需复核')+note(bad.map(i=>days[i]+'（B'+(i+2)+'）'+(data[i].kind==='text'?'请核对单位或内容':data[i].x===0?'填了零秒':'填了负数')).join('。')+'。保留原值，核实前暂不显示平均用时。');
+  }else if(!nums.length){
+    $('strict').innerHTML=banner('暂无成绩',false)+note('四天都没记录成绩，先留空，等下次训练。');
+  }else{
+    $('strict').innerHTML=value(avg(nums))+calc(nums)+note('有 '+nums.length+' 个正数，'+blanks.length+' 格空白。没有需要复核的记录。');
+  }
+  let tip='本周记录只用到 B2 至 B5。下周要是多跑一天，别忘了把新的一行也算进去。';
+  if(texts.length)tip='将「21秒」写在一个格子里，直接求平均会跳过这格文字。把单位留在表头，格子里只填 21，再看参与计算的个数。';
+  else if(bad.length)tip='录入错误和缺席要分开处理。试着删掉标成琥珀色的数字。缺席不用追问，错填的成绩还要找本人核实。';
+  else if(!nums.length)tip='一条成绩也没有时，表格不知道该拿总数除以几。想清楚你希望使用者看到什么，也是写规则的一部分。';
+  else if(blanks.length)tip='空格不占份数。先在空白处填 0，再删掉它，看看分母怎样变化。';
+  $('lesson').innerHTML='<b>想一想</b>'+tip;
+  $('undo').disabled=!historyStack.length;
+}
+function put(vals){
+  beforeEdit=null;
+  inputs.forEach((b,i)=>b.value=vals[i]);render();
+}
+function change(vals){
+  if(read().some((v,i)=>v!==vals[i]))historyStack.push(read());
+  put(vals);
+}
+inputs.forEach(b=>{
+  b.addEventListener('focus',()=>{beforeEdit=read()});
+  b.addEventListener('input',()=>{if(beforeEdit){historyStack.push(beforeEdit);beforeEdit=null}render()});
+  b.addEventListener('blur',()=>beforeEdit=null);
+  b.addEventListener('keydown',e=>{if(e.key==='Enter')b.blur()});
+});
+$('undo').onclick=()=>{if(historyStack.length)put(historyStack.pop())};
+$('cases').onclick=e=>{if(e.target.dataset.i!==undefined)change(examples[Number(e.target.dataset.i)][1])};
+$('reset').onclick=()=>change(base);
+put(base);
+const week=['周一','周二','周三','周四','周五','周六','周日'];
+$('runs').innerHTML=[0,1,2,3].map(i=>'<tr><td>'+(i+1)+'</td><td><select id="d'+i+'" aria-label="第'+(i+1)+'次是星期几">'+week.map(n=>'<option>'+n+'</option>').join('')+'</select></td><td>'+makeInput('t'+i,'第'+(i+1)+'次跑步用时，单位秒')+'</td></tr>').join('');
+function renderDays(){
+  const groups=new Map(),bad=[],all=[];
+  for(let i=0;i<4;i++){
+    const day=$('d'+i).value,v=parse($('t'+i).value);
+    highlight($('t'+i),v.kind!=='ok');
+    if(v.kind!=='ok'){bad.push(i+1);continue}
+    if(!groups.has(day))groups.set(day,[]);
+    groups.get(day).push(v.x);all.push(v.x);
+  }
+  if(bad.length){
+    $('daily').innerHTML=$('individual').innerHTML=banner('暂不计算');
+    $('weights').textContent='请核实第 '+bad.join('、')+' 次的记录。这里每一行都代表一次真实跑步，需要填写正数。';return;
+  }
+  const entries=week.filter(n=>groups.has(n)).map(n=>[n,groups.get(n)]);
+  const perDay=entries.map(([,a])=>avg(a));
+  $('daily').innerHTML=value(avg(perDay))+calc(perDay)+note(entries.map(([n,a])=>n+'跑 '+a.length+' 次，日均 '+shown(avg(a))+' 秒').join('。')+'。');
+  $('individual').innerHTML=value(avg(all))+calc(all)+note('共 '+all.length+' 次。每次占全部成绩的 1/'+all.length+'。');
+  const sizes=entries.map(([,a])=>a.length),equal=new Set(sizes).size===1;
+  let thought;
+  if(equal)thought='每个训练日的次数相同，所以按天和按次的结果一致。试着把某一次移到另一天。';
+  else{
+    const [n,a]=entries.find(([,v])=>v.length===Math.max(...sizes));
+    thought='按天算，'+n+'占 '+(groups.size===1?'全部':'1/'+groups.size)+'。按次算，'+n+'占 '+a.length+'/4。'+(Math.abs(avg(all)-avg(perDay))<1e-12?'这次两个答案恰好一样。但换一笔用时，它们可能就不同了。':'先问教练关心的是一个训练日，还是一次跑步。');
+  }
+  $('weights').innerHTML='<b>分量变了吗？</b>'+thought;
+}
+function initDays(){
+  for(let i=0;i<4;i++){$('d'+i).value=i===0?'周二':'周四';$('t'+i).value=i===0?'24':'20'}
+  renderDays();
+}
+$('runs').addEventListener('input',renderDays);
+$('runs').addEventListener('change',renderDays);
+$('even').onclick=()=>{for(let i=0;i<4;i++)$('d'+i).value=i<2?'周二':'周四';renderDays()};
+$('resetDays').onclick=initDays;
+initDays();
+function switchTo(second){
+  $('byCell').hidden=second;$('byDay').hidden=!second;
+  $('tab1').setAttribute('aria-pressed',String(!second));$('tab2').setAttribute('aria-pressed',String(second));
+}
+$('tab1').onclick=()=>switchTo(false);
+$('tab2').onclick=()=>switchTo(true);
+__WEEK_LIB__
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>间歇计时器 · 边界实验</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#1c2221}main{margin:auto;width:min(1010px,91%);padding:0 0 48px}header,nav,.flex,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{height:62px;border-bottom:1px solid #e4e8e6;font-size:14px}a{color:#086b55;text-decoration:none}h1{font-size:clamp(32px,4vw,52px);letter-spacing:-.045em;margin:30px 0 4px}p{margin:0;color:#596260}button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:#0c775f}button,select{padding:8px 16px;background:#f0f3f2;border:0;border-radius:12px;font-size:15px;font-weight:500}button:hover,.on{background:#086b55;color:white}button:disabled{opacity:.4;cursor:default}section{display:grid;grid-template-columns:1.38fr 1fr;gap:32px;margin:32px 0}.screen{border-radius:28px;background:#123e37;color:white;padding:24px;text-align:center;display:grid;place-items:center;min-height:394px}.screen[data-step=run]{background:#174e96}.screen[data-step=walk]{background:#81420b}#stage{font-size:34px;font-weight:580}#value{font-size:clamp(90px,11vw,144px);font-weight:540;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}#round{color:#ecfff8;font-size:18px}nav{justify-content:center}.screen button{background:#ffffff21;color:white;border-radius:28px;padding:10px 25px}#start{background:white;color:#102920;min-width:120px}h2{font-size:20px;margin:0 0 14px}article{padding:10px 0}article p{margin:14px 0 20px;min-height:3em}article .flex{gap:6px;justify-content:flex-start}#trace{background:#f1f6f4;padding:17px 18px;border-radius:14px;font-variant-numeric:tabular-nums}#track{display:flex;height:28px;overflow:hidden;border-radius:7px;margin:20px 0 0}#track span{display:block;border-right:1px solid white;background:#2a9077}#track .run{background:#2364bd}#track .walk{background:#dd8e42}#track .cur{box-shadow:inset 0 0 0 3px #101c19}input{width:100%;margin:10px 0 5px}#testing{background:#f6f8f7;padding:24px;border-radius:18px}#testing h2{margin:0}small{color:#54635b}#quick{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0}#quick button{background:white;border:1px solid #dce3e0;color:#14281e;font-size:14px}#quick button:hover{background:#d9eee4}details{margin-top:24px}summary{color:#076653;cursor:pointer}details p{margin-top:10px}footer{font-size:13px;margin-top:20px;color:#656962}
+@media(max-width:720px){section{display:flex;flex-direction:column;gap:20px;margin:20px 0}.screen{min-height:305px;padding:18px}#testing{padding:16px}button{padding:8px 13px}.screen button{padding:10px 17px}article p{min-height:0}.screen #start{min-width:100px}.screen #stage{font-size:28px}}
+#clock{padding:23px 0;border-top:1px solid #e0e7e4;margin-top:24px}#clock p{max-width:675px}#clock button{margin:15px 0}#clock table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}#clock th,#clock td{padding:12px 8px;text-align:left;border-bottom:1px solid #e0e7e4}#clock tr th:nth-child(2),#clock tr td:nth-child(2){color:#066953}#clock tr td:nth-child(3){color:#91420f}#clock th{font-weight:600}#verdict{margin-top:14px}#clock [hidden]{display:none}
+@media(max-width:520px){#clock table{font-size:13px}#clock td,#clock th{padding:10px 3px}}
+#make{border-top:1px solid #dbe6e1;padding:23px 0 12px;margin:28px 0}#make summary{font-size:21px;cursor:pointer;font-weight:630;color:#075e4c}#tune{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+#make input{display:block;min-width:0;width:100%;font:inherit;cursor:text;border:1px solid #b4c9c0;border-radius:10px;padding:9px 12px;font-size:19px;background:white}
+#make label{font-size:14px}#make .flex{justify-content:start;margin:12px 0}#go,#deliver{background:#086b55;color:#fff}#make p{font-size:15px;margin:10px 0}#outline{overflow:auto;font-size:15px;padding:0 18px;background:#f3f7f5;border-radius:14px;white-space:pre-wrap}#outline:not(:empty){padding:14px 18px}
+#plans{justify-content:start;gap:6px}#plans button{padding:8px 11px}#jumpCustom{display:block;color:#006853;text-decoration:underline;text-underline-offset:4px;background:none;padding:5px 0}#jumpCustom:hover{color:#143a2e}#status{color:#72360a}#chosen{font-size:14px}
+@media(max-width:610px){#tune{grid-template-columns:1fr 1fr}#make button{font-size:14px}}
+</style>
+<main><header><a href="index.html#22.2">← 第二十二章 · 时间表</a><span>边界实验</span></header><h1>最后一组，要休息吗？</h1><p><span id="lead"></span></p>
+<section><div class=screen id=screen><div id=round></div><div id=stage></div><span id=value></span><nav><button id=start>开始</button><button id=restart>重来</button></nav></div>
+<article><h2>三种训练安排</h2><div class=flex id=plans><button>甲 · 每组走</button><button>乙 · 组间走</button><button>丙 · 先准备</button></div><p id=desc></p>
+<div class=flex><label for=n>冲刺次数</label><select id=n><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option><option>32</option><option>33</option><option>34</option><option>35</option><option>36</option><option>37</option><option>38</option><option>39</option><option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>46</option><option>47</option><option>48</option><option>49</option><option>50</option><option>51</option><option>52</option><option>53</option><option>54</option><option>55</option><option>56</option><option>57</option><option>58</option><option>59</option><option>60</option></select></div>
+<p>三套范例每次冲刺 30 秒。切换范例会暂停在当前时刻，超出时停在终点。「重来」回到零秒，再点「开始」才计时。</p>
+<button id=jumpCustom>换成我的练法，下载计时器 ↓</button><div id=trace></div></article></section>
+<div id=testing><div class=flex><h2>时间轴</h2><small><span id="legend"></span></small></div>
+<div id=track></div><input type=range value=0 step=0.1 min=0 max=320 id=slider aria-label="已过时间（秒）"><div class=flex><span>0 秒</span><b id=now></b><span id=total></span></div><div id=quick></div><small>拖动或点一下具体秒数，计时会暂停。换方案后再比较同一秒。</small></div>
+<details id="make"><summary>换成我的练法</summary>
+<p>按秒填整数，组间休息只放在两次训练之间。写好以后点「应用到上方」，从零开始检查。也可以直接下载。默认的三轮计划共 80 秒。</p>
+<form id="custom">
+<div id="tune">
+<label>准备（0–600 秒）<input type="number" id="ready" min="0" max="600" value="0" inputmode="numeric" required></label>
+<label>每轮（1–600 秒）<input type="number" id="sprint" min="1" max="600" value="20" inputmode="numeric" required></label>
+<label>休息（0–600 秒）<input type="number" id="rest" min="0" max="600" value="10" inputmode="numeric" required></label>
+<label>轮数（1–60）<input type="number" id="times" min="1" max="60" value="3" inputmode="numeric" required></label>
+</div>
+<p role="status" id="status"></p><div class="flex"><button id="go" type="submit">应用到上方</button><button type="button" id="deliver">下载离线计时器</button><button type="button" id="card">下载秒表口令卡</button></div>
+<p id="chosen">下载按这里的四个数生成。把 HTML 文件单独放进空文件夹，用浏览器打开。手机预览如果不能计时，就打开口令卡，按上面的时间看秒表。</p>
+<details><summary>查看每一轮的口令</summary><div id="outline"></div></details></form></details>
+<details><summary>给自己出两道题</summary><p>选丙，四轮时最后一次冲刺从第几秒开始？把起点前后各试一秒。再选一轮看看，走的阶段还有吗？</p><p>四轮时 130 秒开始最后一次冲刺，160 秒结束。一轮时只有准备和冲刺，40 秒结束。若程序额外显示 0 或走了 10 秒，就违反了约定。</p></details>
+<div id=clock><h2>暂停时少了多少？</h2>
+<p>还差 0.2 秒起跑，屏幕上写着「1」。假设你连按五次暂停，每次等两秒，恢复后立刻再暂停。我们让一只模拟时钟精确地按下按钮，比较两种保存方法。</p>
+<button id=experiment>运行五次暂停测试</button>
+<div id=compare hidden aria-live=polite><table><thead><tr><th>丙方案</th><th>保存实际余量</th><th>保存屏幕读数</th></tr></thead><tbody id=clockRows></tbody></table><p id=verdict></p></div>
+<a href="index.html#22.7">读提出这个测试的三轮对话 →</a></div>
+<footer>此页用于演示计时逻辑，不播放声音。锁屏或浏览器进入后台时，画面更新可能暂停。<a href="index.html#22.5">回到第四轮练习 →</a></footer></main>
+<script>
+const $=x=>document.getElementById(x)
+const opt=Array.from($('plans').children)
+const clockUI=$('screen').outerHTML
+function schedule(ready,run,rest,n,trailing=false){
+ const parts=[]
+ let total=0
+ function add(s,i,d){if(d){parts.push({s,i,d,start:total,end:total+d});total+=d}}
+ add('prep',0,ready)
+ for(let i=1;i<=n;i++){add('run',i,run);if(i<n||trailing)add('walk',i,rest)}
+ return {parts,total,n}
+}
+function timer(update){
+ const $=id=>document.getElementById(id)
+ let t=0,playing=false,started=0,from=0,raf,paused=false,current
+ function render(){
+  const {parts,total,n,names}=current
+  const i=parts.findIndex(x=>x.end>t),p=parts[i],s=p?.s||'end'
+  $('stage').textContent=names[s];$('screen').dataset.step=s
+  $('round').textContent=(paused&&p?'已暂停 · ':'')+(p?.i?'第 '+p.i+' / '+n+' 轮':p?'共 '+n+' 轮':'已结束')
+  $('value').textContent=p?Math.ceil(p.end-t):'✓'
+  $('start').textContent=playing?'暂停':p?(paused?'继续':'开始'):'再来一遍'
+  update(t,i)
+ }
+ function seek(x,stop=true){cancelAnimationFrame(raf);playing=false;paused=stop;t=Math.max(0,Math.min(current.total,x));render()}
+ function tick(){
+  t=Math.min(current.total,from+(performance.now()-started)/1000)
+  if(t>=current.total)playing=false
+  render();if(playing)raf=requestAnimationFrame(tick)
+ }
+ $('start').onclick=()=>{if(playing){seek(from+(performance.now()-started)/1000);return}if(t>=current.total)t=0;started=performance.now();from=t;playing=true;paused=false;tick()}
+ $('restart').onclick=()=>seek(0,false)
+ return {seek,set(model,reset){current=model;seek(reset?0:t,!reset&&t>0)}}
+}
+let plan=2,model,active
+const controller=timer((t,i)=>{
+ const {parts,total,names}=model,p=parts[i]
+ $('slider').value=t;$('now').textContent='已过 '+(Math.floor(t*10)/10).toFixed(1)+' 秒'
+ $('trace').textContent=p?('当前段 '+p.start+' – '+p.end+' 秒。'+(p.end===total?'到点完成。':'第 '+p.end+' 秒切换为'+names[parts[i+1].s]+'。')):'共 '+total+' 秒，'+Math.floor(total/60)+' 分 '+total%60+' 秒。'
+ if(active!==i){Array.from($('track').children).forEach((b,j)=>b.classList.toggle('cur',i===j));active=i}
+})
+const seek=controller.seek
+function compose(reset=false){
+ const custom=plan===3
+ model=custom?draft():schedule(plan===2?10:0,30,10,+$('n').value,plan===0)
+ const {parts,total}=model
+ if(!custom)model.names={prep:'准备',run:'冲刺',walk:'走',end:'完成'}
+ const names=model.names;active=-1
+ $('lead').textContent=custom?'自己定的训练，'+total+' 秒。把进度拨到最后一轮结束前，检查能不能准时停下。':'甲和丙在八轮时都用 5 分 20 秒。拨到第 9 秒，看看两位运动员正在做什么。'
+ $('legend').textContent=custom?'绿色准备　蓝色训练　橙色休息':'绿色准备　蓝色冲刺　橙色走'
+ $('slider').max=total;$('total').textContent=total+' 秒'
+ opt.forEach((b,i)=>{b.classList.toggle('on',plan===i);b.setAttribute('aria-pressed',plan===i)})
+ $('n').parentElement.style.display=custom?'none':'flex'
+ $('desc').textContent=custom?'正在试用自定方案。'+summary(model):['点开始就冲刺。每次跑完都要走 10 秒，最后一次也一样。','点开始就冲刺。只在两轮之间走，最后一次冲刺完就停。','先给 10 秒准备。每次冲刺 30 秒，组间走 10 秒。最后一次跑完就停。'][plan]
+ $('track').innerHTML=parts.map(a=>'<span class="'+a.s+'" style="flex:'+a.d+'" title="'+a.start+' 至 '+a.end+' 秒 '+names[a.s]+'"></span>').join('')
+ $('quick').replaceChildren()
+ const marks=custom?[0,...parts.slice(0,4).flatMap(a=>[a.end-1,a.end]),parts.at(-1).start,total-1,total]:[0,9,10,39,39.8,40,50,total-31,total-30,total-1,total]
+ for(let x of [...new Set(marks)].filter(v=>v>=0&&v<=total).sort((a,b)=>a-b)){
+ const b=document.createElement('button');b.textContent=x+' 秒';b.onclick=()=>seek(x);$('quick').append(b)}
+ controller.set(model,reset===true)
+}
+$('slider').oninput=()=>seek(+$('slider').value)
+opt.forEach((b,i)=>b.onclick=()=>{plan=i;compose()})
+$('n').onchange=()=>compose();compose()
+function draft(){
+ const inputs=['ready','sprint','rest','times'].map(id=>$(id).valueAsNumber)
+ return {...schedule(...inputs),values:inputs,names:{prep:'准备',run:'训练',walk:'休息',end:'完成'}}
+}
+function summary({values:[p,r,w,n],total}){return '准备 '+p+' 秒，训练 '+r+' 秒 × '+n+' 轮，'+(n===1?'只有一轮，不加休息':w?'组间休息 '+w+' 秒':'组间不休息')+'。共 '+total+' 秒。'}
+function outline({parts,total,names}){
+ function mm(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+ return parts.map(a=>mm(a.start)+'　'+(a.i?'第 '+a.i+' 轮 · ':'')+names[a.s]+' '+a.d+' 秒').concat(mm(total)+'　完成').join('\n')
+}
+function preview(){
+ const ok=$('custom').checkValidity()
+ $('deliver').disabled=$('card').disabled=$('go').disabled=!ok
+ $('status').textContent=ok?summary(draft()):'请检查四项数字，都要在标明的范围内，且为整数。'
+ $('outline').textContent=ok?outline(draft()):''
+}
+$('custom').oninput=preview;preview()
+$('jumpCustom').onclick=()=>{$('make').open=true;$('make').scrollIntoView()}
+$('custom').onsubmit=e=>{e.preventDefault();plan=3;compose(true);$('screen').scrollIntoView({block:'center'})}
+function downloadFile(text,ext,type){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([text],{type}));const [prep,run,rest,n]=draft().values;a.download='间歇训练-准备'+prep+'-练'+run+'-休'+rest+'-'+n+'轮.'+ext
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('card').onclick=()=>{const d=draft();downloadFile('秒表口令卡　计时从零开始，按分:秒读数。\n'+summary(d)+'\n\n'+outline(d)+'\n','txt','text/plain;charset=utf-8')}
+$('deliver').onclick=()=>{
+ const d=draft()
+ const html='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>间歇训练 · '+d.total+' 秒</title><style>'+document.querySelector('style').textContent+'main{max-width:640px} .screen{margin:22px auto}h1{font-size:32px}pre{line-height:1.7;font:inherit;white-space:pre-wrap}</style><main><h1>间歇训练</h1><p>'+summary(d)+'</p>'+clockUI+'<p>本页静音。请保持亮屏并留在当前页面。重来会复位，再点开始才会计时。</p><details><summary>查看秒表口令</summary><pre>'+outline(d)+'</pre></details></main><script>('+timer.toString()+')(()=>{}).set('+JSON.stringify(d)+',true)<\/script></html>'
+ downloadFile(html,'html','text/html;charset=utf-8')
+}
+if(location.hash==='#make')$('jumpCustom').click()
+function pauseTest(round){
+ let remaining=10000,startedAt=0,clock=9800,states=[]
+ function value(){return remaining-(clock-startedAt)}
+ function sample(){let ms=value();states.push(ms>0?'准备 '+(ms/1000).toFixed(2)+' 秒':'冲刺 '+((30000+ms)/1000).toFixed(2)+' 秒')}
+ sample()
+ for(let i=0;i<5;i++){
+  remaining=round?Math.ceil(value()/1000)*1000:value()
+  clock+=2000
+  startedAt=clock
+  sample()
+ }
+ clock+=190;sample()
+ clock+=10;sample()
+ return states
+}
+$('experiment').onclick=()=>{
+ const a=pauseTest(false),b=pauseTest(true)
+ const steps=['刚到 9.80 秒',...Array.from({length:5},(_,i)=>'恢复第 '+(i+1)+' 次'),'再过 0.19 秒','再过 0.01 秒']
+ $('clockRows').innerHTML=steps.map((v,i)=>'<tr><td>'+v+'</td><td>'+a[i]+'</td><td>'+b[i]+'</td></tr>').join('')
+ $('verdict').textContent='表里显示的是内部剩余时间。五次暂停共等了 10 秒，训练进度在这段时间里没有变化。右边第一次就多记了 0.80 秒，之后没再增加。左边已经开跑时，右边仍在准备。'
+ $('compare').hidden=false
+ $('experiment').hidden=true
+ $('clock').scrollIntoView()
+}
+if(location.hash==='#clock')$('clock').scrollIntoView()
+</script></html>

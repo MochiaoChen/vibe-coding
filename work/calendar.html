@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<title>把四场排练放进日历 · 第十七章</title>
+<style>
+:root{--green:#087b62;--mint:#eef8f4;--ink:#14251f;--sub:#52635c;--line:#dce5e0;--orange:#99530c;--warm:#fff6e6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:white;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{width:min(1110px,94vw);margin:auto;padding:21px 0 35px}header,.line,.brand,.switch,.actions,.date,.note{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;font-size:14px}
+.brand{font-weight:610}.brand svg{color:var(--green)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.2vw,38px);line-height:1.26;letter-spacing:-.02em;font-weight:680;margin:22px 0 8px}
+h2{font-size:18px;line-height:1.55;font-weight:630}h3{font-size:17px;font-weight:620}small,.sub,footer{color:var(--sub);font-size:13px}
+.description{color:var(--sub);font-size:15px}
+button,select,input{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}button,select{background:white;border:1px solid #cbdad2;border-radius:9px;padding:8px 13px;font-size:14px;font-weight:530}
+button:hover:not(:disabled),select:hover{background:#f3f8f5}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #269a7d;outline-offset:3px}
+.flat{background:transparent;color:var(--green);padding:5px 2px;border:0}
+.switch{width:fit-content;padding:4px;background:#f2f5f3;border-radius:10px;gap:4px}
+.switch button{background:transparent;color:var(--sub);padding:5px 13px;border:0;border-radius:7px}
+.switch button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #1d443718;color:var(--green);font-weight:640}
+.topline{margin:18px 0 19px;justify-content:flex-start;gap:14px}
+.content{display:grid;grid-template-columns:38% 1fr;gap:clamp(24px,4.5vw,58px);align-items:start;border-top:1px solid var(--line);padding-top:20px}
+section,aside{min-width:0}.notice{list-style:none;padding:0;counter-reset:bullet;margin:12px 0 24px}
+.notice li{display:grid;grid-template-columns:26px 1fr;gap:10px;line-height:1.72;margin:12px 0}
+.notice li::before{counter-increment:bullet;content:counter(bullet);font-size:13px;display:grid;place-items:center;height:25px;background:var(--mint);color:var(--green);border-radius:50%;font-weight:680;line-height:1}
+.month{border:1px solid var(--line);padding:15px 18px 12px;border-radius:16px}.month .line{margin-bottom:8px}
+#days,.head{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.head{font-size:13px;color:var(--sub);padding:4px 0 8px}
+#days button{height:37px;padding:0;border:1px solid transparent;font-weight:490;border-radius:9px}
+#days button[aria-pressed=true]{background:var(--green);color:white;font-weight:640}
+#days button.err{border-color:var(--orange);background:var(--warm);color:#8e4804}
+#days button.missing{border:2px dashed #b87423;color:#8e4804}
+#legend{margin:10px 0 0}.entry{border-bottom:1px solid var(--line);padding:11px 0 13px}
+.date{justify-content:flex-start;gap:8px}
+.date b{font-size:16px;font-weight:625}
+.marker{font-size:12px;color:var(--sub);background:#f3f6f4;padding:2px 8px;border-radius:8px}
+.fields{display:grid;grid-template-columns:1fr 1fr 1.45fr 1fr;gap:9px;margin-top:7px}
+label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub)}
+.fields label{flex-direction:column;gap:3px;align-items:start}
+select{color:var(--ink);padding:6px 9px 6px 8px;font-size:15px;width:100%;height:37px;min-width:0}
+input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--green)}
+.place{font-size:14px}.note{justify-content:flex-start;font-size:13px}
+#entries .note{gap:6px}#entries .note:has(input:checked){color:var(--green);font-weight:570}
+.entry .error{margin-top:8px;color:var(--orange);font-size:14px}.error:empty{display:none}
+[data-mark=bad]{background:var(--warm);border-color:#c38e50;color:var(--orange)}
+[data-mark=good]{color:var(--green);background:var(--mint)}
+#summary{margin-top:15px;background:#f4f7f5;padding:12px 15px;border-radius:11px;font-size:14px}
+#summary.good{background:var(--mint);color:#0e634f}
+#summary.bad{background:var(--warm);color:var(--orange)}
+#summary b{display:block;font-weight:660;line-height:1.6}
+#total{color:var(--green);font-weight:630}
+.actions{justify-content:flex-start;margin-top:12px;flex-wrap:wrap}
+.actions button{padding:11px 17px;font-size:15px}
+.primary{background:var(--green);border-color:var(--green);color:white}
+.primary:hover:not(:disabled){background:#06634f}
+.actions .flat{padding:7px 2px;font-size:14px;margin-left:auto}
+.empty{padding:22px 0}
+footer{padding-top:17px;border-top:1px solid var(--line);margin-top:26px}
+[hidden]{display:none!important}
+@media(min-width:950px){aside{position:sticky;top:12px}}
+@media(max-width:940px){
+main{width:min(93vw,665px)}.content{grid-template-columns:1fr;gap:22px}.notice{margin-bottom:16px}.month{padding:14px}.topline{align-items:flex-start;gap:7px;flex-direction:column}.actions .flat{margin-left:2px}
+}
+@media(max-width:530px){
+main{padding:14px 0 22px;width:calc(100% - 32px)}header{padding-bottom:12px;font-size:13px}.brand{gap:7px}.brand svg{width:23px;height:23px}
+h1{margin:17px 0 7px;font-size:27px}.description{font-size:14px}.topline{margin:13px 0}.content{padding-top:14px}.notice li{font-size:14px;gap:7px;margin:9px 0}.fields{grid-template-columns:1fr 1fr;gap:7px 12px}.fields label{flex-direction:row;gap:6px}.fields label span{flex-shrink:0}
+select{font-size:16px;padding-left:6px;padding-right:0;height:42px}.place{font-size:14px}
+#days button{height:38px}.month{padding:12px}.entry{padding:13px 0}.actions{gap:8px}.actions button{padding:10px 13px;font-size:14px}.actions .flat{font-size:13px}h2{font-size:17px}#summary{font-size:14px}
+}
+@media(max-width:375px){.fields{column-gap:8px}.fields label{flex-direction:column;gap:3px}.fields .place{font-size:15px}.date{gap:6px}.date b{font-size:15px}.note{font-size:12px}#total{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">
+<svg width="27" height="27" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="22" height="20" rx="4"/><path d="M3 11h22M9 3v5m10-5v5m-10 9 3 3 6-6"/></svg>
+<span>河畔朗读社</span></div><span>第十七章　/　日历核对</span></header>
+<h1>三条通知，四场排练</h1>
+<p class="description">读完通知，找出模拟 AI 草稿中的错误。点日期增删场次，改好时间和地点后核对，全部正确就能保存日历文件。</p>
+<div class="line topline"><div class="switch" role="group" aria-label="选择练习"><button id="book" aria-pressed="true">书中草稿</button><button id="hard" aria-pressed="false">加练一题</button></div>
+<small id="modeInfo">先试书里的四行草稿。留心「不变」两个字。</small></div>
+<div class="content">
+<aside>
+<div class="line"><h2>群公告</h2><small>虚构练习 · 北京时间</small></div>
+<ol class="notice">
+<li>2027 年 3 月，每周三晚七点到八点半，在一楼小厅合练。所有时间都是北京时间。</li>
+<li>3 月 17 日场地检修，取消一次，不补。3 月 24 日场地有其他安排，改到同周四晚七点半，练一小时，地点改为二楼排练室。其他不动。</li>
+<li>这个月最后一场做彩排。仍在一楼小厅，提前半小时开始，结束时间不变。请带纸质稿。</li>
+</ol>
+<div class="month" id="month">
+<div class="line"><h3>2027 年 3 月</h3><small>点击日期选中或取消</small></div>
+<div class="head" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+<div id="days" role="group" aria-label="2027 年 3 月"></div>
+<p id="legend" class="sub">绿色表示草稿里已有的场次。</p></div>
+</aside>
+<section>
+<div class="line"><h2>排练草稿</h2><div id="total"></div></div>
+<div id="entries"></div>
+<div id="summary" aria-live="polite"></div>
+<div class="actions">
+<button class="primary" id="check">核对草稿</button>
+<button id="save" disabled>下载 .ics</button>
+<button id="reset" class="flat">恢复草稿</button>
+</div>
+</section>
+</div>
+<footer>练习完全离线。下载仅保存文件，不会自动导入、订阅或发送邀请。若要导入，建议先选独立的练习日历。切换题目或刷新本页会恢复对应草稿。</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const bookDays=[3,10,25,31], weekdays='一二三四五六日';
+const defaultEntry=()=>({start:1140,end:1230,location:0,type:0,paper:false});
+const target={3:defaultEntry(),10:defaultEntry(),25:{...defaultEntry(),start:1170,location:1},31:{...defaultEntry(),start:1110,type:1,paper:true}};
+const ics='QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL1ZpYmUgQ29kaW5nIEd1aWRlLy9DaGFwdGVyIDE3Ly9aSA0KQ0FMU0NBTEU6R1JFR09SSUFODQpCRUdJTjpWRVZFTlQNClNVTU1BUlk65rKz55WU5pyX6K+756S+IMK3IOWQiOe7gw0KRFRTVEFSVDoyMDI3MDMwM1QxMTAwMDBaDQpEVEVORDoyMDI3MDMwM1QxMjMwMDBaDQpEVFNUQU1QOjIwMjYxMjI2VDE4MzYyMVoNClVJRDoyMDI3MDMwMy5yZWFkZXJzLnZpYmVndWlkZUBleGFtcGxlLmludmFsaWQNCkRFU0NSSVBUSU9OOuiZmuaehOe7g+S5oOOAgg0KTE9DQVRJT0465LiA5qW85bCP5Y6FDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClNVTU1BUlk65rKz55WU5pyX6K+756S+IMK3IOWQiOe7gw0KRFRTVEFSVDoyMDI3MDMxMFQxMTAwMDBaDQpEVEVORDoyMDI3MDMxMFQxMjMwMDBaDQpEVFNUQU1QOjIwMjYxMjI2VDE4MzYyMVoNClVJRDoyMDI3MDMxMC5yZWFkZXJzLnZpYmVndWlkZUBleGFtcGxlLmludmFsaWQNCkRFU0NSSVBUSU9OOuiZmuaehOe7g+S5oOOAgg0KTE9DQVRJT0465LiA5qW85bCP5Y6FDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClNVTU1BUlk65rKz55WU5pyX6K+756S+IMK3IOWQiOe7gw0KRFRTVEFSVDoyMDI3MDMyNVQxMTMwMDBaDQpEVEVORDoyMDI3MDMyNVQxMjMwMDBaDQpEVFNUQU1QOjIwMjYxMjI2VDE4MzYyMVoNClVJRDoyMDI3MDMyNS5yZWFkZXJzLnZpYmVndWlkZUBleGFtcGxlLmludmFsaWQNCkRFU0NSSVBUSU9OOuiZmuaehOe7g+S5oOOAgg0KTE9DQVRJT0465LqM5qW85o6S57uD5a6kDQpFTkQ6VkVWRU5UDQpCRUdJTjpWRVZFTlQNClNVTU1BUlk65rKz55WU5pyX6K+756S+IMK3IOW9qeaOkg0KRFRTVEFSVDoyMDI3MDMzMVQxMDMwMDBaDQpEVEVORDoyMDI3MDMzMVQxMjMwMDBaDQpEVFNUQU1QOjIwMjYxMjI2VDE4MzYyMVoNClVJRDoyMDI3MDMzMS5yZWFkZXJzLnZpYmVndWlkZUBleGFtcGxlLmludmFsaWQNCkRFU0NSSVBUSU9OOuiZmuaehOe7g+S5oOOAguivt+W4pue6uOi0qOeov+OAgg0KTE9DQVRJT0465LiA5qW85bCP5Y6FDQpFTkQ6VkVWRU5UDQpFTkQ6VkNBTEVOREFSDQo=';
+const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const options=Array.from({length:11},(_,i)=>[1050+i*30,clock(1050+i*30)]);
+const state={mode:'book',list:{},correct:false,checked:false};
+function init(mode){
+ state.mode=mode;state.checked=false;
+ state.list={};
+ if(mode==='book'){
+   for(const d of bookDays)state.list[d]={...target[d]};
+   state.list[31].end=1200;
+ }else{
+   for(const d of [3,10,17,24,31])state.list[d]=defaultEntry();
+ }
+ $('book').setAttribute('aria-pressed',mode==='book');
+ $('hard').setAttribute('aria-pressed',mode==='hard');
+ $('modeInfo').textContent=mode==='book'?'先试书里的四行草稿。留心「不变」两个字。':'这回只录入了第一条公告。请把取消、改期和最后一场彩排补进去。';
+ render();
+}
+function chosen(){return Object.keys(state.list).map(Number)}
+function field(d,key,label,values){
+ const option=values.map(([n,name])=>'<option value="'+n+'" '+(state.list[d][key]===n?'selected':'')+'>'+name+'</option>').join('');
+ return '<label><span>'+label+'</span><select class="'+(key==='location'?'place':'')+'" id="'+key+d+'" data-field="'+key+'" aria-label="3月'+d+'日'+label+'">'+option+'</select></label>';
+}
+function entry(d){
+ const name='3 月 '+d+' 日';
+ return '<div class="entry" data-day="'+d+'"><div class="line"><div class="date"><b>'+name+'</b><small>周'+weekdays[(d-1)%7]+'</small><span class="marker" id="result'+d+'"></span></div><label class="note"><input type="checkbox" id="paper'+d+'" data-field="paper" aria-label="'+name+'带纸质稿" '+(state.list[d].paper?'checked':'')+'>带纸质稿</label></div><div class="fields">'+
+ field(d,'start','开始',options)+field(d,'end','结束',options)+field(d,'location','地点',[[0,'一楼小厅'],[1,'二楼排练室']])+field(d,'type','内容',[[0,'合练'],[1,'彩排']])+
+ '</div><p class="error" id="hint'+d+'"></p></div>';
+}
+function render(focus){
+ $('days').innerHTML=Array.from({length:31},(_,i)=>'<button data-d="'+(i+1)+'" aria-pressed="'+!!state.list[i+1]+'" aria-label="3月'+(i+1)+'日，星期'+weekdays[i%7]+'">'+(i+1)+'</button>').join('');
+ $('entries').innerHTML=chosen().map(entry).join('')||'<p class="empty">先在月历上选中排练日期，再来安排时间。</p>';
+ dirty();
+ if(focus)document.querySelector('[data-d="'+focus+'"]').focus({preventScroll:true});
+}
+function summary(title,text,style=''){
+ $('summary').innerHTML='<b>'+title+'</b>'+text;
+ $('summary').className=style;
+}
+function dirty(){
+ state.correct=false;
+ $('save').disabled=true;
+ $('save').classList.remove('primary');
+ $('check').classList.add('primary');
+ $('legend').textContent='绿色表示草稿里已有的场次。';
+ document.querySelectorAll('#days button').forEach(b=>b.className='');
+ document.querySelectorAll('[data-mark]').forEach(b=>b.removeAttribute('data-mark'));
+ let total=0,ok=true;
+ const list=chosen();
+ for(const d of list){
+  const len=state.list[d].end-state.list[d].start;
+  $('hint'+d).textContent='';
+  $('result'+d).textContent=len>0?len+' 分':'检查时间';
+  if(len<=0)ok=false;
+  total+=len;
+ }
+ $('total').textContent=list.length+' 场　·　'+(ok?total+' 分钟':'时间有误');
+ if(state.checked){audit();return}
+ summary('还没核对','先读通知，再改草稿。核对时会逐场标出需要回看的地方。');
+}
+function audit(){
+ state.checked=true;
+ const days=chosen();
+ const missing=bookDays.filter(d=>!state.list[d]);
+ const extra=days.filter(d=>!target[d]);
+ for(const d of missing)document.querySelector('[data-d="'+d+'"]').className='missing';
+ for(const d of extra)document.querySelector('[data-d="'+d+'"]').className='err';
+ let right=0;
+ for(const d of days){
+   const e=state.list[d],a=target[d],bad=[];
+   if(!a){
+     bad.push(d===17?'公告二取消了这次排练，点月历上的 17 移除。':d===24?'公告二说改到同周四，原来的周三要取消。':'这一天不在公告的排练安排里。');
+   }else{
+     for(const k of ['start','end','location','type','paper'])if(e[k]!==a[k]){
+       $(k+d).setAttribute('data-mark','bad');
+       if(k==='start')bad.push(d===31?'公告三说提前半小时开始。':d===25?'改期那天是晚七点半开始。':'参照公告一的开练时间。');
+       if(k==='end')bad.push(d===31?'结束时间不变，回看公告一原来几点散场。':d===25?'从改后的起点数满一小时。':'核对公告一的散场时间。');
+       if(k==='location')bad.push(d===25?'改期那天也换了楼层。':'这场仍在原来的一楼小厅。');
+       if(k==='type')bad.push(d===31?'最后一场是彩排。':'只有最后一场改做彩排。');
+       if(k==='paper')bad.push(d===31?'最后一次要记得带纸质稿。':'公告三只要求最后一场带纸质稿。');
+     }
+   }
+   if(e.end<=e.start)bad.unshift('结束时间须晚于开始。');
+   $('hint'+d).textContent=bad.join(' ');
+   const result=$('result'+d);
+   result.dataset.mark=bad.length?'bad':'good';
+   result.textContent=bad.length?'待改':'已核对';
+   if(!bad.length)right++;
+ }
+ state.correct=right===4&&!missing.length&&!extra.length;
+ $('save').disabled=!state.correct;
+ $('save').classList.toggle('primary',state.correct);
+ $('check').classList.toggle('primary',!state.correct);
+ $('legend').textContent=missing.length||extra.length?'琥珀色实框表示多选，虚框表示漏选。':'已选日期用绿色标记。';
+ if(state.correct)summary('四场核对通过，共 360 分钟','最后一场从 18:30 练到 20:30。当天提前开练，散场时间照旧。现在可以下载与第十七章相同的示范文件。','good');
+ else{
+   const info=[extra.length?'请取消 '+extra.join('、')+' 日。':'',missing.length?'漏了 '+missing.join('、')+' 日，点月历补上。':'',days.length>right+extra.length?'还有场次的内容要改，看看每行的提示。':''].join('');
+   summary('四场中已有 '+right+' 场正确',info,'bad');
+ }
+}
+$('days').onclick=e=>{
+ const d=Number(e.target.dataset.d);if(!d)return;
+ if(state.list[d])delete state.list[d];else state.list[d]=defaultEntry();
+ render(d);
+};
+$('entries').onchange=e=>{
+ const el=e.target;
+ if(!el.dataset.field)return;
+ const d=el.closest('.entry').dataset.day;
+ state.list[d][el.dataset.field]=el.type==='checkbox'?el.checked:Number(el.value);
+ dirty();
+};
+$('book').onclick=()=>{if(state.mode!=='book')init('book')};
+$('hard').onclick=()=>{if(state.mode!=='hard')init('hard')};
+$('reset').onclick=()=>init(state.mode);
+$('check').onclick=audit;
+$('save').onclick=()=>{
+ if(!state.correct)return;
+ const data=Uint8Array.from(atob(ics),c=>c.charCodeAt(0));
+ const url=URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));
+ const link=document.createElement('a');
+ link.href=url;link.download='朗读社排练.ics';
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
+};
+init('book');
+</script>
+</body>
+</html>

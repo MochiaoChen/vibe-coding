@@ -1,0 +1,10 @@
+/outputs/
+/work/local/
+/work/source/
+/work/metrics.html
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.DS_Store

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 430" aria-label="浏览器示意图。顶部是指南和活动室两张标签页，下一排是后退、前进和地址栏。下方才是活动室网页，网页里有自己的搜索框。">
+<rect width="764" height="430" rx="23" fill="#eef4f0"/>
+<g font-family="system-ui,PingFang SC,Microsoft YaHei,sans-serif" font-size="20" fill="#183e35">
+<rect x="24" y="28" width="716" height="374" rx="16" fill="white"/>
+<path fill="#d9e6df" d="M24 88V44Q24 28 40 28H724Q740 28 740 44V88Z"/>
+<path fill="#fff" d="M197 88V60Q197 45 212 45H386Q401 45 401 60V88"/>
+<circle cx="60" cy="65" r="8" fill="#648d7d"/><text x="83" y="72">指南</text><text x="154" y="72">×</text>
+<circle cx="229" cy="65" r="8" fill="#0c8064"/><text x="251" y="72">活动室</text><text x="366" y="72">×</text><text x="418" y="73" font-size="26">＋</text>
+<path d="M74 120H46l11-11m-11 11 11 11m37-11h28l-11-11m11 11-11 11" fill="none" stroke="#326554" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<rect x="144" y="99" width="364" height="43" rx="21.5" fill="#edf2f2"/>
+<text x="167" y="127" font-size="19">https://club.example/</text>
+<path d="M24 156H740" stroke="#d8e3de" stroke-width="2"/>
+<text x="52" y="214" font-size="29" font-weight="600">社区活动室</text>
+<rect x="51" y="244" width="448" height="56" rx="11" stroke="#b6cec5" fill="white" stroke-width="2"/><text x="74" y="279">读书会</text>
+<rect x="392" y="244" width="107" height="56" rx="11" fill="#0a6351"/><text x="425" y="279" fill="white">搜索</text>
+<rect x="51" y="321" width="448" height="54" rx="10" fill="#f2f6f4"/><text x="74" y="355">周六读书会</text><text x="451" y="355">→</text>
+<g stroke="#2e836c" stroke-width="2" fill="none"><path d="M459 65H555M515 120H555M232 204H555M511 272H555"/></g>
+<g fill="#08634e"><circle cx="575" cy="65" r="17"/><circle cx="575" cy="120" r="17"/><circle cx="575" cy="204" r="17"/><circle cx="575" cy="272" r="17"/></g>
+<g fill="white" font-size="18" text-anchor="middle"><text x="575" y="71">1</text><text x="575" y="126">2</text><text x="575" y="210">3</text><text x="575" y="278">4</text></g>
+<g font-weight="600"><text x="605" y="72">标签页</text><text x="605" y="127">地址栏</text><text x="605" y="211">网页</text><text x="605" y="279">站内搜索</text></g></g></svg>

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>找回误关的通知 · 零基础 Vibe Coding 指南</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#162c26;--leaf:#00634d;--muted:#52675f;--line:#d3e3da;--tint:#edf6f1;--amber:#90400e}
+body{margin:0;background:#fdfcf8;color:var(--ink);font:17px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+main{width:min(900px,90%);margin:auto;padding:28px 0 40px}
+header,.top,.row,.tabs,.tab,form,.club,.result,.unit{display:flex;align-items:center}
+header,.top,.result{justify-content:space-between}
+header{color:var(--muted);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.28;letter-spacing:-.035em}
+h1{font-size:clamp(28px,4.6vw,42px);margin:28px 0 8px}
+h2{font-size:clamp(22px,3vw,28px);margin-bottom:8px}
+h3{font-size:17px}
+p{color:var(--muted)}
+a{color:var(--leaf);text-underline-offset:4px}
+button,input{font:inherit;color:inherit;min-width:0}
+button,a{touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;padding:0 12px;font-weight:550;font-size:15px;min-height:42px;cursor:pointer;border-radius:9px;color:var(--leaf)}
+button:hover{background:#e2f0e9}
+button:disabled{color:#95a59e;background:none;cursor:default}
+input{width:100%;font-size:16px;border:1px solid #a5bbb0;padding:7px 13px;border-radius:9px;background:white;line-height:1.6}
+input[readonly]{background:#f5f7f6;color:var(--muted)}
+input::placeholder{color:#60736c}
+:focus-visible{outline:3px solid #bf5c18;outline-offset:2px}
+[hidden]{display:none!important}
+svg{display:block;flex:none}
+.lab{background:white;border:1px solid #b7d1c4;border-radius:20px;box-shadow:0 9px 28px #2047390b;margin-top:24px}
+.top{padding:8px 18px 7px 24px;font-size:15px;color:var(--leaf)}
+.unit{gap:8px;font-weight:650}
+#reset{font-size:14px;font-weight:500;color:var(--muted)}
+.cue{display:flex;align-items:center;gap:14px;padding:13px 24px;min-height:70px;background:var(--tint)}
+#count{font:600 14px/1.6 ui-monospace,Menlo,monospace;color:var(--leaf);white-space:nowrap}
+#hint{color:var(--ink);flex:1;line-height:1.55}
+#hint strong{color:var(--leaf);white-space:nowrap}
+#fill{background:white;border:1px solid #bdd6cb;white-space:nowrap;min-height:38px}
+#fill:hover{border-color:var(--leaf)}
+#feedback{padding:9px 24px;background:#fff2df;color:var(--amber);font-size:15px}
+.window{margin:0 16px 16px;border:1px solid #cfdfd7;border-radius:13px;overflow:hidden}
+.tabs{background:#e2ece6;gap:5px;padding:8px 10px 0}
+.tab{border-radius:10px 10px 0 0;justify-content:space-between;color:#3e584c;min-width:0;width:174px}
+.tab.selected{background:white;color:var(--ink)}
+.tab button{border-radius:8px;min-height:40px;color:inherit}
+.tab .title{flex:1;justify-content:flex-start;padding:0 4px 0 14px;white-space:nowrap;font-weight:500}
+.tab .close{font:21px/1 Arial,sans-serif;flex:none;width:36px;padding:0}
+.tab button:hover,#plus:hover{background:#cbded3}
+.tab .close:hover{background:#ffebd5;color:var(--amber)}
+#plus,#back,#next{font-size:24px;line-height:1;padding:0;width:40px;flex:none}
+#plus{margin:0 2px 5px;min-height:38px}
+.row{gap:6px;padding:10px 14px;border-bottom:1px solid #dce6e0}
+.row form{flex:1;min-width:0}
+form{gap:7px}
+#url{border-radius:22px;padding-inline:16px}
+#history,#go,#search button{white-space:nowrap;flex:none}
+#history[aria-expanded=true]{background:#d8eee1}
+.here{box-shadow:0 0 0 2px #008267;background:#f8fffa;color:var(--leaf)!important}
+button.here:not(.primary):hover{background:#d6f1e4}
+.primary{background:var(--leaf);color:white!important;white-space:nowrap;border-radius:24px;padding:8px 21px;font-size:16px}
+.primary:hover{background:#154539}
+.primary.here{box-shadow:0 0 0 3px #c0e7d4}
+.view{display:grid;align-content:center;min-height:260px;padding:28px 7%;background:#fff}
+.cover{display:flex;gap:36px;justify-content:center;align-items:center}
+.cover p{font-size:16px}
+.kicker{font-weight:600;font-size:14px;color:var(--leaf);margin-bottom:8px}
+.blank{text-align:center}
+.blank svg{margin:0 auto 14px}
+.club{gap:10px;margin-bottom:18px}
+.club h2{margin:0;font-size:24px}
+#search{max-width:570px}
+#search input{border-radius:24px;padding-inline:17px}
+#matches{margin:18px 0 8px;font-size:14px}
+.result{width:100%;min-height:54px;border:1px solid var(--line);padding:8px 16px;font-size:17px;gap:8px;text-align:left}
+.result span:last-child{font-size:14px;font-weight:450}
+.note{display:flex;align-items:center;gap:36px;justify-content:center}
+.note p{color:var(--ink);line-height:1.6;white-space:pre-line}
+#download{margin-top:18px}
+#recent .result{margin-top:14px}
+#recent p{margin-top:9px}
+#recent h2{font-size:22px}
+#receipt{font-size:15px;color:var(--ink);line-height:1.8;margin:0 24px 17px}
+#receipt a{display:inline-block}
+.safety{margin:14px 6px 0;font-size:14px}
+@media(max-width:700px){
+ body{font-size:16px}main{width:auto;margin:0 14px;padding:16px 0 28px}
+ header{font-size:13px;padding-bottom:10px}h1{margin:18px 0 6px}
+ .lab{margin-top:16px;border-radius:15px}
+ .top{padding:2px 6px 2px 14px;font-size:14px}
+ .cue{padding:10px 14px;gap:6px 10px;flex-wrap:wrap}
+ #count{align-self:flex-start;padding-top:1px;font-size:13px}
+ #hint{flex-basis:calc(100% - 64px)}
+ #feedback{padding:8px 14px}
+ #fill{margin-left:auto}
+ .window{margin:0 7px 7px}
+ .tabs{padding:6px 5px 0;gap:4px}
+ .tab{width:auto;flex:0 1 145px}
+ .tab:first-child{flex-basis:100px}
+ .tab button{font-size:14px;min-height:44px}
+ .tab .title{padding:0 4px 0 9px}
+ .tab .close{width:34px}
+ #plus{width:38px}
+ .row{flex-wrap:wrap;padding:4px 8px 9px;gap:6px}
+ .row form{order:3;flex:1 0 100%}
+ #history{margin-left:auto}
+ #go{padding:0 8px}
+ .view{min-height:210px;padding:22px 16px}
+ .cover{gap:18px}.cover svg{max-width:26%;height:auto}
+ .cover p{font-size:15px}
+ .note{gap:12px}.note svg{display:none}
+ #receipt{margin:0 14px 12px}
+ .primary{padding-inline:16px}
+}
+@media(max-width:440px){
+ .cover{flex-direction:column;gap:6px;text-align:center}
+ .cover svg{width:94px;max-width:50%}
+ .cover .kicker,.tab svg{display:none}
+ .view{padding:18px 13px}
+ .club{gap:8px;margin:0 0 12px}
+ .club h2{font-size:20px}
+ .club svg{width:32px;height:auto}
+ .tab{flex-basis:auto}
+ .tab:first-child{flex-basis:auto}
+ .tab .title{padding-inline:7px 1px}
+ #search input{padding-inline:11px}
+ #search button{padding-inline:14px}
+ #matches{margin:12px 0 8px}
+ #recent .result{font-size:15px;padding-inline:9px}
+ .safety{margin:10px 1px 0}
+}
+@media(max-width:350px){main{margin-inline:8px}.window{margin-inline:4px}.tab .title{padding-inline:5px 0}.tab .close{width:32px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html#B.4">打开浏览器课</a><span>浏览器练习　/　可离线使用</span></header>
+<h1>找回误关的通知</h1>
+<p>你正在读指南，想查一查周六读书会几点集合。试着把通知找回来，存一份原件。</p>
+<section class="lab" aria-label="模拟浏览器">
+ <div class="top"><span class="unit"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="3" width="17" height="14" rx="3"/><path d="M2 8H18M5 5.5h1m2 0h1"/></svg>模拟浏览器</span>
+ <button id="reset"><svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M2 7a6 6 0 1 1 1.3 5M2 2.5V7h4.5"/></svg>重新练习</button></div>
+ <div class="cue" aria-live="polite" aria-atomic="true"><span id="count"></span><div id="hint"></div><button id="fill" hidden></button></div>
+ <div id="feedback" role="alert" hidden></div>
+ <div class="window">
+  <div class="tabs" role="group" aria-label="模拟标签页">
+   <div class="tab selected" id="guideTab"><button id="guide" class="title" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><rect width="18" height="18" rx="5" fill="#087563"/><path fill="white" d="M3 4h3l3 7 3-7h3l-5 11H8Z"/></svg>指南</button><button class="close" id="keep" aria-label="关闭指南" title="关闭指南">×</button></div>
+   <div class="tab" id="workTab" hidden><button class="title" id="workPage"></button><button class="close" id="close">×</button></div>
+   <button id="plus" title="新建标签页" aria-label="新建标签页">＋</button>
+  </div>
+  <div class="row">
+   <button id="back" aria-label="后退" title="后退">←</button>
+   <button id="next" aria-label="前进" title="前进">→</button>
+   <form id="goForm" autocomplete="off">
+    <input id="url" aria-label="模拟地址栏" inputmode="url" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="输入网址" maxlength="120">
+    <button id="go">前往</button>
+   </form>
+   <button id="history" aria-controls="recent" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 8a8 8 0 1 1 1 6M2 3v5h5m3-2v5l3 2"/></svg>历史记录</button>
+  </div>
+  <div class="view">
+   <div id="guideView" class="cover">
+    <svg width="190" height="145" viewBox="0 0 190 145" aria-hidden="true">
+     <path fill="#eff6ec" d="M19 89C5 43 49 7 99 11c59 4 91 64 67 100-24 36-124 36-147-22Z"/>
+     <circle cx="142" cy="34" r="21" fill="#f9d487"/>
+     <g stroke="#12644d" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#91c2a6" d="M27 57q35-8 68 12 38-21 68-12l9 61q-31-8-70 8-6 6-14 0-36-15-69-8Z" stroke-width="2"/>
+      <path fill="#fffcf1" d="M33 48q28-9 62 12 39-21 63-12l6 61q-24-6-69 12-34-16-69-12Z" stroke-width="2"/>
+      <path fill="none" stroke-width="1.6" d="M95 60v61M43 61q17-3 39 7M42 72q17-3 39 7M41 83q17-3 29 2m39-17q19-9 37-7m-37 18q19-9 37-7m-37 18q10-5 20-6"/>
+      <path d="M119 102l2 27 6-7 7 4-3-27Z" fill="#f5b967" stroke-width="1.5"/>
+      <path d="M58 25v11m-6-5h12m32-15v17M79 24l5 10m24 0 6-9" stroke-width="2"/>
+     </g>
+    </svg>
+    <div><div class="kicker">我的阅读页</div><h2>零基础 Vibe Coding 指南</h2><p>留着这个标签，查完通知还能回来接着读。</p></div>
+   </div>
+   <div id="blank" class="blank" hidden>
+    <svg width="46" height="46" viewBox="0 0 46 46" fill="none" stroke="#327357" stroke-width="2" aria-hidden="true"><circle cx="23" cy="23" r="20" fill="#f1f8f3"/><path d="m32 13-6 13-13 6 6-13Z" fill="#ffde97"/><circle cx="22.5" cy="22.5" r="1"/></svg>
+    <h2>新标签页</h2><p>上面写着「输入网址」的长条就是地址栏。</p>
+   </div>
+   <div id="site" hidden>
+    <div class="club"><svg width="40" height="40" viewBox="0 0 40 40" stroke="#12644d" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 16h28v19H6Z" fill="#edf6f1"/><path d="M2 17 20 4l18 13Z" fill="#f9d487"/><path d="M16 35V23h8v12M2 35h36M9 24h4m14 0h4" fill="#97ccb6"/></svg><h2>社区活动室</h2></div>
+    <form id="search" autocomplete="off">
+     <input id="query" type="search" aria-label="站内搜索" placeholder="站内搜索" enterkeyhint="search" maxlength="40" spellcheck="false">
+     <button class="primary">搜索</button>
+    </form>
+    <div id="results" hidden><p id="matches">找到 1 条通知</p><button class="result" id="open"><span>周六读书会</span><span>看通知 →</span></button></div>
+   </div>
+   <div class="note" id="notice" hidden>
+    <svg width="134" height="130" viewBox="0 0 134 130" aria-hidden="true"><rect x="8" y="22" width="87" height="101" rx="8" fill="#bddfcb" transform="rotate(-5 8 22)"/><rect x="21" y="6" width="86" height="106" rx="8" fill="#fffef6" stroke="#378367" stroke-width="1.8"/><path d="M36 28h26M36 45h54M36 58h47M36 71h32" stroke="#438169" stroke-width="4" stroke-linecap="round"/><circle cx="96" cy="92" r="27" fill="#ffdd94" stroke="#8e561f" stroke-width="1.8"/><path d="M96 72V92L111 83" stroke="#7e4718" fill="none" stroke-linecap="round" stroke-width="3"/></svg>
+    <div><div class="kicker">社区活动室　/　通知</div><h2 id="subject">周六读书会</h2><p id="body">下午两点，在一楼大厅集合。
+请带水杯。</p><button class="primary" id="download" hidden>下载原通知.txt ↓</button></div>
+   </div>
+   <div id="recent" hidden>
+    <div class="kicker">历史记录</div><h2>最近关闭的标签页</h2>
+    <button id="restore" class="result" hidden><span id="lastTitle"></span><span>重新打开 ↗</span></button>
+    <p id="empty">还没关过标签页。再点「历史记录」就能收起。</p>
+   </div>
+  </div>
+ </div>
+ <div id="receipt" hidden>如果弹出保存窗口，选好位置点「保存」。<br>框里的「指南」只供练习。抬头看真实浏览器，点回原来的「浏览器使用 101」标签页，往下读 B.5。手机用浏览器的标签页列表切换。原页已关或单独打开练习的，<a href="index.html#B.5">从 B.5 接着读</a>。</div>
+ <noscript>请用允许本地 JavaScript 的浏览器打开这份练习。</noscript>
+</section>
+<p class="safety">只在框里练习。网址和活动都是虚构的，输入不会发出去。最后一步会真的下载一个文字文件。</p>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const pages = {
+ blank:['新标签页',''], home:['社区活动室','club.example'],
+ list:['搜索结果','club.example/search'], notice:[$('subject').textContent,'club.example/notice']
+};
+let tab, closed, reading, historyOpen, done;
+const current = () => tab?.stack[tab.index];
+function say(text=''){
+ $('feedback').textContent=text;
+ $('feedback').hidden=!text;
+}
+function reset(){
+ tab=closed=null;
+ historyOpen=done=false;
+ reading=true;
+ $('query').value='';
+ render();
+}
+function render(message=''){
+ say(message);
+ const p=current(), title=tab ? pages[p][0] : '';
+ $('workTab').hidden=!tab;
+ $('workPage').textContent=title;
+ $('close').title='关闭'+title;
+ $('close').setAttribute('aria-label','关闭'+title);
+ $('guideTab').classList.toggle('selected',reading);
+ $('workTab').classList.toggle('selected',!reading);
+ $('guide').setAttribute('aria-pressed',reading);
+ $('workPage').setAttribute('aria-pressed',!reading);
+ $('url').value=reading?'guide.example':pages[p][1];
+ $('url').readOnly=reading;
+ $('go').disabled=reading;
+ $('back').disabled=reading || tab.index===0;
+ $('next').disabled=reading || tab.index===tab.stack.length-1;
+ $('history').setAttribute('aria-expanded',historyOpen);
+ $('restore').hidden=!closed;
+ $('empty').hidden=!!closed;
+ $('lastTitle').textContent=closed?pages[closed.stack[closed.index]][0]:'';
+ const view=historyOpen?'recent':reading?'guideView':p==='home'||p==='list'?'site':p;
+ for(const id of ['guideView','blank','site','notice','recent']) $(id).hidden=id!==view;
+ $('results').hidden=p!=='list';
+ $('download').hidden=!tab?.restored;
+ $('receipt').hidden=!done;
+ $('fill').hidden=true;
+ document.querySelectorAll('.here').forEach(el=>el.classList.remove('here'));
+ function guide(step,target,text,fill=''){
+  $('count').textContent=step?step+' / 9':'完成 ✓';
+  $('hint').innerHTML=text;
+  if(target) $(target).classList.add('here');
+  if(fill){$('fill').textContent=fill;$('fill').hidden=false}
+ }
+ if(done) return guide(0,null,'通知已找回。已请求下载 <strong>原通知.txt</strong>。');
+ if(closed){
+  const last=closed.stack[closed.index];
+  const n=closed.reopened&&last==='notice'?8:closed.step;
+  if(historyOpen) return guide(n,'restore','在「最近关闭的标签页」里点<strong>「'+pages[last][0]+'」</strong>，把它重新打开。');
+  return guide(n,'history','标签关掉了。点框里的<strong>「历史记录」</strong>，找回刚才那一页。');
+ }
+ if(historyOpen) return guide(tab?.step||1,'history','这里还没有关掉的标签。再点<strong>「历史记录」</strong>收起来。');
+ if(!tab) return guide(1,'plus','留着「指南」。点右边的<strong> ＋ </strong>，新开一个标签页。');
+ if(reading) return guide(tab.step,'workPage','「指南」还在。点旁边的<strong>「'+title+'」</strong>继续练习。');
+ tab.step= p==='blank'?2:p==='home'?3:p==='list'?(tab.backed?6:4):tab.restored?9:tab.reopened?7:5;
+ switch(tab.step){
+  case 2:return guide(2,'url','在框里的地址栏输入 <strong>club.example</strong>，按回车或点「前往」。','帮我填网址');
+  case 3:return guide(3,'query','在「社区活动室」的站内搜索框里输入<strong>「读书会」</strong>，点「搜索」。','帮我填关键词');
+  case 4:return guide(4,'open','在搜索结果里点<strong>「周六读书会」</strong>，看看几点集合。');
+  case 5:return guide(5,'back','记住通知上的时间。点框里的<strong> ← </strong>，退回搜索结果。');
+  case 6:return guide(6,'open','列表又回来了。再点一次<strong>「周六读书会」</strong>，也可以点 → 前进。');
+  case 7:return guide(7,'close','现在故意点「周六读书会」标签上的小<strong> × </strong>，把通知关掉。');
+  case 9:return guide(9,'download','找回来了！点<strong>「下载原通知.txt」</strong>，保存一份真实的练习文件。');
+ }
+}
+$('reset').onclick=reset;
+$('keep').onclick=()=>say('这次先留着「指南」，方便随时回来。要关通知，找「周六读书会」旁边的小 ×。');
+$('guide').onclick=()=>{reading=true;historyOpen=false;render()};
+$('workPage').onclick=()=>{reading=historyOpen=false;render()};
+$('plus').onclick=()=>{
+ if(closed) return say('新标签是空白的。要接着看刚才关掉的那一页，请从「历史记录」找回来。');
+ if(tab) return say('已经开了第二个标签页。点「'+pages[current()][0]+'」就能接着做。');
+ tab={stack:['blank'],index:0,backed:false,reopened:false,restored:false,step:2};
+ reading=historyOpen=false;
+ render();
+ $('url').focus();
+};
+$('close').onclick=()=>{
+ closed=tab;tab=null;reading=true;historyOpen=false;
+ render();
+};
+$('history').onclick=()=>{historyOpen=!historyOpen;render()};
+$('restore').onclick=()=>{
+ tab=closed;closed=null;reading=historyOpen=false;
+ if(current()==='notice'&&tab.reopened) tab.restored=true;
+ render();
+};
+function navigate(p){
+ historyOpen=false;
+ tab.stack.splice(tab.index+1,Infinity,p);
+ tab.index++;
+ if(p==='notice'&&tab.backed) tab.reopened=true;
+ render();
+}
+$('back').onclick=()=>{
+ historyOpen=false;
+ if(current()==='notice' && tab.stack[tab.index-1]==='list') tab.backed=true;
+ tab.index--;
+ render();
+};
+$('next').onclick=()=>{
+ historyOpen=false;
+ tab.index++;
+ if(current()==='notice'&&tab.backed) tab.reopened=true;
+ render();
+};
+$('url').onfocus=()=>{if(!reading)$('url').select()};
+$('url').onclick=()=>{if(reading&&!done)say(tab?'点旁边的标签页，回来继续练习。':'先留着指南这页，按上面的 ＋ 新开一页。')};
+$('goForm').onsubmit=e=>{
+ e.preventDefault();
+ if(reading) return;
+ const addr=$('url').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/$/,'');
+ if(addr==='club.example'){
+  if(current()==='home') render(); else navigate('home');
+  if(document.activeElement===$('url')) $('query').focus();
+ }else if(addr&&addr===pages[current()][1]) render();
+ else{
+  if(addr.includes('读书会')&&current()==='home') {
+   render('这里是地址栏。请在下方「社区活动室」里的搜索框输入「读书会」。');
+   $('query').focus();
+  }else{
+   say('练习网址是 club.example，中间是英文小圆点。检查一下再点「前往」。');
+   $('url').focus();$('url').select();
+  }
+ }
+};
+$('search').onsubmit=e=>{
+ e.preventDefault();
+ const q=$('query').value.trim();
+ if(q&&'周六读书会'.includes(q)){
+  if(current()==='list')render();else navigate('list');
+  if(document.activeElement===$('query')) $('open').focus();
+ }else{
+  say('没找到这条通知。在站内搜索框里填「读书会」，再点「搜索」。');
+  $('query').focus();$('query').select();
+ }
+};
+$('fill').onclick=()=>{
+ const addr=current()==='blank', input=$(addr?'url':'query');
+ input.value=addr?'club.example':'读书会';
+ input.focus();
+ input.setSelectionRange(input.value.length,input.value.length);
+ say();
+};
+$('open').onclick=()=>navigate('notice');
+$('download').onclick=()=>{
+ const text=[$('subject').textContent,...$('body').textContent.split('\n'),''].join('\r\n');
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+ link.download='原通知.txt';
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ done=true;render();
+};
+reset();
+</script>
+</body>
+</html>

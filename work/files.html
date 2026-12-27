@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<title>交一次作业 · 电脑使用 101</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:light;--ink:#162c26;--leaf:#00634d;--line:#d7e5dd;--muted:#55665f;--tint:#eff7f3;--orange:#914116} body{margin:0;font:17px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+main{max-width:930px;margin:auto;padding:32px 5% 50px}header,footer,.act{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:17px;color:var(--muted);font-size:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,5vw,42px);line-height:1.26;letter-spacing:-.04em;margin:32px 0 8px}h2{font-size:20px;letter-spacing:-.02em}p{color:var(--muted)}
+a{color:var(--leaf);text-underline-offset:4px}button,.file,.save{cursor:pointer;appearance:none;display:inline-block;font:600 15px/1.6 system-ui,sans-serif;padding:10px 19px;border-radius:40px;border:none;background:var(--leaf);color:white;text-decoration:none;position:relative;text-align:center}button:hover,.file:hover,.save:hover{background:#154539}button:focus-visible,a:focus-visible,.file:focus-within,summary:focus-visible,textarea:focus-visible{outline:3px solid #d07b39;outline-offset:4px}
+.alt{background:var(--tint);color:var(--leaf)}.alt:hover{background:#e1eee7}
+article{border:1px solid var(--line);border-radius:20px;padding:23px 25px;min-width:0}article p,footer,#saving{font-size:14px;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.file{margin-top:20px;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.filename{overflow-wrap:anywhere;margin-top:9px;line-height:1.5}.filename.good{color:var(--leaf)}.filename.fail{color:var(--orange)}.paper{background:var(--tint);margin:26px 0 18px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;border-radius:18px;padding:22px}
+.paper p{color:var(--ink);white-space:pre-line}.eyebrow{font-size:13px;color:var(--leaf);font-weight:650;margin-bottom:7px;letter-spacing:.05em}details{margin:18px 0;padding:16px 19px;border-radius:14px;border:1px solid var(--line)}
+summary{cursor:pointer;color:var(--leaf);font-weight:600}details p{font-size:15px;margin-top:12px}textarea{display:block;width:100%;resize:vertical;font:inherit;color:inherit;border:1px solid #a2bcae;border-radius:10px;padding:11px 15px;margin:12px auto}#feedback{padding:19px 23px;border-left:3px solid var(--leaf);background:var(--tint);border-radius:0 12px 12px 0}#feedback[data-state=fail]{color:var(--orange);background:#fff2e6;border-color:#ce6b31}footer{margin-top:22px}footer span{max-width:560px}
+@media(max-width:640px){main{padding:20px 16px 36px}header{font-size:13px}h1{margin-top:24px}body{font-size:16px}.grid{grid-template-columns:1fr;gap:12px}.paper{grid-template-columns:1fr;gap:10px;margin-top:18px;padding:18px}.paper svg{display:none}article{padding:16px 18px}.file{margin-top:10px}.act{gap:10px}button,.file,.save{font-size:14px;padding:10px 15px}h2{font-size:18px}.file{width:100%}}
+</style></head><body>
+<main>
+<header><a href="index.html#0.5">← 电脑使用 101</a><span>文件练习　/　只在本页检查</span></header>
+<h1>哪张通知可以发出去？</h1>
+<p>把集合时间从下午两点改成三点，原件也要留下。请只用下面这份虚构通知练习。</p>
+<div class="paper"><svg width="84" height="94" aria-hidden="true" viewBox="0 0 84 94"><rect x="6" y="16" width="56" height="75" rx="7" fill="#aedac9" transform="rotate(-5 6 16)"/><rect x="19" y="4" width="60" height="78" rx="7" fill="white" stroke="#8bbda9"/><path d="M29 20H56M29 33H65M29 45H54M29 58H67" fill="none" stroke="#317966" stroke-width="4" stroke-linecap="round"/><circle cx="64" cy="68" r="15" fill="#f8d691"/><path d="M64 58V68L72 71" stroke="#623e15" fill="none" stroke-width="2.4" stroke-linecap="round"/></svg>
+<div><div class="eyebrow">原通知.txt</div><p id="original">周六读书会
+下午两点，在一楼大厅集合。
+请带水杯。</p></div><a class="save" download="原通知.txt" href="notice.txt">下载原件 ↓</a></div>
+<div class="act"><a href="index.html#0.3">Windows 上怎么改</a><a href="index.html#0.4">Mac 上怎么改</a></div>
+<details><summary>没有电脑？在这里改一份</summary>
+<p>先点上面的「下载原件 ↓」保留两点版。点进下面的文字，把「两」改成「三」，再保存一份。保留原通知和修改稿，回到下方选文件。</p>
+<textarea id="edit" rows="3" aria-label="通知副本" maxlength="300" spellcheck="false"></textarea>
+<div class="act"><button type="button" id="make">保存为周六通知.txt ↓</button><span role="status" id="saving"></span></div></details>
+<div class="grid">
+<article><div class="eyebrow">01　/　保留</div><h2>原通知</h2><p>选最初下载的文件，时间应为两点。</p>
+<label class="file">选择原件<input type="file" accept=".txt,text/plain" aria-label="选择原件"></label>
+<p class="filename">还没选择</p></article>
+<article><div class="eyebrow">02　/　交付</div><h2>周六通知</h2><p>选改过的副本，时间应为三点。</p>
+<label class="file">选择修改稿<input type="file" accept=".txt,text/plain" aria-label="选择修改稿"></label>
+<p class="filename">还没选择</p></article>
+</div>
+<div id="feedback" role="status" aria-live="polite"></div>
+<footer><span>只读取选中的两份 TXT，每份最多 4 KB。不会上传、改写或长期保存文件，也看不到文件所在的完整路径。</span><button class="alt" type="button" id="redo">清空两格重选</button></footer>
+</main>
+<script>
+const original=document.getElementById('original').textContent;
+const text=[original,original.replace('两点','三点')],edit=document.getElementById('edit'),report=document.getElementById('feedback');
+const buttons=[...document.querySelectorAll('input[type=file]')],notes=[...document.querySelectorAll('.filename')];
+const selection=[null,null];
+edit.value=original;
+document.getElementById('make').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([edit.value+'\n'],{type:'text/plain;charset=utf-8'}));link.download='周六通知.txt';document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ document.getElementById('saving').textContent='请到下载记录里找到文件，再在第 2 格选它。';
+};
+function refresh(){
+ const [a,b]=selection;
+ notes.forEach((node,i)=>{
+  const entry=selection[i];
+  node.textContent=entry?entry.name+' · '+(entry.problem||entry.note||'正在读'):'还没选择';
+  node.className='filename '+(entry?.problem?'fail':entry?.note?'good':'');
+ });
+ const reply=(message,fail=false)=>{report.textContent=message;report.dataset.state=fail?'fail':'ok'};
+ if(a?.found===1&&b?.found===0)return reply('两份放反了。左边或上面放两点的原件，另一格选三点的修改稿。再选一次即可。',true);
+ if(a?.found>=0&&a?.found===b?.found)return reply(a.found===0?'两份都是两点。确认改动已经保存，再选「通知练习」里的副本。':'两份都是三点。先检查原件是否被改过。找不回原件时，重新下载本页的练习材料。',true);
+ if(a?.problem||b?.problem)return reply('先按文件名下的提示检查，再点同一个按钮换一份。',true);
+ if(!a||!b)return reply(!a?'在第 1 格选原件。已经有文件就不必再下载。':'接着在第 2 格选「周六通知.txt」。');
+ if(!a.note||!b.note)return reply('正在核对这两份文件。');
+ if(a.name===b.name)return reply('时间改对了，两份却同名。请把三点那份改名为「周六通知.txt」，这样交给人时更容易认。',true);
+ reply('核对通过。原件仍是两点，修改稿是三点，地点和带水杯的提醒都保留了。可以交出「'+b.name+'」。');
+}
+async function verify(file,i){
+ const entry={name:file.name};selection[i]=entry;refresh();
+ try{
+  if(!/\.txt$/i.test(file.name))entry.problem='请选扩展名是 .txt 的通知。';
+  else if(/\.txt\.txt$/i.test(file.name))entry.problem='文件名里有两个 .txt，显示扩展名后删掉一个。';
+  else if(file.size>4096)entry.problem='这份文件大于 4 KB。请只用三行练习通知。';
+  else{
+   const value=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()).replace(/\r\n?/g,'\n').trim();
+   entry.found=text.indexOf(value);
+   if(entry.found===-1){
+    const lines=value.split('\n'),expected=text[i].split('\n');
+    const line=expected.findIndex((s,j)=>s!==lines[j]);
+    entry.problem=lines.length!==3?'通知共三行。查查是否多了内容，或漏了换行。':line===1?'看第二行。只把时间里的「两」换成「三」，其余文字和标点照原件。':'对照原件第 '+(line+1)+' 行。标题和「请带水杯。」要保留。';
+   }else if(entry.found!==i)entry.problem=i?'这份还是两点。查一下文件名和保存位置。':'这是三点的修改稿。请在这里选两点的原件。';
+   else entry.note=i?'三点，内容正确':'两点，内容正确';
+  }
+ }catch{entry.problem='读不出这份普通文字。请用 UTF-8 编码保存 .txt，或使用本页的编辑框。'}
+ if(selection[i]===entry)refresh();
+}
+buttons.forEach((input,i)=>input.onchange=()=>{const file=input.files[0];input.value='';if(file)verify(file,i)});
+document.getElementById('redo').onclick=()=>{selection.fill(null);refresh()};
+refresh()
+</script></html>

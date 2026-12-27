@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>改一句规格，重放五笔借还 · 零基础 Vibe Coding 指南</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--ink:#172320;--dim:#576560;--soft:#f3f6f5;--line:#dee6e3;--green:#067158;--red:#a83c1d}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.62 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(1140px,92%);margin:auto;padding-bottom:72px}h1,h2,h3,p{margin:0}h1{margin:1em 0 .27em;font-size:clamp(30px,4vw,49px);letter-spacing:-.045em;line-height:1.25;font-weight:660}h2{font-size:21px;letter-spacing:-.02em;font-weight:630}p{color:var(--dim)}.row,.buttons,header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header,footer{font-size:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+a,button{color:var(--green);text-decoration:none;font-weight:550;cursor:pointer}a:hover{text-decoration:underline}button,textarea,select,input{font:inherit;border:none;color:inherit;background:none;max-width:100%;min-width:0}button{padding:10px 16px;min-height:44px;line-height:1.4;border-radius:13px;font-size:15px;font-weight:550;background:var(--soft)}button:hover{filter:brightness(.96)}:focus-visible{outline:3px solid #278cda;outline-offset:3px}button:disabled{opacity:.5;cursor:default}.primary{background:var(--green);color:#fff}header button{background:transparent;color:var(--dim);padding:0;min-height:26px}.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:25px 0 18px}.tabs button{background:white;font-size:15px;border-radius:22px}.tabs button[aria-pressed=true]{background:#132822;color:#fff}
+.grid{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.55fr);gap:22px;align-items:start}.panel{padding:24px;border:1px solid var(--line);border-radius:22px;min-width:0}.left{background:#f6f8f7;border-color:transparent}
+label{display:block;margin-top:20px;font-size:15px;font-weight:550}select,input,textarea{display:block;width:100%;padding:10px 12px;font-size:16px;margin-top:7px;line-height:1.5;border:1px solid #cbd6d2;border-radius:11px;background:white;font-weight:400}select{height:48px}small{font-size:14px;color:var(--dim);display:block}#policy{margin:16px 0}.line{display:flex;align-items:center;gap:14px;color:var(--dim);font-size:14px;margin-top:14px}.line b{color:var(--green);font-weight:600}#bars{display:flex;gap:5px;flex:1}#bars i{height:4px;background:#dfe8e5;border-radius:5px;flex:1}#bars i.done{background:var(--green)}
+.stage{background:#edf6f2;border-radius:17px;display:flex;align-items:center;gap:14px;padding:20px;margin-top:14px}.stage.err{background:#fff1ea}svg{width:74px;flex-shrink:0}#state{font-size:clamp(22px,2.5vw,29px);line-height:1.45;letter-spacing:-.04em;font-weight:615}.stage p{font-size:15px}.buttons{justify-content:flex-start;gap:8px;margin:18px 0 4px}#step{min-width:139px}
+table{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed;margin:8px 0 10px;font-variant-numeric:tabular-nums}th{text-align:left;color:var(--dim);font-size:13px;font-weight:500}th,td{padding:11px 5px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}td:first-child{font-weight:580}td span{font-size:12px;font-weight:500;display:block;color:#586963}th:first-child{width:27%}th:nth-child(2){width:48%}.pending td:not(:first-child){color:#82918b}.bad td{background:#fff7f2;color:var(--red)}.bad td span{color:var(--red)}#summary{font-size:15px;color:var(--green);padding:6px 0}#summary.bad{color:var(--red)}.foot{margin:15px 0 26px}
+#paper{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;padding-top:28px;margin-top:26px;border-top:1px solid var(--line)}#paper p{font-size:15px;margin-top:8px}textarea{resize:vertical}#output{font:15px/1.8 system-ui,"PingFang SC",sans-serif;min-height:300px;margin:0;background:#f8faf9;border-color:#e1e6e4}.note{font-size:14px;color:var(--dim);margin-top:10px}footer{border-top:1px solid var(--line);border-bottom:none;margin-top:30px}
+@media(max-width:840px){.grid,#paper{grid-template-columns:1fr;gap:16px}.panel{padding:18px}main{max-width:640px}.left label{margin-top:13px}label{font-size:14px}#policy{margin:14px 0}.stage{padding:14px 10px}.tabs{margin:16px 0}.tabs button{padding:9px 10px;font-size:14px}#summary{font-size:14px}.buttons button{font-size:14px;padding:10px 12px}#step{min-width:auto}#output{min-height:250px}table{font-size:14px}.stage svg{width:53px}}
+@media(max-width:410px){.panel{padding:15px 12px}header{padding:15px 0}.tabs{gap:2px}.tabs button{font-size:13px;padding:7px 8px}.buttons{gap:6px}.buttons button{padding:9px 10px}.stage{gap:9px}#state{font-size:20px}h2{font-size:19px}th,td{padding:10px 3px}.stage p{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html#41.3">← 第 41 章　怎样写 Spec</a><button id="reset">恢复书中规则 ↺</button></header>
+<h1>改一句规格，重放五笔借还</h1>
+<p>朗读社只有一支话筒。先猜一猜，第四笔过后，话筒还在柜子里吗？</p>
+<div class="tabs" role="group" aria-label="选择一组操作">
+<button>旧借条重来</button><button>拒绝也算数</button><button>同号换人</button><button>谁能代还</button>
+</div>
+<div class="grid">
+<section class="panel left">
+<h2>约定怎样办</h2><small>改一处，模拟就重算到同一步。</small>
+<label>旧号重送，同一个人做同一件事<select id="again"><option value="keep">取回原结果</option><option value="redo">再办一次</option></select></label>
+<label>第一次没借到，怎样记？<select id="denied"><option value="keep">拒绝也留回执</option><option value="omit">只记办成的事</option></select></label>
+<label>旧号换了人或动作<select id="changed"><option value="block">报告编号冲突</option><option value="use">只看编号，返回旧结果</option></select></label>
+<label>谁能还话筒？<select id="giveback"><option value="self">只认原借用人</option><option value="other">允许另一个人代还</option></select></label>
+<p id="policy"></p><button class="primary" id="trap">试一条容易漏写的规则</button>
+</section>
+<section class="panel" aria-label="借还模拟">
+<div class="row"><h2 id="scenario"></h2><small id="count"></small></div>
+<div class="line"><b id="stepcount"></b><div id="bars"></div></div>
+<div class="stage" id="stage">
+<svg viewBox="0 0 72 80" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+<circle cx="36" cy="40" r="35" fill="white" stroke="none"/>
+<g transform="rotate(29 36 40)" stroke="#246f60"><rect x="26" y="15" width="20" height="32" rx="10" fill="#d8eee6"/><path d="M20 34v4a16 16 0 0 0 32 0v-4M36 54v9m-9 0h18M27 26h8m-8 6h8m-8 6h8"/></g></svg>
+<div aria-live="polite"><small>M1 · 此刻的登记</small><div id="state"></div><p id="clue"></p></div></div>
+<div class="buttons"><button id="step" class="primary">办理下一笔</button><button id="all">走完本组</button><button id="prev">退一步</button></div>
+<table><thead><tr><th>这次请求</th><th>当时的回执</th><th>当前登记</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="summary" aria-live="polite"></p>
+</section>
+</div>
+<small class="foot">练习每组都从空账开始。橙色行标出和第 41.4 节约定不同的结果。这里按顺序模拟，不测两个窗口抢同一支话筒的情况。</small>
+<div id="paper">
+<section><h2>把决定写进一份 Spec</h2><p>规格草稿跟着四项选择变化。验收表保留书中原约定，找出冲突再交给同伴。可将自己的要求补在下面。</p>
+<label>谁在什么情况下用？<input id="who" maxlength="240" value="朗读社管理员在器材柜前用一台电脑办理借还。"></label>
+<label>本版暂不做什么？<input id="skip" maxlength="240" value="不做预约、排队、社员登录和消息通知。"></label>
+<label>还缺一条什么检查？<textarea id="extra" rows="3" maxlength="1200" placeholder="例如，关掉程序再打开，拿 R2 查旧回执。"></textarea></label>
+</section>
+<section aria-label="规格草稿"><textarea readonly aria-label="可复制的规格草稿" id="output"></textarea>
+<div class="buttons"><button id="save" class="primary">下载 Markdown</button><button id="copy">复制规格</button><span id="notice" role="status"></span></div>
+</section></div>
+<footer><a href="index.html#41.5">怎样补一条验收 →</a><a href="index.html#44.5">用本地数据库再试一次 →</a><small>离线运行，刷新后清空。</small></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const menus=['again','denied','changed','giveback'];
+const choices=[...document.querySelectorAll('.tabs button')];
+const cases=[
+ ['借完又还，再看旧借条','R1A借 R2B借 R3A还 R1A借 R4B借','第四笔和第一笔的号一样。换成「再办一次」，B 最后一笔还能成功吗？'],
+ ['旧的拒绝还作数吗','R1A借 R2B借 R3A还 R2B借 R4B借','原来 R2 被拒。若丢掉这张回执，第四笔会变成新借出。'],
+ ['两个名字用了同一张号','R1A借 R1B借 R2B还 R3A还 R4B借','第二笔的编号相同，名字却不同。只认号码会让 B 误以为自己领到了话筒。'],
+ ['借给 A，B 拿来还','R1A借 R2B还 R3B借 R4A还 R5B借','第二笔若允许代还，会连带改变下一笔。代还是另一套业务决定，要先征得同意。']
+].map(([title,seq,hint])=>({title,seq:seq.split(' ').map(s=>[s.slice(0,-2),s.at(-2),s.at(-1)]),hint}));
+let group=0,n=0;
+function run(seq,flags){
+ const [redo,omit,use,other]=flags;
+ let holder='',receipts=new Map(),logs=0;
+ return seq.map(([number,member,action])=>{
+  let old=receipts.get(number),message='',tag='',changed=false;
+  if(old&&(old.member!==member||old.action!==action)){
+   if(use){tag='套用了别人的回执';message=old.message}
+   else message='编号冲突';
+  }else if(old&&!redo){tag='取回旧回执';message=old.message}
+  else{
+   if(action==='借'){
+    if(holder)message='拒绝借出，已借';
+    else{holder=member;message='借出成功';changed=true}
+   }else if(!holder)message='拒绝归还，在库';
+   else if(member!==holder&&!other)message='拒绝归还，借用人不符';
+   else{holder='';message='归还成功';changed=true}
+   if(changed||!omit){
+    logs++;
+    if(!old)receipts.set(number,{member,action,message});
+    if(old)tag='同号再次办理';
+   }else tag='未留回执';
+  }
+  return {message,tag,holder,logs}
+ })
+}
+function dif(a,b){return ['message','holder','logs','tag'].some(k=>a[k]!==b[k])}
+function status(r){return r?.holder?'借给 '+r.holder:'在库'}
+function spec(flags){
+ const [redo,omit,use,other]=flags;
+ const parts=['# 朗读社 M1 借还登记 · 讨论稿', '', $('who').value.trim()||'使用者待确认', $('skip').value.trim()||'范围待确认','',
+ '## 我选的办理规则','一台电脑，M1 起初在库。社员 A、B。新动作分配新请求号。在库可借，已借拒绝新借，在库拒绝归还。',...[
+ redo?'同号同内容也再办一次。':'同号同内容取回原结果，库存不动。',
+ omit?'只保存成功办理的回执。':'成功与拒绝都留回执。',
+ use?'不查内容，只按号码返回旧回执。':'同号换人或换动作报冲突，不改账。',
+ other?'允许另一人代还。':'只允许原借用人归还。'
+ ].map(x=>'- '+x),'','每笔要保存的记录包括编号、社员、动作与结果。库存变更和对应回执应同时生效，失败不留半笔账。收到旧结果时仍要单独显示当前登记。','',
+ '## 逐组对照书中 v1.0','每组从空账开始。以下只验顺序办理。'];
+ let count=0;
+ for(const c of cases){
+  const base=run(c.seq,[]),test=run(c.seq,flags);
+  parts.push('','### '+c.title,'','| 请求 | 原定回执／库存／回执数 | 按选择推演 |','| --- | --- | --- |');
+  c.seq.forEach((r,i)=>{const b=base[i],x=test[i],bad=dif(b,x);count+=+bad;
+   const describe=a=>a.message+(a.tag?'（'+a.tag+'）':'')+' / '+status(a)+' / '+a.logs;
+   parts.push('| '+r.join(' ')+' | '+describe(b)+' | '+(bad?'异于原约定 · '+describe(x):'同原约定')+' |')
+  })
+ }
+ parts.splice(1,0,count?'有 '+count+' 行与原约定不同，待负责人确认后再改验收。':'四组顺序推演与原约定相符。尚未验证实际程序。');
+ parts.push('','## 实现后另查','重开能查旧回执。两人同时借只能成功一个。账本写入中断不能留下半笔账。', $('extra').value.trim()||'其他要求待补。');
+ $('output').value=parts.join('\n');
+}
+function draw(){
+ const flags=menus.map(k=>$(k).selectedIndex===1),c=cases[group],seq=c.seq,model=run(seq,flags),base=run(seq,[]);
+ choices.forEach((b,i)=>b.setAttribute('aria-pressed',i===group));
+ $('scenario').textContent=c.title;
+ $('policy').textContent=c.hint;
+ $('trap').textContent=flags[group]?'撤销这处修改':'试一条容易漏写的规则';
+ $('stepcount').textContent=n+' / '+seq.length;
+ $('bars').innerHTML=seq.map((r,i)=>'<i class="'+(i<n?'done':'')+'"></i>').join('');
+ $('count').textContent='已留 '+(model[n-1]?.logs||0)+' 张回执';
+ $('state').textContent=status(model[n-1]);
+ $('step').textContent=n===seq.length?'从头再来':'办理第 '+(n+1)+' 笔';
+ $('clue').textContent=n?seq[n-1].join(' · ')+'　'+model[n-1].message:'初始状态 · 还没办理';
+ $('all').disabled=n===seq.length;$('prev').disabled=!n;
+ let wrong=[];
+ $('rows').innerHTML=seq.map(([id,m,act],i)=>{
+  const x=model[i],bad=i<n&&dif(x,base[i]);if(bad)wrong.push(i);
+  return '<tr class="'+(i>=n?'pending':bad?'bad':'')+'"><td>'+id+'　'+m+' '+act+(bad?'<span>与书中不同</span>':'')+'</td><td>'+(i<n?x.message+(x.tag?'<span>'+x.tag+'</span>':''):'待办理')+'</td><td>'+(i<n?status(x):'—')+'</td></tr>'
+ }).join('');
+ const first=wrong[0],b=base[first];
+ $('stage').classList.toggle('err',wrong.length>0);
+ $('summary').className=wrong.length?'bad':'';
+ $('summary').textContent=wrong.length?'从第 '+(first+1)+' 笔开始不同。书中应为「'+b.message+'」，'+status(b)+'，累计 '+b.logs+' 张回执。':n===0?'点「办理第 1 笔」，先走一遍，再改规则。':n===seq.length?'本组五笔与书中一致。换一组输入试试，其他分歧可能还没出现。':'前 '+n+' 笔与书中一致。';
+ $('notice').textContent='';spec(flags)
+}
+menus.forEach(k=>$(k).onchange=draw);
+for(const k of ['who','skip','extra'])$(k).oninput=draw;
+choices.forEach((b,i)=>b.onclick=()=>{group=i;n=0;draw()});
+$('step').onclick=()=>{n=(n+1)%6;draw()};$('prev').onclick=()=>{n=Math.max(0,n-1);draw()};
+$('all').onclick=()=>{n=5;draw()};
+$('trap').onclick=()=>{const m=$(menus[group]);m.selectedIndex=1-m.selectedIndex;n=5;draw();if(innerWidth<841)$('scenario').scrollIntoView({block:'start'})};
+$('reset').onclick=()=>{menus.forEach(k=>$(k).selectedIndex=0);n=0;draw()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('output').value);$('notice').textContent='已复制'}catch{$('output').select();$('notice').textContent='已选中全文，请手动复制'}};
+$('save').onclick=()=>{
+ const u=URL.createObjectURL(new Blob([$('output').value+'\n'],{type:'text/markdown;charset=utf-8'}));
+ const a=document.createElement('a');a.download='M1-规格讨论稿.md';a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)
+};
+draw()
+</script>
+</body></html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>降温会答得更准吗？ · 零基础 Vibe Coding 指南</title>
+<style>
+:root{--ink:#151e1a;--sub:#52635c;--bg:#fff;--wash:#f3f6f5;--border:#d9e2de;--line:#e1e9e5;--accent:#056f56;--a:#078466;--b:#416ecc;--bText:#315ebd;--tint:#e4f6ef;--tab:#173b32;--on:#fff;--focus:#3786ed;--muted:#d6e0dc;--warn:#8c4b12;--sky:#e0edff}
+@media(prefers-color-scheme:dark){:root{--ink:#f0f7f4;--sub:#b0c1ba;--bg:#111816;--wash:#1a2522;--border:#364840;--line:#303f39;--accent:#74e6bd;--a:#58cdab;--b:#8ab1ff;--bText:#aac5ff;--tint:#193c31;--tab:#9ee6d3;--on:#0e3027;--focus:#99c8ff;--muted:#3b4d46;--warn:#ffc88f;--sky:#203354}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main{max-width:1120px;padding:0 clamp(20px,4vw,42px) 38px;margin:auto}
+header,.row,.brand,.action,.pair,.labels,.radios,.mark,.stat{display:flex;align-items:center}
+header,.row,.labels,.stat{justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}
+.brand{font-weight:600;gap:9px;letter-spacing:-.015em;color:inherit;text-decoration:none}
+.brand svg{flex:none;color:var(--accent)}
+button,input{font:inherit;color:inherit}
+button,summary,label{cursor:pointer;touch-action:manipulation}
+button{background:var(--bg);border:1px solid var(--border);font-weight:580;font-size:15px;border-radius:12px;padding:9px 17px;min-height:44px;display:inline-flex;gap:7px;align-items:center;justify-content:center;line-height:1.45}
+button:hover,label:hover>span{background:var(--wash)}
+button:active{transform:translateY(1px)}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--focus);outline-offset:3px}
+#reset{color:var(--sub);font-size:14px;font-weight:500;background:none;border:0;padding-inline:0;white-space:nowrap}
+#reset:hover{color:var(--accent)}
+h1,h2,p,fieldset,legend{margin:0;padding:0;border:0;min-inline-size:0}
+h1{font-size:clamp(30px,4.1vw,48px);font-weight:670;letter-spacing:-.045em;line-height:1.27}
+h2,legend{font-size:18px;font-weight:620;line-height:1.45;letter-spacing:-.02em}
+.intro{padding:28px 0 25px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.intro p{color:var(--sub);margin-top:8px;font-size:16px}
+.intro svg{width:176px;flex:none;color:var(--accent)}
+.board{display:grid;grid-template-columns:42% 58%;border-block:1px solid var(--line)}
+form{padding:24px clamp(22px,3vw,36px) 24px 0;border-right:1px solid var(--line)}
+.result{padding:22px 0 24px clamp(22px,3vw,36px);min-width:0}
+label{display:block;position:relative;min-width:0}
+input,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+legend{margin-bottom:10px}
+legend small{font-size:13px;font-weight:430;color:var(--sub);padding-left:7px;letter-spacing:0}
+fieldset+fieldset{margin-top:21px}
+.policy label+label{margin-top:8px}
+.policy label>span{border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.6}
+.policy b{flex:none;background:var(--wash);width:29px;height:29px;display:grid;place-items:center;border-radius:8px;font-size:14px}
+.policy :checked+span{border-color:var(--a);background:var(--tint);box-shadow:inset 0 0 0 0.5px var(--a)}
+.policy :checked+span b{background:var(--accent);color:var(--on)}
+.policy strong{font-weight:650}
+.radios{gap:4px;background:var(--wash);padding:4px;border-radius:13px}
+.radios label{flex:1;text-align:center}
+.radios span{min-height:42px;display:grid;align-items:center;font-size:15px;font-weight:540;border-radius:10px;padding:7px 2px}
+.radios :checked+span{color:var(--on);background:var(--tab);font-weight:620}
+.radios :not(:checked)+span:hover{background:var(--bg)}
+.note{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.65}
+.tally{display:flex;align-items:center;gap:12px}
+.tally .big{white-space:nowrap;font-size:clamp(32px,4.5vw,48px);letter-spacing:-.045em;font-weight:640;line-height:1.12}
+.tally p{font-size:14px;color:var(--sub)}
+.tally h2{font-size:17px}
+#theory{color:var(--accent)}
+#theory.low{color:var(--warn)}
+.labels{margin:18px 0 7px;font-size:15px;font-weight:570}
+.mark{gap:6px;color:var(--accent)}
+.mark.b{color:var(--bText)}
+.mark:before{width:11px;height:11px;display:inline-block;content:"";border-radius:50%;background:var(--a);box-sizing:border-box}
+.mark.b:before{border:2px solid var(--b);background:transparent;border-radius:3px}
+.track{height:14px;border-radius:9px;background:var(--b);overflow:hidden}
+#chance{height:100%;background:var(--a);width:80%}
+#why{color:var(--sub);font-size:14px;margin:9px 0 16px;min-height:1.6em}
+.action{gap:9px;flex-wrap:wrap}
+#hundred{background:var(--accent);border-color:transparent;color:var(--on)}
+#hundred:hover{filter:brightness(1.1)}
+.stat{padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+#clear{border:0;background:none;font-size:13px;font-weight:510;color:var(--sub);padding:2px 0;min-height:36px}
+#clear:disabled{opacity:.5;cursor:default}
+#clear:enabled:hover{text-decoration:underline}
+#cells{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:8px 0;padding:16px 6px;margin:13px 0 10px;border-radius:12px;background:var(--wash);justify-items:center;align-items:center}
+#cells i{width:clamp(10px,1.3vw,14px);height:clamp(10px,1.3vw,14px);background:var(--muted);border-radius:50%;transform:scale(.57)}
+#cells .a,#cells .b{transform:none}
+#cells .a{background:var(--a)}
+#cells .b{background:transparent;border:2px solid var(--b);border-radius:3px}
+#caption{color:var(--sub);font-size:13px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
+#caption .mark{white-space:nowrap}
+#observed{font-size:16px;line-height:1.5;margin-top:7px;font-weight:580}
+details{padding:14px 0 16px;border-bottom:1px solid var(--line)}
+summary{font-size:15px;font-weight:570}
+details p{font-size:14px;color:var(--sub);margin-top:8px;max-width:55em}
+footer{padding:14px 0 0;color:var(--sub);font-size:13px}
+footer a{display:inline-block;white-space:nowrap;color:var(--accent);text-underline-offset:4px}
+@media(min-width:951px){.policy label>span{font-size:16px}.tally{gap:16px}.policy label>span{padding:14px}}
+@media(max-width:800px){.intro svg{width:140px}.policy label>span{align-items:flex-start;padding:12px 10px;gap:8px}.policy b{width:24px;height:24px}.policy label>span{font-size:14px}.radios span{font-size:14px}}
+@media(max-width:715px){main{max-width:570px}.board{display:block}.intro{padding:19px 0 18px}.intro svg{display:none}.intro p{font-size:15px}.result,form{padding:17px 0;border:0}.result{border-top:1px solid var(--line)}fieldset+fieldset{margin-top:15px}legend{font-size:16px;margin-bottom:6px}.policy label>span{font-size:15px;padding:9px 10px}.policy label+label{margin-top:6px}legend small{font-size:12px}.radios span{min-height:38px}.tally .big{font-size:38px}.labels{margin-top:12px}#cells{gap:7px 0}#cells i{width:11px;height:11px}.note{margin-top:6px}#why{margin-bottom:13px}.stat{padding-top:12px}.intro h1{font-size:clamp(26px,7.5vw,35px)}header{padding:6px 0}.brand,#reset{font-size:13px}.brand{gap:6px}.brand svg{width:24px}}
+@media(max-width:380px){main{padding-inline:14px}.policy label>span{font-size:14px}.labels,.tally h2{font-size:14px}.tally .big{font-size:33px}.tally p{font-size:13px}.action{gap:5px}.action button{padding-inline:12px}#cells i{width:9px;height:9px}.brand{font-size:12px;gap:3px}#reset svg{display:none}.mark{gap:4px}}
+@media(prefers-reduced-motion:no-preference){#chance{transition:width .21s ease-out}.tally .big{transition:color .15s ease-out}#cells .new{animation:enter .24s ease-out both}@keyframes enter{from{opacity:.1;transform:translateY(-3px) scale(.7)}to{opacity:1;transform:none}}}
+@media(forced-colors:active){input:checked+span{outline:2px solid Highlight}#cells .a,.mark:before{background:CanvasText;forced-color-adjust:none}#cells .b,.mark.b:before{border-color:CanvasText}.track{outline:1px solid CanvasText}#chance{background:CanvasText;forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="brand" href="index.html#48.5" target="_top"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="18" height="20" rx="5"/><rect x="10" y="10" width="18" height="18" rx="5" fill="var(--tint)"/><path d="M15 16h8m-8 5h5"/></svg>零基础 Vibe Coding 指南</a>
+<button id="reset"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M4 10a8 8 0 1 1 2.4 8M4 4v6h6"/></svg>重新开始</button>
+</header>
+<div class="intro">
+<div><h1>降温会答得更准吗？</h1><p>松塔馆借球拍要交押金吗？先抽 100 次，再换一条馆规，看看同一批答案能对几次。</p></div>
+<svg viewBox="0 0 190 110" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="strings" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7V0H7" stroke-opacity=".48" stroke-width="1.35"/></pattern>
+</defs>
+<path d="M3 72Q77 81 100 14" stroke="var(--b)" stroke-width="1.8" stroke-dasharray="2 6"/>
+<g transform="translate(141 34) rotate(39)">
+<path d="M0 33v47" stroke-width="2.5"/>
+<rect x="-3" y="57" width="6" height="28" rx="2" fill="currentColor" stroke-width="2"/>
+<ellipse rx="25" ry="35" fill="var(--tint)" stroke-width="4"/>
+<ellipse rx="23" ry="33" fill="url(#strings)" stroke-width="1"/>
+<path d="M-19 -23 Q-12 -34 0 -35" stroke="var(--tint)" stroke-width="1.4"/>
+</g>
+<g transform="translate(60 51) rotate(39)" stroke="var(--b)" stroke-width="1.8">
+<path d="M-7 -8L-15 -32Q-8 -37 -5 -32Q0 -37 5 -32Q8 -37 15 -32L7 -8Z" fill="var(--sky)"/>
+<path d="M-5 -32L-2 -8M5 -32L2 -8M-11 -20H11"/>
+<path d="M-7 -8H7v5a7 7 0 0 1 -14 0Z" fill="var(--b)"/>
+</g>
+</svg>
+</div>
+<div class="board">
+<form id="controls">
+<fieldset class="policy">
+<legend>今天的馆规<small>只影响判分</small></legend>
+<label><input type="radio" name="rule" value="A" checked><span><b>甲</b><span><strong>借球拍要交押金</strong>，借球免押金。</span></span></label>
+<label><input type="radio" name="rule" value="B"><span><b>乙</b><span>借球要交押金，<strong>借球拍免押金</strong>。</span></span></label>
+</fieldset>
+<fieldset>
+<legend>模型更常选谁<small>温度为 1 时</small></legend>
+<div class="radios">
+<label><input type="radio" name="bias" value="A" checked><span>A 占八成</span></label>
+<label><input type="radio" name="bias" value="B"><span>B 占八成</span></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>温度<small>越低，越偏向第一名</small></legend>
+<div class="radios">
+<label><input type="radio" name="temperature" value="0"><span>0</span></label>
+<label><input type="radio" name="temperature" value="0.5"><span>0.5</span></label>
+<label><input type="radio" name="temperature" value="1" checked><span>1</span></label>
+<label><input type="radio" name="temperature" value="2"><span>2</span></label>
+</div>
+</fieldset>
+<p class="note">换馆规会保留已抽出的答案。换模型偏好或温度会清空记录，方便重新抽样。</p>
+</form>
+<section class="result" aria-labelledby="chanceTitle">
+<div class="tally"><div class="big" id="theory">80%</div><div><h2 id="chanceTitle">下一次答对的机会</h2><p id="correct"></p></div></div>
+<div class="labels"><span class="mark">A 要交 <span id="pA"></span></span><span class="mark b">B 免交 <span id="pB"></span></span></div>
+<div class="track" aria-hidden="true"><div id="chance"></div></div>
+<p id="why"></p>
+<div class="stat">
+<div class="action"><button id="hundred">抽 100 次</button><button id="single">抽 1 次</button></div><button id="clear" disabled>清空记录</button>
+</div>
+<div id="cells" aria-hidden="true"></div>
+<p id="caption"><span id="window"></span><span class="mark" id="cntA"></span><span class="mark b" id="cntB"></span></p>
+<p id="observed"></p>
+<div class="sr" role="status" id="announcement" aria-atomic="true"></div>
+</section>
+</div>
+<details><summary>这几组数字怎么算？</summary>
+<p>假设模型原来更偏向 A。温度为 1 时，A 和 B 的相对机会是 4 比 1。把温度减半，4 乘自己得到 16，两者变成 16 比 1，A 占 17 份里的 16 份。温度加倍，4 开平方得到 2，两者变成 2 比 1。温度为 0 时直接取第一名。偏向 B 时，把两个字母交换即可。</p>
+<p>每次抽样都从头来，抽过的结果不影响下一次。概率告诉你长期来看各选项大概占几成，单独一批可能偏高或偏低。图上从左往右、从上往下显示最近的答案，下面的累计成绩包括同一组设置下的全部抽样。</p>
+</details>
+<details><summary>为什么换了馆规，模型还在按原来的比例答？</summary>
+<p>这里故意模拟一个没读懂规定变化的模型。你只挪动「拍」字，它仍然照旧回答。试试切到乙，保留偏好 A，把温度从 1 降到 0。再把偏好改成 B，观察相同的降温办法什么时候才有用。</p>
+</details>
+<footer>离线模拟 · 每次只选一个字母，不调用模型。<a href="index.html#48.5" target="_top">回到第 48.5 节</a></footer>
+<noscript>请在浏览器中启用 JavaScript 再进行抽样，也可以按第 48.5 节的表格用纸条试验。</noscript>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const form = el('controls');
+const pct = value => Number((100*value).toFixed(1)) + '%';
+const num = n => n.toLocaleString('zh-CN');
+const dots = Array.from({length:100}, () => el('cells').appendChild(document.createElement('i')));
+const answers = {A:'A 要交',B:'B 免交'};
+let total = 0, countA = 0, recent = [];
+
+function state(){
+  const {rule,bias,temperature} = form.elements;
+  const t = Number(temperature.value);
+  const ratio = t > 0 ? 4 ** (1/t) : Infinity;
+  const fav = t > 0 ? ratio/(ratio+1) : 1;
+  const a = bias.value === 'A' ? fav : 1-fav;
+  const good = rule.value;
+  return {a,good,t,best:bias.value,correct:good === 'A' ? a : 1-a};
+}
+
+function render(message='', added=0){
+  const {a,good,t,best,correct} = state();
+  const hit = good === 'A' ? countA : total-countA;
+  const matched = good === best;
+  el('theory').textContent = pct(correct);
+  el('theory').classList.toggle('low',!matched);
+  el('correct').textContent = (good === 'A' ? '甲' : '乙') + '馆规下，正确答案是 ' + answers[good] + '。';
+  el('pA').textContent = pct(a);
+  el('pB').textContent = pct(1-a);
+  el('chance').style.width = 100*a + '%';
+  el('why').textContent = t === 0
+    ? '只选 ' + best + '。按这条馆规，每次都会答' + (matched ? '对。' : '错。')
+    : matched ? '模型偏向正确答案 ' + best + '，降温会提高答对的机会。'
+              : '模型偏向错误答案 ' + best + '，降温会让它更常答错。';
+  if (added || !total) {
+    dots.forEach((dot,i)=>{
+      const answer = recent[i];
+      const isNew = answer && i >= recent.length-added;
+      dot.className = answer ? answer.toLowerCase() + (isNew ? ' new' : '') : '';
+      dot.style.animationDelay = isNew ? ((i-recent.length+added)*2)+'ms' : '';
+    });
+  }
+  const nA = recent.filter(item=>item==='A').length;
+  el('window').textContent = total === 0 ? '每格一次' : total>100 ? '最近 100 次' : '已抽 '+total+' 次';
+  el('cntA').textContent = 'A 要交' + (total ? ' ' + nA + ' 次' : '');
+  el('cntB').textContent = 'B 免交' + (total ? ' ' + (recent.length-nA) + ' 次' : '');
+  el('observed').textContent = total ? '累计 '+num(total)+' 次，答对 '+num(hit)+' 次（'+pct(hit/total)+'）。'
+    : '抽一批，看看和预测相差多少。';
+  el('clear').disabled = total === 0;
+  el('announcement').textContent = message+' '+el('correct').textContent+'答对的机会是 '+pct(correct)+'。'+el('observed').textContent;
+}
+
+function sample(n){
+  const {a} = state();
+  for(let i=0; i<n; i++){
+    const pickA = Math.random() < a;
+    if(pickA) countA++;
+    recent.push(pickA?'A':'B');
+  }
+  total += n;
+  recent = recent.slice(-100);
+  render(n===1 ? '本次抽中 '+answers[recent[recent.length-1]]+'。' : '已抽 100 次。',n);
+}
+
+function clearSamples(message){
+  total = countA = 0;
+  recent = [];
+  render(message);
+}
+
+form.addEventListener('change', e=>{
+  if(e.target.name === 'rule') render(total ? '已按新馆规重新判分。' : '已换馆规。');
+  else clearSamples('已更新设置，清空抽样。');
+});
+el('single').addEventListener('click',()=>sample(1));
+el('hundred').addEventListener('click',()=>sample(100));
+el('clear').addEventListener('click',()=>{ clearSamples('已清空抽样。'); el('hundred').focus(); });
+el('reset').addEventListener('click',()=>{ form.reset(); clearSamples('已恢复最初的设置。'); });
+render();
+</script>
+</body>
+</html>
